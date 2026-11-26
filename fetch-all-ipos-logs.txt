@@ -1,0 +1,1520 @@
+================================================================================
+                   IPO DATA FETCHER SCRIPT (AUTOMATED ALL PAGES)
+================================================================================
+Target Site URL: https://www.ipopremium.in
+Page Size:       100
+
+[1/4] Connecting to PostgreSQL Database...
+✓ PostgreSQL Database connection has been established successfully.
+[2/4] Resolving lookup codes for IPO types, statuses, and subscriptions...
+
+[3/4] Connecting to portal at https://www.ipopremium.in...
+✓ Discovered signed data URL: https://www.ipopremium.in/ipo?expires=1795170728&signature=7db2b9bbd9f4075309ab9648585e6dc465b0fc4a7ec38ed7af52935744952088
+✓ Portal Catalog: Total 1373 IPOs across 14 pages.
+✓ Execution Plan: Processing Page 1 to Page 14 (14 pages total) automatically in one continuous go.
+
+[4/4] Starting automated page-by-page fetching and processing...
+
+================================================================================
+>>> [PAGE 1/14] Fetching feed items for Page 1...
+================================================================================
+✓ Loaded 100 items on Page 1.
+
+[P1:1/100] (#1/1373) Processing "foodlink-fb-holdings"... ✓ INSERTED [ID: 1] (Status: UPCOMING, Year: 2026)
+[P1:2/100] (#2/1373) Processing "shree-siddhivinayak-greentech-industries-ltd"... ✓ INSERTED [ID: 2] (Status: UPCOMING, Year: 2026)
+[P1:3/100] (#3/1373) Processing "watrana-rentals-ltd"... ✓ INSERTED [ID: 3] (Status: OPEN, Year: 2026) [Subs: 8]
+[P1:4/100] (#4/1373) Processing "mahanadi-coalfields"... ✓ INSERTED [ID: 4] (Status: OPEN, Year: 2026) [Subs: 12]
+[P1:5/100] (#5/1373) Processing "crystal-crop-protection-ltd"... ✓ INSERTED [ID: 5] (Status: OPEN, Year: 2026) [Subs: 10]
+[P1:6/100] (#6/1373) Processing "vedant-poly-fabs-ltd"... ✓ INSERTED [ID: 6] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:7/100] (#7/1373) Processing "vectras-enprocon"... ✓ INSERTED [ID: 7] (Status: LISTED, Year: 2026, CMP: ₹106.1 (1.05%)) [Subs: 8]
+[P1:8/100] (#8/1373) Processing "maxwell-engineering-ltd"... ✓ INSERTED [ID: 8] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:9/100] (#9/1373) Processing "hgs"... ✓ INSERTED [ID: 9] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:10/100] (#10/1373) Processing "johnsoncab-electricals-ltd"... ✓ INSERTED [ID: 10] (Status: LISTED, Year: 2026, CMP: ₹249.2 (24.6%)) [Subs: 8]
+[P1:11/100] (#11/1373) Processing "antala-industries-ltd"... ✓ INSERTED [ID: 11] (Status: LISTED, Year: 2026, CMP: ₹35.05 (-46.89%)) [Subs: 8]
+[P1:12/100] (#12/1373) Processing "bombay-coated-special-steels-ltd"... ✓ INSERTED [ID: 12] (Status: LISTED, Year: 2026, CMP: ₹83.85 (2.26%)) [Subs: 8]
+[P1:13/100] (#13/1373) Processing "ajwa-projects-ltd"... ✓ INSERTED [ID: 13] (Status: LISTED, Year: 2026, CMP: ₹93.7 (-53.84%)) [Subs: 4]
+[P1:14/100] (#14/1373) Processing "carver-roboweld-ltd"... ✓ INSERTED [ID: 14] (Status: LISTED, Year: 2026, CMP: ₹104 (30%)) [Subs: 8]
+[P1:15/100] (#15/1373) Processing "mksons-fine-jewels-ltd"... ✓ INSERTED [ID: 15] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:16/100] (#16/1373) Processing "wiscon-industries-ltd"... ✓ INSERTED [ID: 16] (Status: LISTED, Year: 2026, CMP: ₹248.4 (21.76%)) [Subs: 8]
+[P1:17/100] (#17/1373) Processing "bls-polymers-ltd"... ✓ INSERTED [ID: 17] (Status: LISTED, Year: 2026, CMP: ₹271.44 (80.96%)) [Subs: 8]
+[P1:18/100] (#18/1373) Processing "sfc-environmental-technologies-ltd"... ✓ INSERTED [ID: 18] (Status: LISTED, Year: 2026, CMP: ₹442.25 (34.02%)) [Subs: 8]
+[P1:19/100] (#19/1373) Processing "eaaa-india-alternatives-ltd"... ✓ INSERTED [ID: 19] (Status: LISTED, Year: 2026, CMP: ₹1895.9 (13.87%)) [Subs: 8]
+[P1:20/100] (#20/1373) Processing "core4-engineers-ltd"... ✓ INSERTED [ID: 20] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:21/100] (#21/1373) Processing "jio-platforms-ltd"... ✓ INSERTED [ID: 21] (Status: LISTED, Year: 2026, CMP: ₹1387.2 (23.97%)) [Subs: 12]
+[P1:22/100] (#22/1373) Processing "paras-healthcare-limited"... ✓ INSERTED [ID: 22] (Status: LISTED, Year: 2026, CMP: ₹844.65 (21.88%)) [Subs: 8]
+[P1:23/100] (#23/1373) Processing "shellz-india-ltd"... ✓ INSERTED [ID: 23] (Status: LISTED, Year: 2026, CMP: ₹176.15 (-1.59%)) [Subs: 8]
+[P1:24/100] (#24/1373) Processing "zetwerk-manufacturing-ltd"... ✓ INSERTED [ID: 24] (Status: LISTED, Year: 2026, CMP: ₹170.63 (13%)) [Subs: 10]
+[P1:25/100] (#25/1373) Processing "bonfiglioli-transmissions-ltd"... ✓ INSERTED [ID: 25] (Status: LISTED, Year: 2026, CMP: ₹800.95 (36.68%)) [Subs: 10]
+[P1:26/100] (#26/1373) Processing "tonbo-imaging-india-ltd"... ✓ INSERTED [ID: 26] (Status: LISTED, Year: 2026, CMP: ₹1457.1 (108.16%)) [Subs: 10]
+[P1:27/100] (#27/1373) Processing "sahajanand-medical-technologies-ltd"... ✓ INSERTED [ID: 27] (Status: LISTED, Year: 2026, CMP: ₹527.6 (53.37%)) [Subs: 10]
+[P1:28/100] (#28/1373) Processing "ravita-engineering-services-ltd"... ✓ INSERTED [ID: 28] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:29/100] (#29/1373) Processing "fusion-cx-ltd"... ✓ INSERTED [ID: 29] (Status: LISTED, Year: 2026, CMP: ₹278.65 (-3.58%)) [Subs: 8]
+[P1:30/100] (#30/1373) Processing "vaibhav-vyapaar-ltd"... ✓ INSERTED [ID: 30] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:31/100] (#31/1373) Processing "hd-fire-protect-ltd"... ✓ INSERTED [ID: 31] (Status: LISTED, Year: 2026, CMP: ₹288 (6.27%)) [Subs: 10]
+[P1:32/100] (#32/1373) Processing "rkfashion-accessories-ltd"... ✓ INSERTED [ID: 32] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:33/100] (#33/1373) Processing "tna-solutions-ltd"... ✓ INSERTED [ID: 33] (Status: LISTED, Year: 2026, CMP: ₹40.2 (-42.57%)) [Subs: 8]
+[P1:34/100] (#34/1373) Processing "paramount-syntex-ltd"... ✓ INSERTED [ID: 34] (Status: LISTED, Year: 2026, CMP: ₹59.32 (-53.29%)) [Subs: 8]
+[P1:35/100] (#35/1373) Processing "acme-india-industries-ltd"... ✓ INSERTED [ID: 35] (Status: LISTED, Year: 2026, CMP: ₹163 (-16.84%)) [Subs: 8]
+[P1:36/100] (#36/1373) Processing "vishal-nirmiti-ltd"... ✓ INSERTED [ID: 36] (Status: LISTED, Year: 2026, CMP: ₹116.9 (-46.86%)) [Subs: 8]
+[P1:37/100] (#37/1373) Processing "sollfege-smart-electronics-ltd"... ✓ INSERTED [ID: 37] (Status: LISTED, Year: 2026, CMP: ₹60 (9.09%)) [Subs: 4]
+[P1:38/100] (#38/1373) Processing "nityas-gems-and-jewellery-ltd"... ✓ INSERTED [ID: 38] (Status: LISTED, Year: 2026, CMP: ₹61.82 (-17.57%)) [Subs: 10]
+[P1:39/100] (#39/1373) Processing "sjp-ultrasonics-ltd"... ✓ INSERTED [ID: 39] (Status: LISTED, Year: 2026, CMP: ₹90 (34.33%)) [Subs: 4]
+[P1:40/100] (#40/1373) Processing "eventions-ltd"... ✓ INSERTED [ID: 40] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:41/100] (#41/1373) Processing "dove-soft-ltd"... ✓ INSERTED [ID: 41] (Status: LISTED, Year: 2026, CMP: ₹100 (-9.91%)) [Subs: 8]
+[P1:42/100] (#42/1373) Processing "omara-ventures-ltd"... ✓ INSERTED [ID: 42] (Status: LISTED, Year: 2026, CMP: ₹334 (7.4%)) [Subs: 8]
+[P1:43/100] (#43/1373) Processing "everestims-technologies-ltd"... ✓ INSERTED [ID: 43] (Status: LISTED, Year: 2026, CMP: ₹78.8 (-7.29%)) [Subs: 8]
+[P1:44/100] (#44/1373) Processing "papadmalji-agro-foods-ltd"... ✓ INSERTED [ID: 44] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:45/100] (#45/1373) Processing "vans-electroengineerings-ltd"... ✓ INSERTED [ID: 45] (Status: LISTED, Year: 2026, CMP: ₹547.35 (363.86%)) [Subs: 9]
+[P1:46/100] (#46/1373) Processing "black-opal-consultants-ltd"... ✓ INSERTED [ID: 46] (Status: LISTED, Year: 2026, CMP: ₹128.45 (-34.8%)) [Subs: 8]
+[P1:47/100] (#47/1373) Processing "shree-tnb-polymers-ltd"... ✓ INSERTED [ID: 47] (Status: LISTED, Year: 2026, CMP: ₹51.65 (-2.55%)) [Subs: 8]
+[P1:48/100] (#48/1373) Processing "srit-india-ltd"... ✓ INSERTED [ID: 48] (Status: LISTED, Year: 2026, CMP: ₹129.08 (-0.71%)) [Subs: 8]
+[P1:49/100] (#49/1373) Processing "shah-investors-home-ltd"... ✓ INSERTED [ID: 49] (Status: LISTED, Year: 2026, CMP: ₹145.22 (-13.04%)) [Subs: 8]
+[P1:50/100] (#50/1373) Processing "acme-universal-safezone-9-ltd"... ✓ INSERTED [ID: 50] (Status: LISTED, Year: 2026, CMP: ₹91.3 (28.59%)) [Subs: 8]
+[P1:51/100] (#51/1373) Processing "shivchem-agro-ltd"... ✓ INSERTED [ID: 51] (Status: LISTED, Year: 2026, CMP: ₹32.3 (-47.9%)) [Subs: 8]
+[P1:52/100] (#52/1373) Processing "pind-hospitality-ltd"... ✓ INSERTED [ID: 52] (Status: LISTED, Year: 2026, CMP: ₹22.86 (-76.91%)) [Subs: 8]
+[P1:53/100] (#53/1373) Processing "runwal-enterprises-ltd"... ✓ INSERTED [ID: 53] (Status: LISTED, Year: 2026, CMP: ₹253.59 (-16.86%)) [Subs: 10]
+[P1:54/100] (#54/1373) Processing "dudani-retail-ltd"... ✓ INSERTED [ID: 54] (Status: LISTED, Year: 2026, CMP: ₹8.7 (-70%)) [Subs: 4]
+[P1:55/100] (#55/1373) Processing "orient-cables"... ✓ INSERTED [ID: 55] (Status: LISTED, Year: 2026, CMP: ₹384.6 (41.4%)) [Subs: 8]
+[P1:56/100] (#56/1373) Processing "german-green-steel-power-ltd"... ✓ INSERTED [ID: 56] (Status: LISTED, Year: 2026, CMP: ₹113.96 (-18.01%)) [Subs: 8]
+[P1:57/100] (#57/1373) Processing "acevector-ltd"... ✓ INSERTED [ID: 57] (Status: LISTED, Year: 2026, CMP: ₹19.25 (-39.84%)) [Subs: 8]
+[P1:58/100] (#58/1373) Processing "himalayan-solar-ltd"... ✓ INSERTED [ID: 58] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:59/100] (#59/1373) Processing "bench-mark-infotech-services-ltd"... ✓ INSERTED [ID: 59] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:60/100] (#60/1373) Processing "sai-urja-indo-ventures-ltd"... ✓ INSERTED [ID: 60] (Status: LISTED, Year: 2026, CMP: ₹153.5 (35.84%)) [Subs: 8]
+[P1:61/100] (#61/1373) Processing "green-asia-impex-ltd"... ✓ INSERTED [ID: 61] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:62/100] (#62/1373) Processing "roopa-screen-ltd"... ✓ INSERTED [ID: 62] (Status: LISTED, Year: 2026, CMP: ₹99 (54.69%)) [Subs: 8]
+[P1:63/100] (#63/1373) Processing "moneyview-ltd"... ✓ INSERTED [ID: 63] (Status: LISTED, Year: 2026, CMP: ₹56.79 (67.03%)) [Subs: 8]
+[P1:64/100] (#64/1373) Processing "peshwa-wheat-ltd"... ✓ INSERTED [ID: 64] (Status: LISTED, Year: 2026, CMP: ₹34.34 (-66%)) [Subs: 8]
+[P1:65/100] (#65/1373) Processing "a-one-steels-india-ltd"... ✓ INSERTED [ID: 65] (Status: LISTED, Year: 2026, CMP: ₹477.95 (18.01%)) [Subs: 10]
+[P1:66/100] (#66/1373) Processing "pooja-logistics-ltd"... ✓ INSERTED [ID: 66] (Status: LISTED, Year: 2026) [Subs: 9]
+[P1:67/100] (#67/1373) Processing "swastika-infra-ltd"... ✓ INSERTED [ID: 67] (Status: LISTED, Year: 2026, CMP: ₹187.52 (1.36%)) [Subs: 8]
+[P1:68/100] (#68/1373) Processing "elevate-campuses-ltd"... ✓ INSERTED [ID: 68] (Status: LISTED, Year: 2026, CMP: ₹306.7 (-15.28%)) [Subs: 8]
+[P1:69/100] (#69/1373) Processing "skoffset-ltd"... ✓ INSERTED [ID: 69] (Status: LISTED, Year: 2026, CMP: ₹106 (-15.2%)) [Subs: 8]
+[P1:70/100] (#70/1373) Processing "armee-infotech-ltd"... ✓ INSERTED [ID: 70] (Status: LISTED, Year: 2026, CMP: ₹293.05 (-21.85%)) [Subs: 8]
+[P1:71/100] (#71/1373) Processing "unitec-fibres-ltd"... ✓ INSERTED [ID: 71] (Status: LISTED, Year: 2026, CMP: ₹93.6 (6.36%)) [Subs: 8]
+[P1:72/100] (#72/1373) Processing "liqvd-digital-india-ltd"... ✓ INSERTED [ID: 72] (Status: LISTED, Year: 2026, CMP: ₹28.6 (-47.04%)) [Subs: 8]
+[P1:73/100] (#73/1373) Processing "adroit-industries"... ✓ INSERTED [ID: 73] (Status: LISTED, Year: 2026, CMP: ₹185.28 (38.27%)) [Subs: 8]
+[P1:74/100] (#74/1373) Processing "coreintegra-consulting-services-ltd"... ✓ INSERTED [ID: 74] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:75/100] (#75/1373) Processing "himalaya-nutravedics-ltd"... ✓ INSERTED [ID: 75] (Status: LISTED, Year: 2026, CMP: ₹170 (60.38%)) [Subs: 8]
+[P1:76/100] (#76/1373) Processing "varmora-granito-ltd"... ✓ INSERTED [ID: 76] (Status: LISTED, Year: 2026, CMP: ₹130.45 (-11.86%)) [Subs: 8]
+[P1:77/100] (#77/1373) Processing "anand-seamless-ltd"... ✓ INSERTED [ID: 77] (Status: LISTED, Year: 2026, CMP: ₹68.55 (-4.79%)) [Subs: 4]
+[P1:78/100] (#78/1373) Processing "vivekanand-cotspin-ltd"... ✓ INSERTED [ID: 78] (Status: LISTED, Year: 2026, CMP: ₹61 (64.86%)) [Subs: 8]
+[P1:79/100] (#79/1373) Processing "fx-multitech-ltd"... ✓ INSERTED [ID: 79] (Status: LISTED, Year: 2026, CMP: ₹122 (5.17%)) [Subs: 8]
+[P1:80/100] (#80/1373) Processing "robokidz-eduventures-ltd"... ✓ INSERTED [ID: 80] (Status: LISTED, Year: 2026, CMP: ₹162 (52.83%)) [Subs: 8]
+[P1:81/100] (#81/1373) Processing "axiom-gas-engineering-ltd"... ✓ INSERTED [ID: 81] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:82/100] (#82/1373) Processing "spectraa-technology-ltd"... ✓ INSERTED [ID: 82] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:83/100] (#83/1373) Processing "kheria-autocomp-ltd"... ✓ INSERTED [ID: 83] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:84/100] (#84/1373) Processing "sona-selection-india-ltd"... ✓ INSERTED [ID: 84] (Status: LISTED, Year: 2026, CMP: ₹121.61 (22.84%)) [Subs: 8]
+[P1:85/100] (#85/1373) Processing "national-stock-exchange-of-india-ltd"... ✓ INSERTED [ID: 85] (Status: LISTED, Year: 2026, CMP: ₹2220.05 (24.37%)) [Subs: 10]
+[P1:86/100] (#86/1373) Processing "ss-retail-ltd"... ✓ INSERTED [ID: 86] (Status: LISTED, Year: 2026, CMP: ₹650.35 (53.38%)) [Subs: 10]
+[P1:87/100] (#87/1373) Processing "jindal-supreme"... ✓ INSERTED [ID: 87] (Status: LISTED, Year: 2026, CMP: ₹164.14 (76.49%)) [Subs: 8]
+[P1:88/100] (#88/1373) Processing "hero-motors-ltd"... ✓ INSERTED [ID: 88] (Status: LISTED, Year: 2026, CMP: ₹119.13 (41.82%)) [Subs: 8]
+[P1:89/100] (#89/1373) Processing "vama-wovenfab-ltd"... ✓ INSERTED [ID: 89] (Status: LISTED, Year: 2026, CMP: ₹87 (-74.49%)) [Subs: 8]
+[P1:90/100] (#90/1373) Processing "quanto-agroworld-ltd"... ✓ INSERTED [ID: 90] (Status: LISTED, Year: 2026, CMP: ₹50.26 (-24.99%)) [Subs: 4]
+[P1:91/100] (#91/1373) Processing "shakti-polytarp-ltd"... ✓ INSERTED [ID: 91] (Status: LISTED, Year: 2026, CMP: ₹45 (-23.73%)) [Subs: 8]
+[P1:92/100] (#92/1373) Processing "injecto-polymers-ltd"... ✓ INSERTED [ID: 92] (Status: LISTED, Year: 2026, CMP: ₹95.75 (-4.25%)) [Subs: 8]
+[P1:93/100] (#93/1373) Processing "century-business-media-ltd"... ✓ INSERTED [ID: 93] (Status: LISTED, Year: 2026, CMP: ₹44.5 (-39.86%)) [Subs: 8]
+[P1:94/100] (#94/1373) Processing "manika-plastech-ltd"... ✓ INSERTED [ID: 94] (Status: LISTED, Year: 2026, CMP: ₹46.25 (7.56%)) [Subs: 8]
+[P1:95/100] (#95/1373) Processing "raksan-transformers-ltd"... ✓ INSERTED [ID: 95] (Status: LISTED, Year: 2026, CMP: ₹187 (-31.5%)) [Subs: 8]
+[P1:96/100] (#96/1373) Processing "veegaland-developers-ltd"... ✓ INSERTED [ID: 96] (Status: LISTED, Year: 2026, CMP: ₹141.09 (0.78%)) [Subs: 8]
+[P1:97/100] (#97/1373) Processing "om-galaxy-ltd"... ✓ INSERTED [ID: 97] (Status: LISTED, Year: 2026) [Subs: 8]
+[P1:98/100] (#98/1373) Processing "maharaja-speedex-india-ltd"... ✓ INSERTED [ID: 98] (Status: LISTED, Year: 2026, CMP: ₹270.9 (45.65%)) [Subs: 8]
+[P1:99/100] (#99/1373) Processing "panchatv-bharat-ltd"... ✓ INSERTED [ID: 99] (Status: LISTED, Year: 2026, CMP: ₹29.57 (-78.88%)) [Subs: 4]
+[P1:100/100] (#100/1373) Processing "amtech-esters-ltd"... ✓ INSERTED [ID: 100] (Status: LISTED, Year: 2026, CMP: ₹73.01 (-2.65%)) [Subs: 8]
+
+--- Completed Page 1/14: Inserted 100, Updated 0, Subs 788 ---
+
+================================================================================
+>>> [PAGE 2/14] Fetching feed items for Page 2...
+================================================================================
+✓ Loaded 100 items on Page 2.
+
+[P2:1/100] (#101/1373) Processing "manipal-payment-identity-solutions-ltd"... ✓ INSERTED [ID: 101] (Status: LISTED, Year: 2026, CMP: ₹322.8 (-4.78%)) [Subs: 8]
+[P2:2/100] (#102/1373) Processing "asset-reconstruction-company"... ✓ INSERTED [ID: 102] (Status: LISTED, Year: 2026, CMP: ₹123.87 (-10.88%)) [Subs: 8]
+[P2:3/100] (#103/1373) Processing "amtech-esters-ltd"... ✓ UPDATED [ID: 100] (Status: LISTED, Year: 2026, CMP: ₹73.01 (-2.65%)) [Subs: 8]
+[P2:4/100] (#104/1373) Processing "lcc-projects-ltd"... ✓ INSERTED [ID: 103] (Status: LISTED, Year: 2026, CMP: ₹125.76 (-13.86%)) [Subs: 8]
+[P2:5/100] (#105/1373) Processing "steamhouse-india-ltd"... ✓ INSERTED [ID: 104] (Status: LISTED, Year: 2026, CMP: ₹160.91 (98.65%)) [Subs: 8]
+[P2:6/100] (#106/1373) Processing "vinod-texworld-ltd"... ✓ INSERTED [ID: 105] (Status: LISTED, Year: 2026) [Subs: 4]
+[P2:7/100] (#107/1373) Processing "infrax-renewable-ltd"... ✓ INSERTED [ID: 106] (Status: LISTED, Year: 2026, CMP: ₹190 (82.69%)) [Subs: 4]
+[P2:8/100] (#108/1373) Processing "karamtara-engineering-ltd"... ✓ INSERTED [ID: 107] (Status: LISTED, Year: 2026, CMP: ₹358.65 (41.2%)) [Subs: 8]
+[P2:9/100] (#109/1373) Processing "kanohar-electricals-ltd"... ✓ INSERTED [ID: 108] (Status: LISTED, Year: 2026, CMP: ₹1034.15 (63.63%)) [Subs: 8]
+[P2:10/100] (#110/1373) Processing "glass-wall-systems"... ✓ INSERTED [ID: 109] (Status: LISTED, Year: 2026, CMP: ₹277.5 (52.47%)) [Subs: 8]
+[P2:11/100] (#111/1373) Processing "prasol-chemicals-ltd"... ✓ INSERTED [ID: 110] (Status: LISTED, Year: 2026, CMP: ₹782.5 (15.75%)) [Subs: 8]
+[P2:12/100] (#112/1373) Processing "pranav-constructions-ltd"... ✓ INSERTED [ID: 111] (Status: LISTED, Year: 2026, CMP: ₹80.82 (-34.82%)) [Subs: 8]
+[P2:13/100] (#113/1373) Processing "apana-logistics-ltd"... ✓ INSERTED [ID: 112] (Status: LISTED, Year: 2026, CMP: ₹25.25 (-57.92%)) [Subs: 4]
+[P2:14/100] (#114/1373) Processing "qualiance-international-ltd"... ✓ INSERTED [ID: 113] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:15/100] (#115/1373) Processing "rays-of-belief-ltd"... ✓ INSERTED [ID: 114] (Status: LISTED, Year: 2026, CMP: ₹267.12 (11.77%)) [Subs: 8]
+[P2:16/100] (#116/1373) Processing "deepa-jewellers"... ✓ INSERTED [ID: 115] (Status: LISTED, Year: 2026, CMP: ₹191.72 (8.32%)) [Subs: 8]
+[P2:17/100] (#117/1373) Processing "farm-peace-ltd"... ✓ INSERTED [ID: 116] (Status: LISTED, Year: 2026, CMP: ₹39.79 (-32.56%)) [Subs: 4]
+[P2:18/100] (#118/1373) Processing "fly-hi-maritime-travels-ltd"... ✓ INSERTED [ID: 117] (Status: LISTED, Year: 2026, CMP: ₹38.34 (-62.41%)) [Subs: 4]
+[P2:19/100] (#119/1373) Processing "phychem-technologies-ltd"... ✓ INSERTED [ID: 118] (Status: LISTED, Year: 2026, CMP: ₹39.61 (-26.65%)) [Subs: 8]
+[P2:20/100] (#120/1373) Processing "shanti-inorganics-ltd"... ✓ INSERTED [ID: 119] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:21/100] (#121/1373) Processing "purple-style-labs-ltd"... ✓ INSERTED [ID: 120] (Status: LISTED, Year: 2026, CMP: ₹488 (-15.13%)) [Subs: 8]
+[P2:22/100] (#122/1373) Processing "ashutosh-fibre-ltd"... ✓ INSERTED [ID: 121] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:23/100] (#123/1373) Processing "complete-sports-management-india-ltd"... ✓ INSERTED [ID: 122] (Status: LISTED, Year: 2026, CMP: ₹185 (37.04%)) [Subs: 8]
+[P2:24/100] (#124/1373) Processing "priority-jewels-ltd"... ✓ INSERTED [ID: 123] (Status: LISTED, Year: 2026, CMP: ₹231.6 (15.8%)) [Subs: 8]
+[P2:25/100] (#125/1373) Processing "paluck-technologies-ltd"... ✓ INSERTED [ID: 124] (Status: LISTED, Year: 2026, CMP: ₹36.76 (-23.42%)) [Subs: 8]
+[P2:26/100] (#126/1373) Processing "esds-software-solution-ltd"... ✓ INSERTED [ID: 125] (Status: LISTED, Year: 2026, CMP: ₹1129.8 (163.36%)) [Subs: 8]
+[P2:27/100] (#127/1373) Processing "lumino-industries-ltd"... ✓ INSERTED [ID: 126] (Status: LISTED, Year: 2026, CMP: ₹91.94 (12.12%)) [Subs: 10]
+[P2:28/100] (#128/1373) Processing "kwick-forensic-solutions-ltd"... ✓ INSERTED [ID: 127] (Status: LISTED, Year: 2026, CMP: ₹138.25 (53.61%)) [Subs: 8]
+[P2:29/100] (#129/1373) Processing "sumax-engineering-ltd"... ✓ INSERTED [ID: 128] (Status: LISTED, Year: 2026) [Subs: 9]
+[P2:30/100] (#130/1373) Processing "annu-projects-ltd"... ✓ INSERTED [ID: 129] (Status: LISTED, Year: 2026, CMP: ₹38.2 (-61.41%)) [Subs: 8]
+[P2:31/100] (#131/1373) Processing "symbiotec-pharmalab-ltd"... ✓ INSERTED [ID: 130] (Status: LISTED, Year: 2026, CMP: ₹1598.6 (61.8%)) [Subs: 10]
+[P2:32/100] (#132/1373) Processing "abh-healthcare-ltd"... ✓ INSERTED [ID: 131] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:33/100] (#133/1373) Processing "madhur-knit-crafts-ltd"... ✓ INSERTED [ID: 132] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:34/100] (#134/1373) Processing "hy-tech-engineers-ltd"... ✓ INSERTED [ID: 133] (Status: LISTED, Year: 2026, CMP: ₹73.2 (38.11%)) [Subs: 8]
+[P2:35/100] (#135/1373) Processing "skyways-air-services-ltd"... ✓ INSERTED [ID: 134] (Status: LISTED, Year: 2026, CMP: ₹117 (-15.22%)) [Subs: 8]
+[P2:36/100] (#136/1373) Processing "augmont-enterprises-ltd"... ✓ INSERTED [ID: 135] (Status: LISTED, Year: 2026, CMP: ₹901.75 (14.44%)) [Subs: 10]
+[P2:37/100] (#137/1373) Processing "tempsens-instruments"... ✓ INSERTED [ID: 136] (Status: LISTED, Year: 2026, CMP: ₹513.7 (71.23%)) [Subs: 10]
+[P2:38/100] (#138/1373) Processing "dhanwel-hybrid-seeds-ltd"... ✓ INSERTED [ID: 137] (Status: LISTED, Year: 2026, CMP: ₹34.02 (-65.64%)) [Subs: 8]
+[P2:39/100] (#139/1373) Processing "mopshop-distribution-ltd"... ✓ INSERTED [ID: 138] (Status: LISTED, Year: 2026, CMP: ₹24.5 (-82.25%)) [Subs: 4]
+[P2:40/100] (#140/1373) Processing "gaja-alternative-asset-management-ltd"... ✓ INSERTED [ID: 139] (Status: LISTED, Year: 2026, CMP: ₹127.22 (-20.49%)) [Subs: 8]
+[P2:41/100] (#141/1373) Processing "sunshine-pictures-ltd"... ✓ INSERTED [ID: 140] (Status: LISTED, Year: 2026, CMP: ₹512.4 (42.33%)) [Subs: 8]
+[P2:42/100] (#142/1373) Processing "shankesh-jewellers-ltd"... ✓ INSERTED [ID: 141] (Status: LISTED, Year: 2026, CMP: ₹79.19 (-14.85%)) [Subs: 8]
+[P2:43/100] (#143/1373) Processing "lalithaa-jewellery-mart-ltd"... ✓ INSERTED [ID: 142] (Status: LISTED, Year: 2026, CMP: ₹316.65 (57.54%)) [Subs: 10]
+[P2:44/100] (#144/1373) Processing "horizon-industrial-parks-ltd"... ✓ INSERTED [ID: 143] (Status: LISTED, Year: 2026, CMP: ₹48.89 (-18.52%)) [Subs: 10]
+[P2:45/100] (#145/1373) Processing "skytech-infinite-platform-ltd"... ✓ INSERTED [ID: 144] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:46/100] (#146/1373) Processing "ens-enterprises-ltd"... ✓ INSERTED [ID: 145] (Status: LISTED, Year: 2026, CMP: ₹122.1 (32.72%)) [Subs: 8]
+[P2:47/100] (#147/1373) Processing "technocrats-plasma-systems-ltd"... ✓ INSERTED [ID: 146] (Status: LISTED, Year: 2026, CMP: ₹370 (180.3%)) [Subs: 8]
+[P2:48/100] (#148/1373) Processing "credent-connect-n-care-ltd"... ✓ INSERTED [ID: 147] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:49/100] (#149/1373) Processing "shiprocket-ltd"... ✓ INSERTED [ID: 148] (Status: LISTED, Year: 2026, CMP: ₹109.78 (13.18%)) [Subs: 10]
+[P2:50/100] (#150/1373) Processing "pramodini-medicare-ltd"... ✓ INSERTED [ID: 149] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:51/100] (#151/1373) Processing "behari-lal-engineering-ltd"... ✓ INSERTED [ID: 150] (Status: LISTED, Year: 2026, CMP: ₹408.35 (43.28%)) [Subs: 8]
+[P2:52/100] (#152/1373) Processing "qt-foods-ltd"... ✓ INSERTED [ID: 151] (Status: LISTED, Year: 2026, CMP: ₹40.3 (-64.96%)) [Subs: 4]
+[P2:53/100] (#153/1373) Processing "fascinate-textiles-ltd"... ✓ INSERTED [ID: 152] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:54/100] (#154/1373) Processing "sham-foam-ltd"... ✓ INSERTED [ID: 153] (Status: LISTED, Year: 2026, CMP: ₹82.5 (-36.54%)) [Subs: 4]
+[P2:55/100] (#155/1373) Processing "milky-mist-dairy-food-ltd"... ✓ INSERTED [ID: 154] (Status: LISTED, Year: 2026, CMP: ₹323.65 (131.18%)) [Subs: 10]
+[P2:56/100] (#156/1373) Processing "dhoot-transmission-ltd"... ✓ INSERTED [ID: 155] (Status: LISTED, Year: 2026, CMP: ₹1597.3 (83.39%)) [Subs: 10]
+[P2:57/100] (#157/1373) Processing "molbio-diagnostics-ltd"... ✓ INSERTED [ID: 156] (Status: LISTED, Year: 2026, CMP: ₹1495.5 (85.32%)) [Subs: 10]
+[P2:58/100] (#158/1373) Processing "leap-india-ltd"... ✓ INSERTED [ID: 157] (Status: LISTED, Year: 2026) [Subs: 10]
+[P2:59/100] (#159/1373) Processing "technocraft-ventures-ltd"... ✓ INSERTED [ID: 158] (Status: LISTED, Year: 2026, CMP: ₹492.2 (132.17%)) [Subs: 8]
+[P2:60/100] (#160/1373) Processing "optimystix-entertainment-india-ltd"... ✓ INSERTED [ID: 159] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:61/100] (#161/1373) Processing "lapl-automotive-ltd"... ✓ INSERTED [ID: 160] (Status: LISTED, Year: 2026, CMP: ₹108 (14.89%)) [Subs: 8]
+[P2:62/100] (#162/1373) Processing "ardee-industries-ltd"... ✓ INSERTED [ID: 161] (Status: LISTED, Year: 2026, CMP: ₹39.45 (-25.57%)) [Subs: 8]
+[P2:63/100] (#163/1373) Processing "aegeus-technologies-ltd"... ✓ INSERTED [ID: 162] (Status: LISTED, Year: 2026, CMP: ₹95.6 (-8.95%)) [Subs: 8]
+[P2:64/100] (#164/1373) Processing "anawil-wire-engineering-ltd"... ✓ INSERTED [ID: 163] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:65/100] (#165/1373) Processing "gvelectricals-ltd"... ✓ INSERTED [ID: 164] (Status: LISTED, Year: 2026, CMP: ₹99 (-23.85%)) [Subs: 8]
+[P2:66/100] (#166/1373) Processing "fusion-klassroom-edutech-ltd"... ✓ INSERTED [ID: 165] (Status: LISTED, Year: 2026, CMP: ₹173.8 (9.31%)) [Subs: 8]
+[P2:67/100] (#167/1373) Processing "dhaval-packaging-ltd"... ✓ INSERTED [ID: 166] (Status: LISTED, Year: 2026, CMP: ₹112.05 (15.52%)) [Subs: 9]
+[P2:68/100] (#168/1373) Processing "mv-electrosystems-ltd"... ✓ INSERTED [ID: 167] (Status: LISTED, Year: 2026, CMP: ₹801.35 (88.55%)) [Subs: 8]
+[P2:69/100] (#169/1373) Processing "oneindig-technologies-ltd"... ✓ INSERTED [ID: 168] (Status: LISTED, Year: 2026, CMP: ₹127.3 (32.6%)) [Subs: 8]
+[P2:70/100] (#170/1373) Processing "juniper-green-energy-ltd"... ✓ INSERTED [ID: 169] (Status: LISTED, Year: 2026, CMP: ₹248.57 (10.48%)) [Subs: 10]
+[P2:71/100] (#171/1373) Processing "manipal-health-enterprises-ltd"... ✓ INSERTED [ID: 170] (Status: LISTED, Year: 2026, CMP: ₹702.2 (19.02%)) [Subs: 10]
+[P2:72/100] (#172/1373) Processing "h-r-hygiene-products-ltd"... ✓ INSERTED [ID: 171] (Status: LISTED, Year: 2026, CMP: ₹65 (-26.14%)) [Subs: 8]
+[P2:73/100] (#173/1373) Processing "poojaa-precision-engg-ltd"... ✓ INSERTED [ID: 172] (Status: LISTED, Year: 2026, CMP: ₹882 (193.02%)) [Subs: 9]
+[P2:74/100] (#174/1373) Processing "propshop-events-exhibitions-ltd"... ✓ INSERTED [ID: 173] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:75/100] (#175/1373) Processing "advance-technoforge-ltd"... ✓ INSERTED [ID: 174] (Status: LISTED, Year: 2026) [Subs: 4]
+[P2:76/100] (#176/1373) Processing "silverstorm-parks-resorts-ltd"... ✓ INSERTED [ID: 175] (Status: LISTED, Year: 2026, CMP: ₹127 (-4.51%)) [Subs: 8]
+[P2:77/100] (#177/1373) Processing "indo-mim-ltd"... ✓ INSERTED [ID: 176] (Status: LISTED, Year: 2026, CMP: ₹1263.2 (160.45%)) [Subs: 10]
+[P2:78/100] (#178/1373) Processing "xtranet-technologies-ltd"... ✓ INSERTED [ID: 177] (Status: LISTED, Year: 2026, CMP: ₹262.05 (106.34%)) [Subs: 8]
+[P2:79/100] (#179/1373) Processing "lohia-corp-ltd"... ✓ INSERTED [ID: 178] (Status: LISTED, Year: 2026, CMP: ₹460.7 (8.4%)) [Subs: 10]
+[P2:80/100] (#180/1373) Processing "shree-balaji"... ✓ INSERTED [ID: 179] (Status: LISTED, Year: 2026, CMP: ₹45.1 (-35.57%)) [Subs: 8]
+[P2:81/100] (#181/1373) Processing "cube-highways-trust"... ✓ INSERTED [ID: 180] (Status: LISTED, Year: 2026, CMP: ₹153.2 (0.79%)) [Subs: 1]
+[P2:82/100] (#182/1373) Processing "metalic-technoforge-ltd"... ✓ INSERTED [ID: 181] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:83/100] (#183/1373) Processing "gulf-lloyds"... ✓ INSERTED [ID: 182] (Status: LISTED, Year: 2026) [Subs: 4]
+[P2:84/100] (#184/1373) Processing "caliber-mining-logistics-ltd"... ✓ INSERTED [ID: 183] (Status: LISTED, Year: 2026, CMP: ₹540.3 (27.43%)) [Subs: 8]
+[P2:85/100] (#185/1373) Processing "sotefin-bharat-limited"... ✓ INSERTED [ID: 184] (Status: LISTED, Year: 2026, CMP: ₹227 (21.39%)) [Subs: 8]
+[P2:86/100] (#186/1373) Processing "millworks-technologies-ltd"... ✓ INSERTED [ID: 185] (Status: LISTED, Year: 2026, CMP: ₹732.5 (121.3%)) [Subs: 8]
+[P2:87/100] (#187/1373) Processing "sbi-funds-management-ltd"... ✓ INSERTED [ID: 186] (Status: LISTED, Year: 2026, CMP: ₹533.55 (-7.05%)) [Subs: 12]
+[P2:88/100] (#188/1373) Processing "alpine-texworld-ltd"... ✓ INSERTED [ID: 187] (Status: LISTED, Year: 2026, CMP: ₹40.76 (-61.18%)) [Subs: 8]
+[P2:89/100] (#189/1373) Processing "laser-power-infra-ltd"... ✓ INSERTED [ID: 188] (Status: LISTED, Year: 2026, CMP: ₹189.99 (-11.22%)) [Subs: 8]
+[P2:90/100] (#190/1373) Processing "devson-catalyst-ltd"... ✓ INSERTED [ID: 189] (Status: LISTED, Year: 2026, CMP: ₹318 (169.49%)) [Subs: 9]
+[P2:91/100] (#191/1373) Processing "happy-steels-ltd"... ✓ INSERTED [ID: 190] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:92/100] (#192/1373) Processing "kusumgar-ltd"... ✓ INSERTED [ID: 191] (Status: LISTED, Year: 2026, CMP: ₹532.5 (27.09%)) [Subs: 10]
+[P2:93/100] (#193/1373) Processing "ic-electricals-company-ltd"... ✓ INSERTED [ID: 192] (Status: LISTED, Year: 2026) [Subs: 8]
+[P2:94/100] (#194/1373) Processing "knack-packaging-ltd"... ✓ INSERTED [ID: 193] (Status: LISTED, Year: 2026, CMP: ₹199.64 (17.44%)) [Subs: 10]
+[P2:95/100] (#195/1373) Processing "atharva-polyplast-ltd"... ✓ INSERTED [ID: 194] (Status: LISTED, Year: 2026, CMP: ₹155.8 (159.67%)) [Subs: 8]
+[P2:96/100] (#196/1373) Processing "sampark-india-logistics-ltd"... ✓ INSERTED [ID: 195] (Status: LISTED, Year: 2026, CMP: ₹139.05 (65.54%)) [Subs: 8]
+[P2:97/100] (#197/1373) Processing "kratikal-tech-ltd"... ✓ INSERTED [ID: 196] (Status: LISTED, Year: 2026, CMP: ₹160.8 (19.11%)) [Subs: 8]
+[P2:98/100] (#198/1373) Processing "seemax-resources-ltd"... ✓ INSERTED [ID: 197] (Status: LISTED, Year: 2026, CMP: ₹133.15 (-5.57%)) [Subs: 8]
+[P2:99/100] (#199/1373) Processing "teja-engineering-industries-ltd"... ✓ INSERTED [ID: 198] (Status: LISTED, Year: 2026) [Subs: 4]
+[P2:100/100] (#200/1373) Processing "vinit-mobile-ltd"... ✓ INSERTED [ID: 199] (Status: LISTED, Year: 2026) [Subs: 8]
+
+--- Completed Page 2/14: Inserted 99, Updated 1, Subs 791 ---
+
+================================================================================
+>>> [PAGE 3/14] Fetching feed items for Page 3...
+================================================================================
+✓ Loaded 100 items on Page 3.
+
+[P3:1/100] (#201/1373) Processing "aastha-spintex-ltd"... ✓ INSERTED [ID: 200] (Status: LISTED, Year: 2026, CMP: ₹23.1 (-83.01%)) [Subs: 8]
+[P3:2/100] (#202/1373) Processing "adon-agro-commodities-ltd"... ✓ INSERTED [ID: 201] (Status: LISTED, Year: 2026, CMP: ₹93.89 (34.13%)) [Subs: 8]
+[P3:3/100] (#203/1373) Processing "crazy-snacks-ltd"... ✓ INSERTED [ID: 202] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:4/100] (#204/1373) Processing "csm-technologies-ltd"... ✓ INSERTED [ID: 203] (Status: LISTED, Year: 2026, CMP: ₹79.1 (-30%)) [Subs: 10]
+[P3:5/100] (#205/1373) Processing "advit-jewels-ltd"... ✓ INSERTED [ID: 204] (Status: LISTED, Year: 2026, CMP: ₹334.35 (142.28%)) [Subs: 8]
+[P3:6/100] (#206/1373) Processing "waterways-leisure-tourism-ltd"... ✓ INSERTED [ID: 205] (Status: LISTED, Year: 2026, CMP: ₹85.81 (-89.38%)) [Subs: 8]
+[P3:7/100] (#207/1373) Processing "shreedhar-spinners-ltd"... ✓ INSERTED [ID: 206] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:8/100] (#208/1373) Processing "jivial-industries-ltd"... ✓ INSERTED [ID: 207] (Status: LISTED, Year: 2026, CMP: ₹69 (-64.8%)) [Subs: 4]
+[P3:9/100] (#209/1373) Processing "turtlemint-fintech-solutions-ltd"... ✓ INSERTED [ID: 208] (Status: LISTED, Year: 2026, CMP: ₹65 (-57.24%)) [Subs: 8]
+[P3:10/100] (#210/1373) Processing "anubhav-plast-ltd"... ✓ INSERTED [ID: 209] (Status: LISTED, Year: 2026, CMP: ₹36.3 (-54.63%)) [Subs: 8]
+[P3:11/100] (#211/1373) Processing "riyaasat-lifestyle-ltd"... ✓ INSERTED [ID: 210] (Status: LISTED, Year: 2026, CMP: ₹104.6 (-1.32%)) [Subs: 8]
+[P3:12/100] (#212/1373) Processing "avience-biomedicals-ltd"... ✓ INSERTED [ID: 211] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:13/100] (#213/1373) Processing "leapfrog-engineering-services-ltd"... ✓ INSERTED [ID: 212] (Status: LISTED, Year: 2026, CMP: ₹19.47 (-15.35%)) [Subs: 8]
+[P3:14/100] (#214/1373) Processing "liotech-industries-ltd"... ✓ INSERTED [ID: 213] (Status: LISTED, Year: 2026, CMP: ₹105 (-67.29%)) [Subs: 4]
+[P3:15/100] (#215/1373) Processing "clay-craft-india-ltd"... ✓ INSERTED [ID: 214] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:16/100] (#216/1373) Processing "diksha-polymers-ltd"... ✓ INSERTED [ID: 215] (Status: LISTED, Year: 2026, CMP: ₹190.05 (69.69%)) [Subs: 4]
+[P3:17/100] (#217/1373) Processing "horizon-reclaim"... ✓ INSERTED [ID: 216] (Status: LISTED, Year: 2026, CMP: ₹125.4 (21.75%)) [Subs: 8]
+[P3:18/100] (#218/1373) Processing "susan-electricals-india-ltd"... ✓ INSERTED [ID: 217] (Status: LISTED, Year: 2026, CMP: ₹190.45 (49.96%)) [Subs: 8]
+[P3:19/100] (#219/1373) Processing "utkal-speciality-industries-india-ltd"... ✓ INSERTED [ID: 218] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:20/100] (#220/1373) Processing "hexagon-nutrition-ltd"... ✓ INSERTED [ID: 219] (Status: LISTED, Year: 2026, CMP: ₹59.07 (31.27%)) [Subs: 8]
+[P3:21/100] (#221/1373) Processing "genxai-analytics-ltd"... ✓ INSERTED [ID: 220] (Status: LISTED, Year: 2026) [Subs: 9]
+[P3:22/100] (#222/1373) Processing "vahh-chemicals-ltd"... ✓ INSERTED [ID: 221] (Status: LISTED, Year: 2026, CMP: ₹46 (-23.33%)) [Subs: 4]
+[P3:23/100] (#223/1373) Processing "uhm-vacation-ltd"... ✓ INSERTED [ID: 222] (Status: LISTED, Year: 2026, CMP: ₹27.49 (-83.44%)) [Subs: 8]
+[P3:24/100] (#224/1373) Processing "cmr-green-technologies-ltd"... ✓ INSERTED [ID: 223] (Status: LISTED, Year: 2026, CMP: ₹211.42 (10.11%)) [Subs: 10]
+[P3:25/100] (#225/1373) Processing "merritronix-ltd"... ✓ INSERTED [ID: 224] (Status: LISTED, Year: 2026, CMP: ₹388.45 (160.7%)) [Subs: 8]
+[P3:26/100] (#226/1373) Processing "aureate-tradde-ltd"... ✓ INSERTED [ID: 225] (Status: LISTED, Year: 2026, CMP: ₹47.5 (-32.14%)) [Subs: 4]
+[P3:27/100] (#227/1373) Processing "smr-jewels-ltd"... ✓ INSERTED [ID: 226] (Status: LISTED, Year: 2026, CMP: ₹87 (-32.03%)) [Subs: 8]
+[P3:28/100] (#228/1373) Processing "rajnandini-fashion-india-ltd"... ✓ INSERTED [ID: 227] (Status: LISTED, Year: 2026, CMP: ₹21.33 (-66.14%)) [Subs: 8]
+[P3:29/100] (#229/1373) Processing "yaashvi-jewellers-ltd"... ✓ INSERTED [ID: 228] (Status: LISTED, Year: 2026, CMP: ₹93.85 (13.07%)) [Subs: 4]
+[P3:30/100] (#230/1373) Processing "m-r-maniveni-foods-ltd"... ✓ INSERTED [ID: 229] (Status: LISTED, Year: 2026, CMP: ₹25.9 (-50.19%)) [Subs: 8]
+[P3:31/100] (#231/1373) Processing "bio-medica-laboratories-ltd"... ✓ INSERTED [ID: 230] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:32/100] (#232/1373) Processing "q-line-biotech-ltd"... ✓ INSERTED [ID: 231] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:33/100] (#233/1373) Processing "autofurnish-ltd"... ✓ INSERTED [ID: 232] (Status: LISTED, Year: 2026, CMP: ₹132 (221.95%)) [Subs: 4]
+[P3:34/100] (#234/1373) Processing "harikanta-overseas-ltd"... ✓ INSERTED [ID: 233] (Status: LISTED, Year: 2026, CMP: ₹56.7 (-37.69%)) [Subs: 8]
+[P3:35/100] (#235/1373) Processing "vegorama-punjabi-angithi-ltd"... ✓ INSERTED [ID: 234] (Status: LISTED, Year: 2026, CMP: ₹296.95 (285.65%)) [Subs: 8]
+[P3:36/100] (#236/1373) Processing "teamtech-formwork-solutions-ltd"... ✓ INSERTED [ID: 235] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:37/100] (#237/1373) Processing "nfp-sampoorna-foods"... ✓ INSERTED [ID: 236] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:38/100] (#238/1373) Processing "rfbl-flexi-pack-ltd"... ✓ INSERTED [ID: 237] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:39/100] (#239/1373) Processing "goldline-pharmaceutical-ltd"... ✓ INSERTED [ID: 238] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:40/100] (#240/1373) Processing "simca-advertising-ltd"... ✓ INSERTED [ID: 239] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:41/100] (#241/1373) Processing "bagmane-prime-office"... ✓ INSERTED [ID: 240] (Status: LISTED, Year: 2026, CMP: ₹106.33 (6.33%)) [Subs: 1]
+[P3:42/100] (#242/1373) Processing "recode-studios-limited"... ✓ INSERTED [ID: 241] (Status: LISTED, Year: 2026, CMP: ₹332.7 (110.57%)) [Subs: 8]
+[P3:43/100] (#243/1373) Processing "value-360-communications-ltd"... ✓ INSERTED [ID: 242] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:44/100] (#244/1373) Processing "onemi-technology-solutions-ltd"... ✓ INSERTED [ID: 243] (Status: LISTED, Year: 2026, CMP: ₹337.8 (97.54%)) [Subs: 8]
+[P3:45/100] (#245/1373) Processing "amba-auto-sales-services-ltd"... ✓ INSERTED [ID: 244] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:46/100] (#246/1373) Processing "muthoot-fincorp-ltd"... ✓ INSERTED [ID: 245] (Status: CLOSED, Year: 2026) [Subs: 4]
+[P3:47/100] (#247/1373) Processing "adisoft-technologies-ltd"... ✓ INSERTED [ID: 246] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:48/100] (#248/1373) Processing "citius-transnet-investment-trust"... ✓ INSERTED [ID: 247] (Status: LISTED, Year: 2026, CMP: ₹113.65 (13.65%)) [Subs: 1]
+[P3:49/100] (#249/1373) Processing "mehul-telecom-ltd"... ✓ INSERTED [ID: 248] (Status: LISTED, Year: 2026, CMP: ₹121.05 (23.52%)) [Subs: 8]
+[P3:50/100] (#250/1373) Processing "om-power-transmission-ltd"... ✓ INSERTED [ID: 249] (Status: LISTED, Year: 2026, CMP: ₹133.75 (-23.57%)) [Subs: 8]
+[P3:51/100] (#251/1373) Processing "safety-controls-devices-ltd"... ✓ INSERTED [ID: 250] (Status: LISTED, Year: 2026, CMP: ₹72 (-10%)) [Subs: 8]
+[P3:52/100] (#252/1373) Processing "emiac-technologies-ltd"... ✓ INSERTED [ID: 251] (Status: LISTED, Year: 2026, CMP: ₹86.1 (-12.14%)) [Subs: 8]
+[P3:53/100] (#253/1373) Processing "vivid-electromech-ltd"... ✓ INSERTED [ID: 252] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:54/100] (#254/1373) Processing "sai-parenterals-ltd"... ✓ INSERTED [ID: 253] (Status: LISTED, Year: 2026, CMP: ₹492.3 (25.59%)) [Subs: 8]
+[P3:55/100] (#255/1373) Processing "powerica-ltd"... ✓ INSERTED [ID: 254] (Status: LISTED, Year: 2026, CMP: ₹482.25 (22.09%)) [Subs: 10]
+[P3:56/100] (#256/1373) Processing "highness-microelectronics-ltd"... ✓ INSERTED [ID: 255] (Status: LISTED, Year: 2026, CMP: ₹372.95 (210.79%)) [Subs: 8]
+[P3:57/100] (#257/1373) Processing "amir-chand-jagdish-kumar"... ✓ INSERTED [ID: 256] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:58/100] (#258/1373) Processing "tipco-engineering-india-ltd"... ✓ INSERTED [ID: 257] (Status: LISTED, Year: 2026, CMP: ₹395.35 (344.21%)) [Subs: 8]
+[P3:59/100] (#259/1373) Processing "speciality-medicines-ltd"... ✓ INSERTED [ID: 258] (Status: LISTED, Year: 2026, CMP: ₹159.95 (28.99%)) [Subs: 8]
+[P3:60/100] (#260/1373) Processing "central-mine-planning-design-institute-ltd"... ✓ INSERTED [ID: 259] (Status: LISTED, Year: 2026, CMP: ₹180.16 (4.74%)) [Subs: 12]
+[P3:61/100] (#261/1373) Processing "novus-loyalty-ltd"... ✓ INSERTED [ID: 260] (Status: LISTED, Year: 2026, CMP: ₹177.65 (21.68%)) [Subs: 8]
+[P3:62/100] (#262/1373) Processing "gsp-crop-science-ltd"... ✓ INSERTED [ID: 261] (Status: LISTED, Year: 2026, CMP: ₹408.45 (27.64%)) [Subs: 8]
+[P3:63/100] (#263/1373) Processing "apsis-aerocom-ltd"... ✓ INSERTED [ID: 262] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:64/100] (#264/1373) Processing "raajmarg-infra-investment-trust"... ✓ INSERTED [ID: 263] (Status: LISTED, Year: 2026, CMP: ₹118.68 (18.68%)) [Subs: 1]
+[P3:65/100] (#265/1373) Processing "innovision-ltd"... ✓ INSERTED [ID: 264] (Status: LISTED, Year: 2026, CMP: ₹245.71 (-52.66%)) [Subs: 8]
+[P3:66/100] (#266/1373) Processing "rajputana-stainless-ltd"... ✓ INSERTED [ID: 265] (Status: LISTED, Year: 2026, CMP: ₹159.01 (30.34%)) [Subs: 8]
+[P3:67/100] (#267/1373) Processing "srinibas-pradhan-constructions-ltd"... ✓ INSERTED [ID: 266] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:68/100] (#268/1373) Processing "elfin-agro-india-ltd"... ✓ INSERTED [ID: 267] (Status: LISTED, Year: 2026, CMP: ₹90.94 (93.49%)) [Subs: 4]
+[P3:69/100] (#269/1373) Processing "sedemac-mechatronics-ltd"... ✓ INSERTED [ID: 268] (Status: LISTED, Year: 2026, CMP: ₹3074.7 (127.42%)) [Subs: 10]
+[P3:70/100] (#270/1373) Processing "acetech-e-commerce-ltd"... ✓ INSERTED [ID: 269] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:71/100] (#271/1373) Processing "striders-impex-ltd"... ✓ INSERTED [ID: 270] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:72/100] (#272/1373) Processing "omnitech-engineering-ltd"... ✓ INSERTED [ID: 271] (Status: LISTED, Year: 2026, CMP: ₹526.75 (132.05%)) [Subs: 10]
+[P3:73/100] (#273/1373) Processing "yaap-digital-ltd"... ✓ INSERTED [ID: 272] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:74/100] (#274/1373) Processing "pngs-reva-diamond-jewellery-ltd"... ✓ INSERTED [ID: 273] (Status: LISTED, Year: 2026, CMP: ₹539.5 (39.77%)) [Subs: 10]
+[P3:75/100] (#275/1373) Processing "kiaasa-retail-ltd"... ✓ INSERTED [ID: 274] (Status: LISTED, Year: 2026, CMP: ₹41.52 (-67.31%)) [Subs: 8]
+[P3:76/100] (#276/1373) Processing "accord-transformer-switchgear-ltd"... ✓ INSERTED [ID: 275] (Status: LISTED, Year: 2026, CMP: ₹91.63 (99.2%)) [Subs: 8]
+[P3:77/100] (#277/1373) Processing "mobilise-app-lab-ltd"... ✓ INSERTED [ID: 276] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:78/100] (#278/1373) Processing "shree-ram-twistex-ltd"... ✓ INSERTED [ID: 277] (Status: LISTED, Year: 2026, CMP: ₹36 (-65.38%)) [Subs: 8]
+[P3:79/100] (#279/1373) Processing "clean-max-enviro-energy-solutions-ltd"... ✓ INSERTED [ID: 278] (Status: LISTED, Year: 2026, CMP: ₹1226.4 (16.47%)) [Subs: 10]
+[P3:80/100] (#280/1373) Processing "manilam-industries-india-ltd"... ✓ INSERTED [ID: 279] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:81/100] (#281/1373) Processing "gaudium-ivf-women-health-ltd"... ✓ INSERTED [ID: 280] (Status: LISTED, Year: 2026, CMP: ₹99.57 (26.04%)) [Subs: 8]
+[P3:82/100] (#282/1373) Processing "yashhtej-industries"... ✓ INSERTED [ID: 281] (Status: LISTED, Year: 2026, CMP: ₹46 (-58.18%)) [Subs: 4]
+[P3:83/100] (#283/1373) Processing "fractal-industries-ltd"... ✓ INSERTED [ID: 282] (Status: LISTED, Year: 2026, CMP: ₹195 (-9.72%)) [Subs: 8]
+[P3:84/100] (#284/1373) Processing "marushika-technology"... ✓ INSERTED [ID: 283] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:85/100] (#285/1373) Processing "aye-finance-ltd"... ✓ INSERTED [ID: 284] (Status: LISTED, Year: 2026, CMP: ₹139.25 (7.95%)) [Subs: 8]
+[P3:86/100] (#286/1373) Processing "fractal-analytics-ltd"... ✓ INSERTED [ID: 285] (Status: LISTED, Year: 2026, CMP: ₹818.45 (-9.06%)) [Subs: 10]
+[P3:87/100] (#287/1373) Processing "pan-hr-solutions-ltd"... ✓ INSERTED [ID: 286] (Status: LISTED, Year: 2026, CMP: ₹49.5 (-36.54%)) [Subs: 8]
+[P3:88/100] (#288/1373) Processing "biopol-chemicals-ltd"... ✓ INSERTED [ID: 287] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:89/100] (#289/1373) Processing "grover-jewells-ltd"... ✓ INSERTED [ID: 288] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:90/100] (#290/1373) Processing "brandman-retail-ltd"... ✓ INSERTED [ID: 289] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:91/100] (#291/1373) Processing "muthoot-fincorp-ltd"... ✓ UPDATED [ID: 245] (Status: CLOSED, Year: 2026)
+[P3:92/100] (#292/1373) Processing "ckk-retail-mart-ltd"... ✓ INSERTED [ID: 290] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:93/100] (#293/1373) Processing "msafe-equipments-ltd"... ✓ INSERTED [ID: 291] (Status: LISTED, Year: 2026, CMP: ₹234.2 (90.41%)) [Subs: 8]
+[P3:94/100] (#294/1373) Processing "kanishk-aluminium-india-ltd"... ✓ INSERTED [ID: 292] (Status: LISTED, Year: 2026, CMP: ₹24.15 (-66.92%)) [Subs: 4]
+[P3:95/100] (#295/1373) Processing "accretion-nutraveda-ltd"... ✓ INSERTED [ID: 293] (Status: LISTED, Year: 2026, CMP: ₹320 (148.06%)) [Subs: 8]
+[P3:96/100] (#296/1373) Processing "kasturi-metal-composite-ltd"... ✓ INSERTED [ID: 294] (Status: LISTED, Year: 2026, CMP: ₹55.32 (-13.56%)) [Subs: 8]
+[P3:97/100] (#297/1373) Processing "hannah-joseph-hospital-ltd"... ✓ INSERTED [ID: 295] (Status: LISTED, Year: 2026, CMP: ₹113.5 (62.14%)) [Subs: 8]
+[P3:98/100] (#298/1373) Processing "shayona-engineering-ltd"... ✓ INSERTED [ID: 296] (Status: LISTED, Year: 2026, CMP: ₹188 (30.56%)) [Subs: 8]
+[P3:99/100] (#299/1373) Processing "krm-ayurveda-ltd"... ✓ INSERTED [ID: 297] (Status: LISTED, Year: 2026) [Subs: 8]
+[P3:100/100] (#300/1373) Processing "digilogic-systems-ltd"... ✓ INSERTED [ID: 298] (Status: LISTED, Year: 2026, CMP: ₹182.25 (75.24%)) [Subs: 8]
+
+--- Completed Page 3/14: Inserted 99, Updated 1, Subs 748 ---
+
+================================================================================
+>>> [PAGE 4/14] Fetching feed items for Page 4...
+================================================================================
+✓ Loaded 100 items on Page 4.
+
+[P4:1/100] (#301/1373) Processing "shadowfax-technologies-ltd"... ✓ INSERTED [ID: 299] (Status: LISTED, Year: 2026, CMP: ₹307.25 (147.78%)) [Subs: 10]
+[P4:2/100] (#302/1373) Processing "power-finance-corporation-limited"... ✓ INSERTED [ID: 300] (Status: ALLOTTED, Year: 2026)
+[P4:3/100] (#303/1373) Processing "aritas-vinyl-ltd"... ✓ INSERTED [ID: 301] (Status: LISTED, Year: 2026, CMP: ₹13.4 (-71.49%)) [Subs: 8]
+[P4:4/100] (#304/1373) Processing "armour-security-india-ltd"... ✓ INSERTED [ID: 302] (Status: LISTED, Year: 2026) [Subs: 8]
+[P4:5/100] (#305/1373) Processing "indo-smc-limited"... ✓ INSERTED [ID: 303] (Status: LISTED, Year: 2026, CMP: ₹308.3 (106.91%)) [Subs: 8]
+[P4:6/100] (#306/1373) Processing "gre-renew-enertech-ltd"... ✓ INSERTED [ID: 304] (Status: LISTED, Year: 2026, CMP: ₹205 (95.24%)) [Subs: 8]
+[P4:7/100] (#307/1373) Processing "amagi-media-labs-ltd"... ✓ INSERTED [ID: 305] (Status: LISTED, Year: 2026, CMP: ₹575 (59.28%)) [Subs: 8]
+[P4:8/100] (#308/1373) Processing "narmadesh-brass-industries-ltd"... ✓ INSERTED [ID: 306] (Status: LISTED, Year: 2026, CMP: ₹307.3 (-40.33%)) [Subs: 4]
+[P4:9/100] (#309/1373) Processing "avana-electrosystems-ltd"... ✓ INSERTED [ID: 307] (Status: LISTED, Year: 2026) [Subs: 8]
+[P4:10/100] (#310/1373) Processing "defrail-technologies-ltd"... ✓ INSERTED [ID: 308] (Status: LISTED, Year: 2026, CMP: ₹70 (-5.41%)) [Subs: 8]
+[P4:11/100] (#311/1373) Processing "bharat-coking-coal-ltd"... ✓ INSERTED [ID: 309] (Status: LISTED, Year: 2026, CMP: ₹30.46 (32.43%)) [Subs: 12]
+[P4:12/100] (#312/1373) Processing "victory-electric-vehicles-international-ltd"... ✓ INSERTED [ID: 310] (Status: LISTED, Year: 2026) [Subs: 3]
+[P4:13/100] (#313/1373) Processing "yajur-fibres-ltd"... ✓ INSERTED [ID: 311] (Status: LISTED, Year: 2026, CMP: ₹33.5 (-80.75%)) [Subs: 8]
+[P4:14/100] (#314/1373) Processing "adani-enterprises-limited"... ✓ INSERTED [ID: 312] (Status: LISTED, Year: 2026)
+[P4:15/100] (#315/1373) Processing "gabion-technologies-india-ltd"... ✓ INSERTED [ID: 313] (Status: LISTED, Year: 2026, CMP: ₹102 (25.93%)) [Subs: 8]
+[P4:16/100] (#316/1373) Processing "modern-diagnostic-research-centre-ltd"... ✓ INSERTED [ID: 314] (Status: LISTED, Year: 2026) [Subs: 8]
+[P4:17/100] (#317/1373) Processing "e-to-e-transportation-infrastructure-ltd"... ✓ INSERTED [ID: 315] (Status: LISTED, Year: 2026) [Subs: 8]
+[P4:18/100] (#318/1373) Processing "nanta-tech-ltd"... ✓ INSERTED [ID: 316] (Status: LISTED, Year: 2025, CMP: ₹361.65 (64.39%)) [Subs: 8]
+[P4:19/100] (#319/1373) Processing "apollo-techno-industries-ltd"... ✓ INSERTED [ID: 317] (Status: LISTED, Year: 2025, CMP: ₹83.5 (-35.77%)) [Subs: 8]
+[P4:20/100] (#320/1373) Processing "dhara-rail-projects-ltd"... ✓ INSERTED [ID: 318] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:21/100] (#321/1373) Processing "bai-kakaji-polymers-ltd"... ✓ INSERTED [ID: 319] (Status: LISTED, Year: 2025, CMP: ₹256.65 (37.98%)) [Subs: 8]
+[P4:22/100] (#322/1373) Processing "admach-systems-ltd"... ✓ INSERTED [ID: 320] (Status: LISTED, Year: 2025, CMP: ₹553.1 (131.42%)) [Subs: 8]
+[P4:23/100] (#323/1373) Processing "sundrex-oil-company-ltd"... ✓ INSERTED [ID: 321] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:24/100] (#324/1373) Processing "epw-india-ltd"... ✓ INSERTED [ID: 322] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:25/100] (#325/1373) Processing "dachepalli-publishers-ltd"... ✓ INSERTED [ID: 323] (Status: LISTED, Year: 2025, CMP: ₹99.05 (-2.89%)) [Subs: 8]
+[P4:26/100] (#326/1373) Processing "gujarat-kidney-super-speciality-ltd"... ✓ INSERTED [ID: 324] (Status: LISTED, Year: 2025, CMP: ₹149.28 (30.95%)) [Subs: 8]
+[P4:27/100] (#327/1373) Processing "shyam-dhani-industries"... ✓ INSERTED [ID: 325] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:28/100] (#328/1373) Processing "global-ocean-logistics-india-ltd"... ✓ INSERTED [ID: 326] (Status: LISTED, Year: 2025, CMP: ₹96 (23.08%)) [Subs: 8]
+[P4:29/100] (#329/1373) Processing "marc-technocrats-ltd"... ✓ INSERTED [ID: 327] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:30/100] (#330/1373) Processing "ksh-international"... ✓ INSERTED [ID: 328] (Status: LISTED, Year: 2025, CMP: ₹1009.35 (162.85%)) [Subs: 8]
+[P4:31/100] (#331/1373) Processing "neptune-logitek-ltd"... ✓ INSERTED [ID: 329] (Status: LISTED, Year: 2025, CMP: ₹27.51 (-78.17%)) [Subs: 4]
+[P4:32/100] (#332/1373) Processing "exim-routes-ltd"... ✓ INSERTED [ID: 330] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:33/100] (#333/1373) Processing "stanbik-agro-ltd"... ✓ INSERTED [ID: 331] (Status: LISTED, Year: 2025, CMP: ₹22.05 (-26.5%)) [Subs: 4]
+[P4:34/100] (#334/1373) Processing "ashwini-container-movers-ltd"... ✓ INSERTED [ID: 332] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:35/100] (#335/1373) Processing "icici-prudential-asset-management-co-ltd"... ✓ INSERTED [ID: 333] (Status: LISTED, Year: 2025, CMP: ₹2961.4 (36.79%)) [Subs: 10]
+[P4:36/100] (#336/1373) Processing "hrs-aluglaze-ltd"... ✓ INSERTED [ID: 334] (Status: LISTED, Year: 2025, CMP: ₹250 (160.42%)) [Subs: 8]
+[P4:37/100] (#337/1373) Processing "pajson-agro-india-ltd"... ✓ INSERTED [ID: 335] (Status: LISTED, Year: 2025, CMP: ₹341.45 (189.36%)) [Subs: 8]
+[P4:38/100] (#338/1373) Processing "unisem-agritech-ltd"... ✓ INSERTED [ID: 336] (Status: LISTED, Year: 2025, CMP: ₹38.5 (-40.77%)) [Subs: 8]
+[P4:39/100] (#339/1373) Processing "shipwaves-online-ltd"... ✓ INSERTED [ID: 337] (Status: LISTED, Year: 2025, CMP: ₹2.92 (-75.67%)) [Subs: 4]
+[P4:40/100] (#340/1373) Processing "park-medi-world-ltd"... ✓ INSERTED [ID: 338] (Status: LISTED, Year: 2025, CMP: ₹238.05 (46.94%)) [Subs: 8]
+[P4:41/100] (#341/1373) Processing "nephrocare-health-services-ltd"... ✓ INSERTED [ID: 339] (Status: LISTED, Year: 2025, CMP: ₹655.8 (42.57%)) [Subs: 10]
+[P4:42/100] (#342/1373) Processing "prodocs-solutions-ltd"... ✓ INSERTED [ID: 340] (Status: LISTED, Year: 2025, CMP: ₹141 (2.17%)) [Subs: 8]
+[P4:43/100] (#343/1373) Processing "corona-remedies-ltd"... ✓ INSERTED [ID: 341] (Status: LISTED, Year: 2025, CMP: ₹2263.2 (113.11%)) [Subs: 10]
+[P4:44/100] (#344/1373) Processing "k-v-toys-india-ltd"... ✓ INSERTED [ID: 342] (Status: LISTED, Year: 2025, CMP: ₹204 (-14.64%)) [Subs: 8]
+[P4:45/100] (#345/1373) Processing "wakefit-innovations-ltd"... ✓ INSERTED [ID: 343] (Status: LISTED, Year: 2025, CMP: ₹134.59 (-30.98%)) [Subs: 8]
+[P4:46/100] (#346/1373) Processing "riddhi-display-equipments-ltd"... ✓ INSERTED [ID: 344] (Status: LISTED, Year: 2025, CMP: ₹25.3 (-74.7%)) [Subs: 8]
+[P4:47/100] (#347/1373) Processing "flywings-simulator-training-centre-ltd"... ✓ INSERTED [ID: 345] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:48/100] (#348/1373) Processing "encompass-design-india-ltd"... ✓ INSERTED [ID: 346] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:49/100] (#349/1373) Processing "methodhub-software-ltd"... ✓ INSERTED [ID: 347] (Status: LISTED, Year: 2025, CMP: ₹72.05 (-62.86%)) [Subs: 8]
+[P4:50/100] (#350/1373) Processing "western-overseas-study-abroad-ltd"... ✓ INSERTED [ID: 348] (Status: LISTED, Year: 2025, CMP: ₹18.97 (-66.13%)) [Subs: 4]
+[P4:51/100] (#351/1373) Processing "luxury-time-ltd"... ✓ INSERTED [ID: 349] (Status: LISTED, Year: 2025, CMP: ₹58.16 (-29.07%)) [Subs: 8]
+[P4:52/100] (#352/1373) Processing "shri-kanha-stainless-ltd"... ✓ INSERTED [ID: 350] (Status: LISTED, Year: 2025) [Subs: 3]
+[P4:53/100] (#353/1373) Processing "vidya-wires-ltd"... ✓ INSERTED [ID: 351] (Status: LISTED, Year: 2025, CMP: ₹73.8 (41.92%)) [Subs: 8]
+[P4:54/100] (#354/1373) Processing "aequs-ltd"... ✓ INSERTED [ID: 352] (Status: LISTED, Year: 2025, CMP: ₹224 (80.65%)) [Subs: 10]
+[P4:55/100] (#355/1373) Processing "meesho-ltd"... ✓ INSERTED [ID: 353] (Status: LISTED, Year: 2025, CMP: ₹259.92 (134.16%)) [Subs: 8]
+[P4:56/100] (#356/1373) Processing "helloji-holidays-ltd"... ✓ INSERTED [ID: 354] (Status: LISTED, Year: 2025, CMP: ₹118.45 (0.38%)) [Subs: 8]
+[P4:57/100] (#357/1373) Processing "neochem-bio-solutions-ltd"... ✓ INSERTED [ID: 355] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:58/100] (#358/1373) Processing "speb-adhesives-ltd"... ✓ INSERTED [ID: 356] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:59/100] (#359/1373) Processing "astron-multigrain-ltd"... ✓ INSERTED [ID: 357] (Status: LISTED, Year: 2025, CMP: ₹15.06 (-76.1%)) [Subs: 4]
+[P4:60/100] (#360/1373) Processing "clear-secured-services-ltd"... ✓ INSERTED [ID: 358] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:61/100] (#361/1373) Processing "invicta-diagnostic-ltd"... ✓ INSERTED [ID: 359] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:62/100] (#362/1373) Processing "ravelcare-ltd"... ✓ INSERTED [ID: 360] (Status: LISTED, Year: 2025, CMP: ₹93.88 (-27.78%)) [Subs: 8]
+[P4:63/100] (#363/1373) Processing "logiciel-solutions-ltd"... ✓ INSERTED [ID: 361] (Status: LISTED, Year: 2025, CMP: ₹24 (-87.56%)) [Subs: 8]
+[P4:64/100] (#364/1373) Processing "purple-wave-infocom-ltd"... ✓ INSERTED [ID: 362] (Status: LISTED, Year: 2025, CMP: ₹738.95 (486.47%)) [Subs: 8]
+[P4:65/100] (#365/1373) Processing "exato-technologies-ltd"... ✓ INSERTED [ID: 363] (Status: LISTED, Year: 2025, CMP: ₹592.05 (322.89%)) [Subs: 8]
+[P4:66/100] (#366/1373) Processing "k-k-silk-mills-ltd"... ✓ INSERTED [ID: 364] (Status: LISTED, Year: 2025, CMP: ₹8.1 (-78.68%)) [Subs: 8]
+[P4:67/100] (#367/1373) Processing "mother-nutri-foods-ltd"... ✓ INSERTED [ID: 365] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:68/100] (#368/1373) Processing "ssmd-agrotech-india-ltd"... ✓ INSERTED [ID: 366] (Status: LISTED, Year: 2026, CMP: ₹46 (-61.98%))
+[P4:69/100] (#369/1373) Processing "sudeep-pharma-ltd"... ✓ INSERTED [ID: 367] (Status: LISTED, Year: 2025, CMP: ₹1191.5 (100.93%)) [Subs: 8]
+[P4:70/100] (#370/1373) Processing "gallard-steel-limited"... ✓ INSERTED [ID: 368] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:71/100] (#371/1373) Processing "excelsoft-technologies-ltd"... ✓ INSERTED [ID: 369] (Status: LISTED, Year: 2025, CMP: ₹71.83 (-40.14%)) [Subs: 8]
+[P4:72/100] (#372/1373) Processing "capillary-technologies-india-ltd"... ✓ INSERTED [ID: 370] (Status: LISTED, Year: 2025, CMP: ₹515.05 (-10.74%)) [Subs: 10]
+[P4:73/100] (#373/1373) Processing "fujiyama-power-systems-ltd"... ✓ INSERTED [ID: 371] (Status: LISTED, Year: 2025, CMP: ₹298.6 (30.96%)) [Subs: 10]
+[P4:74/100] (#374/1373) Processing "tenneco-clean-air-india-ltd"... ✓ INSERTED [ID: 372] (Status: LISTED, Year: 2025, CMP: ₹454.95 (14.6%)) [Subs: 8]
+[P4:75/100] (#375/1373) Processing "workmates-core2cloud-solution-ltd"... ✓ INSERTED [ID: 373] (Status: LISTED, Year: 2025, CMP: ₹369.05 (80.91%)) [Subs: 8]
+[P4:76/100] (#376/1373) Processing "emmvee-photovoltaic-power-ltd"... ✓ INSERTED [ID: 374] (Status: LISTED, Year: 2025, CMP: ₹258.75 (19.24%)) [Subs: 8]
+[P4:77/100] (#377/1373) Processing "mahamaya-lifesciences-ltd"... ✓ INSERTED [ID: 375] (Status: LISTED, Year: 2025, CMP: ₹150.1 (31.67%)) [Subs: 8]
+[P4:78/100] (#378/1373) Processing "physicswallah-ltd"... ✓ INSERTED [ID: 376] (Status: LISTED, Year: 2025) [Subs: 10]
+[P4:79/100] (#379/1373) Processing "shining-tools-ltd"... ✓ INSERTED [ID: 377] (Status: LISTED, Year: 2025, CMP: ₹278.1 (143.95%)) [Subs: 4]
+[P4:80/100] (#380/1373) Processing "curis-lifesciences-ltd"... ✓ INSERTED [ID: 378] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:81/100] (#381/1373) Processing "pine-labs-ltd"... ✓ INSERTED [ID: 379] (Status: LISTED, Year: 2025, CMP: ₹159.75 (-27.71%)) [Subs: 10]
+[P4:82/100] (#382/1373) Processing "finbud-financial-services-ltd"... ✓ INSERTED [ID: 380] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:83/100] (#383/1373) Processing "shreeji-global-fmcg-ltd"... ✓ INSERTED [ID: 381] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:84/100] (#384/1373) Processing "billionbrains-garage-ventures-ltd"... ✓ INSERTED [ID: 382] (Status: LISTED, Year: 2025, CMP: ₹224.57 (124.57%)) [Subs: 8]
+[P4:85/100] (#385/1373) Processing "lenskart-solutions-ltd"... ✓ INSERTED [ID: 383] (Status: LISTED, Year: 2025, CMP: ₹744.35 (85.16%)) [Subs: 10]
+[P4:86/100] (#386/1373) Processing "studds-accessories-ltd"... ✓ INSERTED [ID: 384] (Status: LISTED, Year: 2025, CMP: ₹411.2 (-29.71%)) [Subs: 8]
+[P4:87/100] (#387/1373) Processing "safecure-services-ltd"... ✓ INSERTED [ID: 385] (Status: LISTED, Year: 2025, CMP: ₹19.5 (-80.88%)) [Subs: 4]
+[P4:88/100] (#388/1373) Processing "orkla-india-ltd"... ✓ INSERTED [ID: 386] (Status: LISTED, Year: 2025, CMP: ₹545.25 (-25.31%)) [Subs: 10]
+[P4:89/100] (#389/1373) Processing "game-changers-texfab-ltd"... ✓ INSERTED [ID: 387] (Status: LISTED, Year: 2025, CMP: ₹84.99 (-16.68%)) [Subs: 8]
+[P4:90/100] (#390/1373) Processing "jayesh-logistics-ltd"... ✓ INSERTED [ID: 388] (Status: LISTED, Year: 2025) [Subs: 8]
+[P4:91/100] (#391/1373) Processing "midwest-ltd"... ✓ INSERTED [ID: 389] (Status: LISTED, Year: 2025, CMP: ₹1001.3 (-5.98%)) [Subs: 10]
+[P4:92/100] (#392/1373) Processing "sihora-industries-ltd"... ✓ INSERTED [ID: 390] (Status: LISTED, Year: 2025, CMP: ₹59.7 (-9.55%)) [Subs: 4]
+[P4:93/100] (#393/1373) Processing "sk-minerals-additives-ltd"... ✓ INSERTED [ID: 391] (Status: LISTED, Year: 2025, CMP: ₹406 (219.69%)) [Subs: 8]
+[P4:94/100] (#394/1373) Processing "canara-hsbc-life-insurance"... ✓ INSERTED [ID: 392] (Status: LISTED, Year: 2025) [Subs: 10]
+[P4:95/100] (#395/1373) Processing "canara-robeco-asset-management-coltd"... ✓ INSERTED [ID: 393] (Status: LISTED, Year: 2026, CMP: ₹228.62 (-14.05%))
+[P4:96/100] (#396/1373) Processing "rubicon-research-ltd"... ✓ INSERTED [ID: 394] (Status: LISTED, Year: 2025, CMP: ₹1718.7 (254.37%)) [Subs: 10]
+[P4:97/100] (#397/1373) Processing "anantam-highways-trust"... ✓ INSERTED [ID: 395] (Status: LISTED, Year: 2025, CMP: ₹103.32 (3.32%)) [Subs: 1]
+[P4:98/100] (#398/1373) Processing "mittal-sections-ltd"... ✓ INSERTED [ID: 396] (Status: LISTED, Year: 2025, CMP: ₹23 (-83.92%)) [Subs: 8]
+[P4:99/100] (#399/1373) Processing "lg-electronics-india-ltd"... ✓ INSERTED [ID: 397] (Status: LISTED, Year: 2025, CMP: ₹1740.7 (52.69%)) [Subs: 10]
+[P4:100/100] (#400/1373) Processing "tata-capital-ltd"... ✓ INSERTED [ID: 398] (Status: LISTED, Year: 2025, CMP: ₹345.25 (5.9%)) [Subs: 10]
+
+--- Completed Page 4/14: Inserted 100, Updated 0, Subs 751 ---
+
+================================================================================
+>>> [PAGE 5/14] Fetching feed items for Page 5...
+================================================================================
+
+Notice: Re-refreshing portal signature for page 5...
+✓ Loaded 100 items on Page 5.
+
+[P5:1/100] (#401/1373) Processing "wework-india-management-ltd"... ✓ INSERTED [ID: 399] (Status: LISTED, Year: 2025, CMP: ₹684.95 (5.7%)) [Subs: 10]
+[P5:2/100] (#402/1373) Processing "shlokka-dyes-ltd"... ✓ INSERTED [ID: 400] (Status: LISTED, Year: 2025, CMP: ₹43.01 (-52.74%)) [Subs: 8]
+[P5:3/100] (#403/1373) Processing "greenleaf-envirotech-ltd"... ✓ INSERTED [ID: 401] (Status: LISTED, Year: 2025) [Subs: 3]
+[P5:4/100] (#404/1373) Processing "munish-forge-ltd"... ✓ INSERTED [ID: 402] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:5/100] (#405/1373) Processing "sheel-biotech-ltd"... ✓ INSERTED [ID: 403] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:6/100] (#406/1373) Processing "bagconvergence-ltd"... ✓ INSERTED [ID: 404] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:7/100] (#407/1373) Processing "zelio-e-mobility-ltd"... ✓ INSERTED [ID: 405] (Status: LISTED, Year: 2025, CMP: ₹1348.35 (891.43%)) [Subs: 8]
+[P5:8/100] (#408/1373) Processing "sunsky-logistics-ltd"... ✓ INSERTED [ID: 406] (Status: LISTED, Year: 2025, CMP: ₹42.62 (-7.35%)) [Subs: 4]
+[P5:9/100] (#409/1373) Processing "valplast-technologies-ltd"... ✓ INSERTED [ID: 407] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:10/100] (#410/1373) Processing "advance-agrolife-ltd"... ✓ INSERTED [ID: 408] (Status: LISTED, Year: 2025, CMP: ₹120.76 (20.76%)) [Subs: 10]
+[P5:11/100] (#411/1373) Processing "infinity-infoway-ltd"... ✓ INSERTED [ID: 409] (Status: LISTED, Year: 2025, CMP: ₹811 (423.23%)) [Subs: 9]
+[P5:12/100] (#412/1373) Processing "chiraharit-ltd"... ✓ INSERTED [ID: 410] (Status: LISTED, Year: 2025, CMP: ₹10.08 (-52%)) [Subs: 4]
+[P5:13/100] (#413/1373) Processing "om-freight-forwarders-ltd"... ✓ INSERTED [ID: 411] (Status: LISTED, Year: 2025, CMP: ₹111.5 (-17.41%)) [Subs: 10]
+[P5:14/100] (#414/1373) Processing "dhillon-freight-carrier-ltd"... ✓ INSERTED [ID: 412] (Status: LISTED, Year: 2025, CMP: ₹28.39 (-60.57%)) [Subs: 4]
+[P5:15/100] (#415/1373) Processing "fabtech-technologies-ltd"... ✓ INSERTED [ID: 413] (Status: LISTED, Year: 2025, CMP: ₹140.37 (-26.51%)) [Subs: 10]
+[P5:16/100] (#416/1373) Processing "om-metallogic-ltd"... ✓ INSERTED [ID: 414] (Status: LISTED, Year: 2025, CMP: ₹23.76 (-72.37%)) [Subs: 4]
+[P5:17/100] (#417/1373) Processing "sodhani-capital-ltd"... ✓ INSERTED [ID: 415] (Status: LISTED, Year: 2025, CMP: ₹0.23 (-99.55%)) [Subs: 4]
+[P5:18/100] (#418/1373) Processing "vijaypd-ceutical-ltd"... ✓ INSERTED [ID: 416] (Status: LISTED, Year: 2025) [Subs: 3]
+[P5:19/100] (#419/1373) Processing "suba-hotels-ltd"... ✓ INSERTED [ID: 417] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:20/100] (#420/1373) Processing "glottis-ltd"... ✓ INSERTED [ID: 418] (Status: LISTED, Year: 2025, CMP: ₹54.1 (-58.06%)) [Subs: 8]
+[P5:21/100] (#421/1373) Processing "dsm-fresh-foods-ltd"... ✓ INSERTED [ID: 419] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:22/100] (#422/1373) Processing "mpk-steels"... ✓ INSERTED [ID: 420] (Status: LISTED, Year: 2025, CMP: ₹53.82 (-31.87%)) [Subs: 8]
+[P5:23/100] (#423/1373) Processing "rukmani-devi-garg-agro-impex-ltd"... ✓ INSERTED [ID: 421] (Status: LISTED, Year: 2025, CMP: ₹135.5 (36.87%)) [Subs: 8]
+[P5:24/100] (#424/1373) Processing "manas-polymers-energies-ltd"... ✓ INSERTED [ID: 422] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:25/100] (#425/1373) Processing "kvs-castings-ltd"... ✓ INSERTED [ID: 423] (Status: LISTED, Year: 2025, CMP: ₹50.23 (-10.3%)) [Subs: 8]
+[P5:26/100] (#426/1373) Processing "ameenji-rubber-ltd"... ✓ INSERTED [ID: 424] (Status: LISTED, Year: 2025, CMP: ₹238 (138%)) [Subs: 8]
+[P5:27/100] (#427/1373) Processing "pace-digitek-ltd"... ✓ INSERTED [ID: 425] (Status: LISTED, Year: 2025, CMP: ₹165.36 (-24.49%)) [Subs: 10]
+[P5:28/100] (#428/1373) Processing "bhavik-enterprises-ltd"... ✓ INSERTED [ID: 426] (Status: LISTED, Year: 2025, CMP: ₹147.5 (5.36%)) [Subs: 4]
+[P5:29/100] (#429/1373) Processing "earkart-ltd"... ✓ INSERTED [ID: 427] (Status: LISTED, Year: 2025, CMP: ₹102 (-24.44%)) [Subs: 4]
+[P5:30/100] (#430/1373) Processing "gujarat-peanut-agri-products-ltd"... ✓ INSERTED [ID: 428] (Status: LISTED, Year: 2025, CMP: ₹105.55 (31.94%)) [Subs: 4]
+[P5:31/100] (#431/1373) Processing "trualt-bioenergy-ltd"... ✓ INSERTED [ID: 429] (Status: LISTED, Year: 2025, CMP: ₹326.55 (-34.16%)) [Subs: 8]
+[P5:32/100] (#432/1373) Processing "chatterbox-technologies-ltd"... ✓ INSERTED [ID: 430] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:33/100] (#433/1373) Processing "telge-projects-ltd"... ✓ INSERTED [ID: 431] (Status: LISTED, Year: 2025, CMP: ₹202.8 (93.14%)) [Subs: 8]
+[P5:34/100] (#434/1373) Processing "jinkushal-industries-ltd"... ✓ INSERTED [ID: 432] (Status: LISTED, Year: 2025, CMP: ₹107.44 (-11.21%)) [Subs: 8]
+[P5:35/100] (#435/1373) Processing "bmw-ventures-ltd"... ✓ INSERTED [ID: 433] (Status: LISTED, Year: 2025, CMP: ₹64.21 (-35.14%)) [Subs: 8]
+[P5:36/100] (#436/1373) Processing "gurunanak-agriculture-india-ltd"... ✓ INSERTED [ID: 434] (Status: LISTED, Year: 2025) [Subs: 3]
+[P5:37/100] (#437/1373) Processing "jain-resource-recycling-ltd"... ✓ INSERTED [ID: 435] (Status: LISTED, Year: 2025, CMP: ₹288.1 (24.18%)) [Subs: 8]
+[P5:38/100] (#438/1373) Processing "praruh-technologies-ltd"... ✓ INSERTED [ID: 436] (Status: LISTED, Year: 2025, CMP: ₹125.5 (99.21%)) [Subs: 8]
+[P5:39/100] (#439/1373) Processing "systematic-industries-ltd"... ✓ INSERTED [ID: 437] (Status: LISTED, Year: 2025, CMP: ₹230 (17.95%)) [Subs: 8]
+[P5:40/100] (#440/1373) Processing "justo-realfintech-ltd"... ✓ INSERTED [ID: 438] (Status: LISTED, Year: 2025, CMP: ₹74.7 (-41.18%)) [Subs: 8]
+[P5:41/100] (#441/1373) Processing "epack-prefab-technologies-ltd"... ✓ INSERTED [ID: 439] (Status: LISTED, Year: 2025, CMP: ₹206.73 (1.34%)) [Subs: 8]
+[P5:42/100] (#442/1373) Processing "nsb-bpo-solutions-ltd"... ✓ INSERTED [ID: 440] (Status: LISTED, Year: 2025, CMP: ₹40.21 (-71.28%)) [Subs: 8]
+[P5:43/100] (#443/1373) Processing "solarworld-energy-solutions-ltd"... ✓ INSERTED [ID: 441] (Status: LISTED, Year: 2025, CMP: ₹95.98 (-72.66%)) [Subs: 8]
+[P5:44/100] (#444/1373) Processing "jaro-institute-of-technology-management-research-ltd"... ✓ INSERTED [ID: 442] (Status: LISTED, Year: 2025, CMP: ₹388.25 (-56.38%)) [Subs: 8]
+[P5:45/100] (#445/1373) Processing "seshaasai-technologies-ltd"... ✓ INSERTED [ID: 443] (Status: LISTED, Year: 2025, CMP: ₹289.55 (-31.55%)) [Subs: 10]
+[P5:46/100] (#446/1373) Processing "ecoline-exim-ltd"... ✓ INSERTED [ID: 444] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:47/100] (#447/1373) Processing "anand-rathi-share-stock-brokers-ltd"... ✓ INSERTED [ID: 445] (Status: LISTED, Year: 2025, CMP: ₹498.4 (20.39%)) [Subs: 10]
+[P5:48/100] (#448/1373) Processing "matrix-geo-solutions-ltd"... ✓ INSERTED [ID: 446] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:49/100] (#449/1373) Processing "aptus-pharma-ltd"... ✓ INSERTED [ID: 447] (Status: LISTED, Year: 2025, CMP: ₹487.45 (596.36%)) [Subs: 8]
+[P5:50/100] (#450/1373) Processing "bharatrohan-airborne-innovations-ltd"... ✓ INSERTED [ID: 448] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:51/100] (#451/1373) Processing "true-colors-ltd"... ✓ INSERTED [ID: 449] (Status: LISTED, Year: 2025, CMP: ₹136.15 (-28.72%)) [Subs: 8]
+[P5:52/100] (#452/1373) Processing "solvex-edibles-ltd"... ✓ INSERTED [ID: 450] (Status: LISTED, Year: 2025, CMP: ₹16.13 (-77.6%)) [Subs: 4]
+[P5:53/100] (#453/1373) Processing "prime-cable-industries-ltd"... ✓ INSERTED [ID: 451] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:54/100] (#454/1373) Processing "atlanta-electricals-ltd"... ✓ INSERTED [ID: 452] (Status: LISTED, Year: 2025, CMP: ₹1450.8 (92.41%)) [Subs: 10]
+[P5:55/100] (#455/1373) Processing "ganesh-consumer-products-ltd"... ✓ INSERTED [ID: 453] (Status: LISTED, Year: 2025, CMP: ₹176.51 (-45.18%)) [Subs: 10]
+[P5:56/100] (#456/1373) Processing "siddhi-cotspin-ltd"... ✓ INSERTED [ID: 454] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:57/100] (#457/1373) Processing "gk-energy-ltd"... ✓ INSERTED [ID: 455] (Status: LISTED, Year: 2025, CMP: ₹95.45 (-37.61%)) [Subs: 8]
+[P5:58/100] (#458/1373) Processing "saatvik-green-energy-ltd"... ✓ INSERTED [ID: 456] (Status: LISTED, Year: 2025) [Subs: 10]
+[P5:59/100] (#459/1373) Processing "ivalue-infosolutions-ltd"... ✓ INSERTED [ID: 457] (Status: LISTED, Year: 2025, CMP: ₹235.52 (-21.23%)) [Subs: 8]
+[P5:60/100] (#460/1373) Processing "jd-cables-ltd"... ✓ INSERTED [ID: 458] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:61/100] (#461/1373) Processing "vms-tmt-ltd"... ✓ INSERTED [ID: 459] (Status: LISTED, Year: 2025, CMP: ₹39.7 (-59.9%)) [Subs: 8]
+[P5:62/100] (#462/1373) Processing "sampat-aluminium-ltd"... ✓ INSERTED [ID: 460] (Status: LISTED, Year: 2025, CMP: ₹27 (-77.5%)) [Subs: 8]
+[P5:63/100] (#463/1373) Processing "euro-pratik-sales-ltd"... ✓ INSERTED [ID: 461] (Status: LISTED, Year: 2025, CMP: ₹184.41 (-25.34%)) [Subs: 10]
+[P5:64/100] (#464/1373) Processing "techd-cybersecurity-ltd"... ✓ INSERTED [ID: 462] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:65/100] (#465/1373) Processing "lt-elevator-ltd"... ✓ INSERTED [ID: 463] (Status: LISTED, Year: 2025, CMP: ₹305.35 (291.47%)) [Subs: 8]
+[P5:66/100] (#466/1373) Processing "airfloa-rail-technology-ltd"... ✓ INSERTED [ID: 464] (Status: LISTED, Year: 2025, CMP: ₹470.65 (236.18%)) [Subs: 8]
+[P5:67/100] (#467/1373) Processing "galaxy-medicare-ltd"... ✓ INSERTED [ID: 465] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:68/100] (#468/1373) Processing "dev-accelerator-ltd"... ✓ INSERTED [ID: 466] (Status: LISTED, Year: 2025, CMP: ₹43.42 (-28.82%)) [Subs: 12]
+[P5:69/100] (#469/1373) Processing "jay-ambe-supermarkets-ltd"... ✓ INSERTED [ID: 467] (Status: LISTED, Year: 2025, CMP: ₹93 (19.23%)) [Subs: 8]
+[P5:70/100] (#470/1373) Processing "urban-company-ltd"... ✓ INSERTED [ID: 468] (Status: LISTED, Year: 2025, CMP: ₹168.95 (64.03%)) [Subs: 10]
+[P5:71/100] (#471/1373) Processing "shringar-house-of-mangalsutra-ltd"... ✓ INSERTED [ID: 469] (Status: LISTED, Year: 2025, CMP: ₹236.25 (43.18%)) [Subs: 10]
+[P5:72/100] (#472/1373) Processing "taurian-mps-ltd"... ✓ INSERTED [ID: 470] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:73/100] (#473/1373) Processing "karbonsteel-engineering-ltd"... ✓ INSERTED [ID: 471] (Status: LISTED, Year: 2025, CMP: ₹99.2 (-37.61%)) [Subs: 8]
+[P5:74/100] (#474/1373) Processing "nilachal-carbo-metalicks-ltd"... ✓ INSERTED [ID: 472] (Status: LISTED, Year: 2025, CMP: ₹95.15 (11.94%)) [Subs: 4]
+[P5:75/100] (#475/1373) Processing "krupalu-metals-ltd"... ✓ INSERTED [ID: 473] (Status: LISTED, Year: 2025, CMP: ₹32.9 (-54.31%)) [Subs: 4]
+[P5:76/100] (#476/1373) Processing "vashishtha-luxury-fashion-ltd"... ✓ INSERTED [ID: 474] (Status: LISTED, Year: 2025, CMP: ₹80.3 (-27.66%)) [Subs: 8]
+[P5:77/100] (#477/1373) Processing "vigor-plast-india-ltd"... ✓ INSERTED [ID: 475] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:78/100] (#478/1373) Processing "sharvaya-metals-ltd"... ✓ INSERTED [ID: 476] (Status: LISTED, Year: 2025, CMP: ₹158 (-19.39%)) [Subs: 8]
+[P5:79/100] (#479/1373) Processing "austere-systems-ltd"... ✓ INSERTED [ID: 477] (Status: LISTED, Year: 2025, CMP: ₹39.5 (-28.18%)) [Subs: 8]
+[P5:80/100] (#480/1373) Processing "goel-construction-coltd"... ✓ INSERTED [ID: 478] (Status: LISTED, Year: 2025, CMP: ₹598.1 (127.41%)) [Subs: 9]
+[P5:81/100] (#481/1373) Processing "optivalue-tek-consulting-ltd"... ✓ INSERTED [ID: 479] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:82/100] (#482/1373) Processing "rachit-prints-ltd"... ✓ INSERTED [ID: 480] (Status: LISTED, Year: 2025, CMP: ₹165 (10.74%)) [Subs: 8]
+[P5:83/100] (#483/1373) Processing "amanta-healthcare-ltd"... ✓ INSERTED [ID: 481] (Status: LISTED, Year: 2025, CMP: ₹222.37 (76.48%)) [Subs: 8]
+[P5:84/100] (#484/1373) Processing "snehaa-organics-ltd"... ✓ INSERTED [ID: 482] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:85/100] (#485/1373) Processing "sugs-lloyd-ltd"... ✓ INSERTED [ID: 483] (Status: LISTED, Year: 2025, CMP: ₹208.5 (69.51%)) [Subs: 8]
+[P5:86/100] (#486/1373) Processing "abril-paper-tech-ltd"... ✓ INSERTED [ID: 484] (Status: LISTED, Year: 2025) [Subs: 4]
+[P5:87/100] (#487/1373) Processing "oval-projects-engineering-ltd"... ✓ INSERTED [ID: 485] (Status: LISTED, Year: 2025, CMP: ₹47.95 (-43.59%)) [Subs: 8]
+[P5:88/100] (#488/1373) Processing "anlon-healthcare-ltd"... ✓ INSERTED [ID: 486] (Status: LISTED, Year: 2025, CMP: ₹25.17 (-72.34%)) [Subs: 8]
+[P5:89/100] (#489/1373) Processing "sattva-engineering-construction-ltd"... ✓ INSERTED [ID: 487] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:90/100] (#490/1373) Processing "current-infraprojects-ltd"... ✓ INSERTED [ID: 488] (Status: LISTED, Year: 2025) [Subs: 9]
+[P5:91/100] (#491/1373) Processing "vikran-engineering-ltd"... ✓ INSERTED [ID: 489] (Status: LISTED, Year: 2025, CMP: ₹52.7 (-45.67%)) [Subs: 8]
+[P5:92/100] (#492/1373) Processing "globtier-infotech-ltd"... ✓ INSERTED [ID: 490] (Status: LISTED, Year: 2025, CMP: ₹18.99 (-73.63%)) [Subs: 4]
+[P5:93/100] (#493/1373) Processing "nis-management-ltd"... ✓ INSERTED [ID: 491] (Status: LISTED, Year: 2025, CMP: ₹38.94 (-64.92%)) [Subs: 8]
+[P5:94/100] (#494/1373) Processing "anondita-medicare-ltd"... ✓ INSERTED [ID: 492] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:95/100] (#495/1373) Processing "shivashrit-foods-ltd"... ✓ INSERTED [ID: 493] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:96/100] (#496/1373) Processing "classic-electrodes"... ✓ INSERTED [ID: 494] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:97/100] (#497/1373) Processing "arc-insulation-insulators-ltd"... ✓ INSERTED [ID: 495] (Status: LISTED, Year: 2025) [Subs: 8]
+[P5:98/100] (#498/1373) Processing "mangal-electrical-industries-limited"... ✓ INSERTED [ID: 496] (Status: LISTED, Year: 2025, CMP: ₹237.47 (-57.67%)) [Subs: 8]
+[P5:99/100] (#499/1373) Processing "lgt-business-connextions-ltd"... ✓ INSERTED [ID: 497] (Status: LISTED, Year: 2025, CMP: ₹37.95 (-64.53%)) [Subs: 3]
+[P5:100/100] (#500/1373) Processing "gem-aromatics-ltd"... ✓ INSERTED [ID: 498] (Status: LISTED, Year: 2025, CMP: ₹138.55 (-57.37%)) [Subs: 8]
+
+--- Completed Page 5/14: Inserted 100, Updated 0, Subs 761 ---
+
+================================================================================
+>>> [PAGE 6/14] Fetching feed items for Page 6...
+================================================================================
+✓ Loaded 100 items on Page 6.
+
+[P6:1/100] (#501/1373) Processing "patel-retail-ltd"... ✓ INSERTED [ID: 499] (Status: LISTED, Year: 2025, CMP: ₹226.6 (-11.14%)) [Subs: 10]
+[P6:2/100] (#502/1373) Processing "gem-aromatics-ltd"... ✓ UPDATED [ID: 498] (Status: LISTED, Year: 2025, CMP: ₹138.55 (-57.37%)) [Subs: 8]
+[P6:3/100] (#503/1373) Processing "lgt-business-connextions-ltd"... ✓ UPDATED [ID: 497] (Status: LISTED, Year: 2025, CMP: ₹37.95 (-64.53%)) [Subs: 3]
+[P6:4/100] (#504/1373) Processing "studio-lsd-ltd"... ✓ INSERTED [ID: 500] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:5/100] (#505/1373) Processing "mahendra-realtors-infrastructure-ltd"... ✓ INSERTED [ID: 501] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:6/100] (#506/1373) Processing "regaal-resources-ltd"... ✓ INSERTED [ID: 502] (Status: LISTED, Year: 2025, CMP: ₹98.74 (-3.2%)) [Subs: 8]
+[P6:7/100] (#507/1373) Processing "bluestone-jewellery-lifestyle-ltd"... ✓ INSERTED [ID: 503] (Status: LISTED, Year: 2025, CMP: ₹687.95 (33.07%)) [Subs: 8]
+[P6:8/100] (#508/1373) Processing "icodex-publishing-solutions-ltd"... ✓ INSERTED [ID: 504] (Status: LISTED, Year: 2025, CMP: ₹160 (56.86%)) [Subs: 8]
+[P6:9/100] (#509/1373) Processing "anb-metal-cast-ltd"... ✓ INSERTED [ID: 505] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:10/100] (#510/1373) Processing "star-imaging-path-lab-ltd"... ✓ INSERTED [ID: 506] (Status: LISTED, Year: 2025, CMP: ₹58 (-59.15%)) [Subs: 9]
+[P6:11/100] (#511/1373) Processing "medistep-healthcare-ltd"... ✓ INSERTED [ID: 507] (Status: LISTED, Year: 2025) [Subs: 3]
+[P6:12/100] (#512/1373) Processing "jsw-cement-limited"... ✓ INSERTED [ID: 508] (Status: LISTED, Year: 2025, CMP: ₹126.47 (-13.97%)) [Subs: 8]
+[P6:13/100] (#513/1373) Processing "sawaliya-foods-products-ltd"... ✓ INSERTED [ID: 509] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:14/100] (#514/1373) Processing "all-time-plastics-ltd"... ✓ INSERTED [ID: 510] (Status: LISTED, Year: 2025, CMP: ₹197.92 (-28.03%)) [Subs: 10]
+[P6:15/100] (#515/1373) Processing "connplex-cinemas-ltd"... ✓ INSERTED [ID: 511] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:16/100] (#516/1373) Processing "highway-infrastructure-ltd"... ✓ INSERTED [ID: 512] (Status: LISTED, Year: 2025, CMP: ₹84.11 (20.16%)) [Subs: 8]
+[P6:17/100] (#517/1373) Processing "knowledge-realty-trust"... ✓ INSERTED [ID: 513] (Status: LISTED, Year: 2025, CMP: ₹111.88 (11.88%)) [Subs: 1]
+[P6:18/100] (#518/1373) Processing "jyoti-global-plast-ltd"... ✓ INSERTED [ID: 514] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:19/100] (#519/1373) Processing "parth-electricals-and-engineering-ltd"... ✓ INSERTED [ID: 515] (Status: LISTED, Year: 2025) [Subs: 9]
+[P6:20/100] (#520/1373) Processing "aaradhya-disposal-industries-ltd"... ✓ INSERTED [ID: 516] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:21/100] (#521/1373) Processing "bhadora-industries-ltd"... ✓ INSERTED [ID: 517] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:22/100] (#522/1373) Processing "essex-marine-ltd"... ✓ INSERTED [ID: 518] (Status: LISTED, Year: 2025, CMP: ₹30.23 (-44.02%)) [Subs: 3]
+[P6:23/100] (#523/1373) Processing "blt-logistics-ltd"... ✓ INSERTED [ID: 519] (Status: LISTED, Year: 2025, CMP: ₹38.9 (-48.13%)) [Subs: 8]
+[P6:24/100] (#524/1373) Processing "flysbs-aviation-ltd"... ✓ INSERTED [ID: 520] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:25/100] (#525/1373) Processing "cash-ur-drive-marketing-ltd"... ✓ INSERTED [ID: 521] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:26/100] (#526/1373) Processing "renol-polychem-ltd"... ✓ INSERTED [ID: 522] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:27/100] (#527/1373) Processing "national-securities-depository-ltd"... ✓ INSERTED [ID: 523] (Status: LISTED, Year: 2025, CMP: ₹795.55 (-0.56%)) [Subs: 10]
+[P6:28/100] (#528/1373) Processing "takyon-networks-limited"... ✓ INSERTED [ID: 524] (Status: LISTED, Year: 2025, CMP: ₹15.6 (-71.11%)) [Subs: 8]
+[P6:29/100] (#529/1373) Processing "sri-lotus-developers-realty-ltd"... ✓ INSERTED [ID: 525] (Status: LISTED, Year: 2025, CMP: ₹235.48 (56.99%)) [Subs: 10]
+[P6:30/100] (#530/1373) Processing "bdindustries"... ✓ INSERTED [ID: 526] (Status: LISTED, Year: 2025, CMP: ₹132.65 (22.82%)) [Subs: 8]
+[P6:31/100] (#531/1373) Processing "mehul-colours-ltd"... ✓ INSERTED [ID: 527] (Status: LISTED, Year: 2025, CMP: ₹41 (-43.06%)) [Subs: 8]
+[P6:32/100] (#532/1373) Processing "mb-engineering-ltd"... ✓ INSERTED [ID: 528] (Status: LISTED, Year: 2025, CMP: ₹290.95 (-24.43%)) [Subs: 10]
+[P6:33/100] (#533/1373) Processing "laxmi-india-finance-ltd"... ✓ INSERTED [ID: 529] (Status: LISTED, Year: 2025, CMP: ₹98.53 (-37.64%)) [Subs: 10]
+[P6:34/100] (#534/1373) Processing "kaytex-fabrics-ltd"... ✓ INSERTED [ID: 530] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:35/100] (#535/1373) Processing "aditya-infotech-ltd"... ✓ INSERTED [ID: 531] (Status: LISTED, Year: 2025, CMP: ₹4026.2 (496.47%)) [Subs: 10]
+[P6:36/100] (#536/1373) Processing "repono-ltd"... ✓ INSERTED [ID: 532] (Status: LISTED, Year: 2025, CMP: ₹61 (-36.46%)) [Subs: 8]
+[P6:37/100] (#537/1373) Processing "umiya-mobile-ltd"... ✓ INSERTED [ID: 533] (Status: LISTED, Year: 2025, CMP: ₹81.08 (22.85%)) [Subs: 3]
+[P6:38/100] (#538/1373) Processing "patel-chem-specialities-ltd"... ✓ INSERTED [ID: 534] (Status: LISTED, Year: 2025, CMP: ₹141.35 (68.27%)) [Subs: 8]
+[P6:39/100] (#539/1373) Processing "shanti-gold-international-ltd"... ✓ INSERTED [ID: 535] (Status: LISTED, Year: 2025, CMP: ₹227.2 (14.17%)) [Subs: 8]
+[P6:40/100] (#540/1373) Processing "sellowrap-industries-ltd"... ✓ INSERTED [ID: 536] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:41/100] (#541/1373) Processing "shree-refrigerations-ltd"... ✓ INSERTED [ID: 537] (Status: LISTED, Year: 2025, CMP: ₹275.85 (120.68%)) [Subs: 8]
+[P6:42/100] (#542/1373) Processing "brigade-hotel-ventures-limited"... ✓ INSERTED [ID: 538] (Status: LISTED, Year: 2025, CMP: ₹56.12 (-37.64%)) [Subs: 12]
+[P6:43/100] (#543/1373) Processing "indiqube-spaces-limited"... ✓ INSERTED [ID: 539] (Status: LISTED, Year: 2025, CMP: ₹178.98 (-24.48%)) [Subs: 10]
+[P6:44/100] (#544/1373) Processing "gng-electronics-limited"... ✓ INSERTED [ID: 540] (Status: LISTED, Year: 2025, CMP: ₹470.35 (98.46%)) [Subs: 8]
+[P6:45/100] (#545/1373) Processing "tsc-india-limited"... ✓ INSERTED [ID: 541] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:46/100] (#546/1373) Processing "monarch-surveyors-engineering-consultants-ltd"... ✓ INSERTED [ID: 542] (Status: LISTED, Year: 2025, CMP: ₹246.3 (-1.48%)) [Subs: 8]
+[P6:47/100] (#547/1373) Processing "savy-infra-logistics-limited"... ✓ INSERTED [ID: 543] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:48/100] (#548/1373) Processing "swastika-castal-ltd"... ✓ INSERTED [ID: 544] (Status: LISTED, Year: 2025, CMP: ₹95 (46.15%)) [Subs: 3]
+[P6:49/100] (#549/1373) Processing "monika-alcobev-ltd"... ✓ INSERTED [ID: 545] (Status: LISTED, Year: 2025, CMP: ₹143.95 (-49.67%)) [Subs: 8]
+[P6:50/100] (#550/1373) Processing "anthem-biosciences-limited"... ✓ INSERTED [ID: 546] (Status: LISTED, Year: 2025, CMP: ₹951.05 (66.85%)) [Subs: 10]
+[P6:51/100] (#551/1373) Processing "spunweb-nonwoven-limited"... ✓ INSERTED [ID: 547] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:52/100] (#552/1373) Processing "smartworks-coworking-spaces-limited"... ✓ INSERTED [ID: 548] (Status: LISTED, Year: 2025, CMP: ₹520.3 (27.84%)) [Subs: 10]
+[P6:53/100] (#553/1373) Processing "cff-fluid-control-limited"... ✓ INSERTED [ID: 549] (Status: LISTED, Year: 2025) [Subs: 7]
+[P6:54/100] (#554/1373) Processing "asston-pharmaceuticals-limited"... ✓ INSERTED [ID: 550] (Status: LISTED, Year: 2025, CMP: ₹161.7 (31.46%)) [Subs: 8]
+[P6:55/100] (#555/1373) Processing "adani-enterprises-limited"... ✓ UPDATED [ID: 312] (Status: CLOSED, Year: 2026)
+[P6:56/100] (#556/1373) Processing "glen-industries-limited"... ✓ INSERTED [ID: 551] (Status: LISTED, Year: 2025, CMP: ₹103 (6.19%)) [Subs: 9]
+[P6:57/100] (#557/1373) Processing "chemkart-india-limited"... ✓ INSERTED [ID: 552] (Status: LISTED, Year: 2025, CMP: ₹205.15 (-17.28%)) [Subs: 8]
+[P6:58/100] (#558/1373) Processing "travel-food-services-limited"... ✓ INSERTED [ID: 553] (Status: LISTED, Year: 2025, CMP: ₹1139.6 (3.6%)) [Subs: 10]
+[P6:59/100] (#559/1373) Processing "smarten-power-systems-limited"... ✓ INSERTED [ID: 554] (Status: LISTED, Year: 2025) [Subs: 3]
+[P6:60/100] (#560/1373) Processing "meta-infotech-limited-ipo"... ✓ INSERTED [ID: 555] (Status: LISTED, Year: 2025, CMP: ₹9.06 (-94.37%)) [Subs: 9]
+[P6:61/100] (#561/1373) Processing "cryogenic-ogs-limited"... ✓ INSERTED [ID: 556] (Status: LISTED, Year: 2025, CMP: ₹344 (631.91%)) [Subs: 8]
+[P6:62/100] (#562/1373) Processing "happy-square-outsourcing-services-limited"... ✓ INSERTED [ID: 557] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:63/100] (#563/1373) Processing "crizac-limited"... ✓ INSERTED [ID: 558] (Status: LISTED, Year: 2025, CMP: ₹150.15 (-38.71%)) [Subs: 8]
+[P6:64/100] (#564/1373) Processing "marc-loire-fashions-limited"... ✓ INSERTED [ID: 559] (Status: LISTED, Year: 2025, CMP: ₹33.89 (-66.11%)) [Subs: 2]
+[P6:65/100] (#565/1373) Processing "cedaar-textile-limited"... ✓ INSERTED [ID: 560] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:66/100] (#566/1373) Processing "pushpa-jewellers-limited"... ✓ INSERTED [ID: 561] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:67/100] (#567/1373) Processing "vandan-foods-limited"... ✓ INSERTED [ID: 562] (Status: LISTED, Year: 2025, CMP: ₹23.5 (-79.57%)) [Subs: 2]
+[P6:68/100] (#568/1373) Processing "silky-overseas-limited"... ✓ INSERTED [ID: 563] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:69/100] (#569/1373) Processing "neetu-yoshi-limited"... ✓ INSERTED [ID: 564] (Status: LISTED, Year: 2025, CMP: ₹191.9 (155.87%)) [Subs: 3]
+[P6:70/100] (#570/1373) Processing "adcounty-media-india-limited"... ✓ INSERTED [ID: 565] (Status: LISTED, Year: 2025, CMP: ₹64.49 (-24.13%)) [Subs: 3]
+[P6:71/100] (#571/1373) Processing "ace-alpha-tech-limited"... ✓ INSERTED [ID: 566] (Status: LISTED, Year: 2025, CMP: ₹146.75 (112.68%)) [Subs: 3]
+[P6:72/100] (#572/1373) Processing "pro-fx-tech-limited"... ✓ INSERTED [ID: 567] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:73/100] (#573/1373) Processing "valencia-india-limited"... ✓ INSERTED [ID: 568] (Status: LISTED, Year: 2025, CMP: ₹17 (-84.55%)) [Subs: 3]
+[P6:74/100] (#574/1373) Processing "moving-media-entertainment-limited"... ✓ INSERTED [ID: 569] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:75/100] (#575/1373) Processing "indogulf-cropsciences-limited"... ✓ INSERTED [ID: 570] (Status: LISTED, Year: 2025, CMP: ₹59.86 (-46.07%)) [Subs: 10]
+[P6:76/100] (#576/1373) Processing "hdb-financial-services-limited"... ✓ INSERTED [ID: 571] (Status: LISTED, Year: 2025, CMP: ₹567.75 (-23.28%)) [Subs: 12]
+[P6:77/100] (#577/1373) Processing "sambhv-steel-tubes-limited"... ✓ INSERTED [ID: 572] (Status: LISTED, Year: 2025, CMP: ₹158.06 (92.76%)) [Subs: 10]
+[P6:78/100] (#578/1373) Processing "suntech-infra-solutions-limited"... ✓ INSERTED [ID: 573] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:79/100] (#579/1373) Processing "supertech-ev-limited"... ✓ INSERTED [ID: 574] (Status: LISTED, Year: 2025, CMP: ₹28.2 (-69.35%)) [Subs: 3]
+[P6:80/100] (#580/1373) Processing "rama-telecom-limited"... ✓ INSERTED [ID: 575] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:81/100] (#581/1373) Processing "kalpataru-limited"... ✓ INSERTED [ID: 576] (Status: LISTED, Year: 2025, CMP: ₹245.02 (-40.82%)) [Subs: 10]
+[P6:82/100] (#582/1373) Processing "ellenbarrie-industrial-gases-limited"... ✓ INSERTED [ID: 577] (Status: LISTED, Year: 2025, CMP: ₹270.75 (-32.31%)) [Subs: 8]
+[P6:83/100] (#583/1373) Processing "globe-civil-projects-limited"... ✓ INSERTED [ID: 578] (Status: LISTED, Year: 2025, CMP: ₹37.5 (-47.18%)) [Subs: 8]
+[P6:84/100] (#584/1373) Processing "icon-facilitators-limited"... ✓ INSERTED [ID: 579] (Status: LISTED, Year: 2025, CMP: ₹54.5 (-40.11%)) [Subs: 3]
+[P6:85/100] (#585/1373) Processing "shri-hare-krishna-sponge-iron-limited"... ✓ INSERTED [ID: 580] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:86/100] (#586/1373) Processing "abram-food-limited"... ✓ INSERTED [ID: 581] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:87/100] (#587/1373) Processing "ajc-jewel-manufacturers-limited"... ✓ INSERTED [ID: 582] (Status: LISTED, Year: 2025, CMP: ₹360.05 (279%)) [Subs: 3]
+[P6:88/100] (#588/1373) Processing "mayasheel-ventures-limited"... ✓ INSERTED [ID: 583] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:89/100] (#589/1373) Processing "safe-enterprises-retail-fixtures-limited"... ✓ INSERTED [ID: 584] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:90/100] (#590/1373) Processing "aakaar-medical-technologies-limited"... ✓ INSERTED [ID: 585] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:91/100] (#591/1373) Processing "influx-healthtech-limited"... ✓ INSERTED [ID: 586] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:92/100] (#592/1373) Processing "arisinfra-solutions-limited"... ✓ INSERTED [ID: 587] (Status: LISTED, Year: 2025) [Subs: 8]
+[P6:93/100] (#593/1373) Processing "eppeltone-engineers-limited"... ✓ INSERTED [ID: 588] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:94/100] (#594/1373) Processing "samay-project-services-limited"... ✓ INSERTED [ID: 589] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:95/100] (#595/1373) Processing "patil-automation-limited"... ✓ INSERTED [ID: 590] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:96/100] (#596/1373) Processing "oswal-pumps-limited"... ✓ INSERTED [ID: 591] (Status: LISTED, Year: 2025, CMP: ₹218.42 (-64.43%)) [Subs: 8]
+[P6:97/100] (#597/1373) Processing "aten-papers-foam-limited"... ✓ INSERTED [ID: 592] (Status: LISTED, Year: 2025, CMP: ₹22.59 (-76.47%)) [Subs: 3]
+[P6:98/100] (#598/1373) Processing "monolithisch-india-limited"... ✓ INSERTED [ID: 593] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:99/100] (#599/1373) Processing "jainik-power-and-cables-limited"... ✓ INSERTED [ID: 594] (Status: LISTED, Year: 2025) [Subs: 2]
+[P6:100/100] (#600/1373) Processing "sacheerome-limited"... ✓ INSERTED [ID: 595] (Status: LISTED, Year: 2025) [Subs: 2]
+
+--- Completed Page 6/14: Inserted 97, Updated 3, Subs 628 ---
+
+================================================================================
+>>> [PAGE 7/14] Fetching feed items for Page 7...
+================================================================================
+✓ Loaded 100 items on Page 7.
+
+[P7:1/100] (#601/1373) Processing "ganga-bath-fittings-limited"... ✓ INSERTED [ID: 596] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:2/100] (#602/1373) Processing "3b-films-limited"... ✓ INSERTED [ID: 597] (Status: LISTED, Year: 2025, CMP: ₹13.74 (-72.52%)) [Subs: 2]
+[P7:3/100] (#603/1373) Processing "scoda-tubes-limited"... ✓ INSERTED [ID: 598] (Status: LISTED, Year: 2025, CMP: ₹90.02 (-35.7%)) [Subs: 8]
+[P7:4/100] (#604/1373) Processing "neptune-petrochemicals-limited"... ✓ INSERTED [ID: 599] (Status: LISTED, Year: 2025) [Subs: 1]
+[P7:5/100] (#605/1373) Processing "nr-vandana-tex-industries-limited"... ✓ INSERTED [ID: 600] (Status: LISTED, Year: 2025) [Subs: 1]
+[P7:6/100] (#606/1373) Processing "blue-water-logistics-limited"... ✓ INSERTED [ID: 601] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:7/100] (#607/1373) Processing "astonea-labs-ltd"... ✓ INSERTED [ID: 602] (Status: LISTED, Year: 2025, CMP: ₹414 (206.67%)) [Subs: 3]
+[P7:8/100] (#608/1373) Processing "nikita-papers-limited"... ✓ INSERTED [ID: 603] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:9/100] (#609/1373) Processing "prostarm-info-systems-limited"... ✓ INSERTED [ID: 604] (Status: LISTED, Year: 2025, CMP: ₹125.67 (19.69%)) [Subs: 8]
+[P7:10/100] (#610/1373) Processing "schloss-bangalore-limited"... ✓ INSERTED [ID: 605] (Status: LISTED, Year: 2025, CMP: ₹698.1 (60.48%)) [Subs: 8]
+[P7:11/100] (#611/1373) Processing "aegis-vopak-terminals-limited"... ✓ INSERTED [ID: 606] (Status: LISTED, Year: 2025, CMP: ₹290.33 (23.54%)) [Subs: 8]
+[P7:12/100] (#612/1373) Processing "unified-data-tech-solutions-limited"... ✓ INSERTED [ID: 607] (Status: LISTED, Year: 2025, CMP: ₹421 (54.21%)) [Subs: 3]
+[P7:13/100] (#613/1373) Processing "dar-credit-and-capital-limited"... ✓ INSERTED [ID: 608] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:14/100] (#614/1373) Processing "belrise-industries-limited"... ✓ INSERTED [ID: 609] (Status: LISTED, Year: 2025, CMP: ₹236.33 (162.59%)) [Subs: 8]
+[P7:15/100] (#615/1373) Processing "borana-weaves-limited"... ✓ INSERTED [ID: 610] (Status: LISTED, Year: 2025, CMP: ₹259.47 (20.13%)) [Subs: 8]
+[P7:16/100] (#616/1373) Processing "accretion-pharmaceuticals-limited"... ✓ INSERTED [ID: 611] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:17/100] (#617/1373) Processing "integrity-infrabuild-developers-limited"... ✓ INSERTED [ID: 612] (Status: LISTED, Year: 2025) [Subs: 1]
+[P7:18/100] (#618/1373) Processing "virtual-galaxy-infotech-limited"... ✓ INSERTED [ID: 613] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:19/100] (#619/1373) Processing "srigee-dlm-limited"... ✓ INSERTED [ID: 614] (Status: LISTED, Year: 2025, CMP: ₹73.75 (-25.51%)) [Subs: 3]
+[P7:20/100] (#620/1373) Processing "manoj-jewellers-limited"... ✓ INSERTED [ID: 615] (Status: LISTED, Year: 2025, CMP: ₹17.53 (-67.54%)) [Subs: 2]
+[P7:21/100] (#621/1373) Processing "kenrik-industries-limited"... ✓ INSERTED [ID: 616] (Status: LISTED, Year: 2025, CMP: ₹11.9 (-52.4%)) [Subs: 2]
+[P7:22/100] (#622/1373) Processing "arunaya-organics-limited"... ✓ INSERTED [ID: 617] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:23/100] (#623/1373) Processing "ather-energy-limited"... ✓ INSERTED [ID: 618] (Status: LISTED, Year: 2025) [Subs: 10]
+[P7:24/100] (#624/1373) Processing "iware-supplychain-services-limited"... ✓ INSERTED [ID: 619] (Status: LISTED, Year: 2025) [Subs: 1]
+[P7:25/100] (#625/1373) Processing "tankup-engineers-limited"... ✓ INSERTED [ID: 620] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:26/100] (#626/1373) Processing "infonative-solutions-limited"... ✓ INSERTED [ID: 621] (Status: LISTED, Year: 2025, CMP: ₹29.76 (-62.33%)) [Subs: 3]
+[P7:27/100] (#627/1373) Processing "spinaroo-commercial-limited"... ✓ INSERTED [ID: 622] (Status: LISTED, Year: 2025, CMP: ₹44.84 (-12.08%)) [Subs: 2]
+[P7:28/100] (#628/1373) Processing "retaggio-industries-limited"... ✓ INSERTED [ID: 623] (Status: LISTED, Year: 2025, CMP: ₹56.7 (126.8%)) [Subs: 2]
+[P7:29/100] (#629/1373) Processing "identixweb-limited"... ✓ INSERTED [ID: 624] (Status: LISTED, Year: 2025) [Subs: 3]
+[P7:30/100] (#630/1373) Processing "shri-ahimsa-naturals-limited"... ✓ INSERTED [ID: 625] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:31/100] (#631/1373) Processing "atc-energies-system-limited"... ✓ INSERTED [ID: 626] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:32/100] (#632/1373) Processing "desco-infratech-limited"... ✓ INSERTED [ID: 627] (Status: LISTED, Year: 2025, CMP: ₹160.95 (7.3%)) [Subs: 3]
+[P7:33/100] (#633/1373) Processing "active-infrastructures-limited"... ✓ INSERTED [ID: 628] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:34/100] (#634/1373) Processing "rapid-fleet-management-services-limited"... ✓ INSERTED [ID: 629] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:35/100] (#635/1373) Processing "grand-continent-hotels-limited"... ✓ INSERTED [ID: 630] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:36/100] (#636/1373) Processing "paradeep-parivahan-limited"... ✓ INSERTED [ID: 631] (Status: LISTED, Year: 2025, CMP: ₹287.75 (193.62%)) [Subs: 3]
+[P7:37/100] (#637/1373) Processing "divine-hira-jewellers-limited"... ✓ INSERTED [ID: 632] (Status: LISTED, Year: 2025) [Subs: 1]
+[P7:38/100] (#638/1373) Processing "super-iron-foundry-limited"... ✓ INSERTED [ID: 633] (Status: LISTED, Year: 2025, CMP: ₹33.3 (-69.17%)) [Subs: 2]
+[P7:39/100] (#639/1373) Processing "pdp-shipping-projects-limited"... ✓ INSERTED [ID: 634] (Status: LISTED, Year: 2025, CMP: ₹92 (-31.85%)) [Subs: 2]
+[P7:40/100] (#640/1373) Processing "naps-global-india-limited"... ✓ INSERTED [ID: 635] (Status: LISTED, Year: 2025, CMP: ₹78.45 (-12.83%)) [Subs: 2]
+[P7:41/100] (#641/1373) Processing "balaji-phosphates-limited"... ✓ INSERTED [ID: 636] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:42/100] (#642/1373) Processing "shreenath-paper-products-limited"... ✓ INSERTED [ID: 637] (Status: LISTED, Year: 2025, CMP: ₹16.58 (-62.32%)) [Subs: 2]
+[P7:43/100] (#643/1373) Processing "nukleus-office-solutions-limited"... ✓ INSERTED [ID: 638] (Status: LISTED, Year: 2025, CMP: ₹180 (-23.08%)) [Subs: 2]
+[P7:44/100] (#644/1373) Processing "beezaasan-explotech-limited"... ✓ INSERTED [ID: 639] (Status: LISTED, Year: 2025, CMP: ₹838.5 (379.14%)) [Subs: 3]
+[P7:45/100] (#645/1373) Processing "hp-telecom-india-limited"... ✓ INSERTED [ID: 640] (Status: LISTED, Year: 2025) [Subs: 1]
+[P7:46/100] (#646/1373) Processing "swasth-foodtech-india-limited"... ✓ INSERTED [ID: 641] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:47/100] (#647/1373) Processing "quality-power-electrical-equipments-limited"... ✓ INSERTED [ID: 642] (Status: LISTED, Year: 2025, CMP: ₹1539.6 (262.26%)) [Subs: 8]
+[P7:48/100] (#648/1373) Processing "royalarc-electrodes-limited"... ✓ INSERTED [ID: 643] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:49/100] (#649/1373) Processing "tejas-cargo-india-limited"... ✓ INSERTED [ID: 644] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:50/100] (#650/1373) Processing "lk-mehta-polymers-limited"... ✓ INSERTED [ID: 645] (Status: LISTED, Year: 2025, CMP: ₹41 (-42.25%)) [Subs: 2]
+[P7:51/100] (#651/1373) Processing "shanmuga-hospital-limited"... ✓ INSERTED [ID: 646] (Status: LISTED, Year: 2025, CMP: ₹47.27 (-12.46%)) [Subs: 2]
+[P7:52/100] (#652/1373) Processing "ps-raj-steels-limited"... ✓ INSERTED [ID: 647] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:53/100] (#653/1373) Processing "hexaware-technologies-limited"... ✓ INSERTED [ID: 648] (Status: LISTED, Year: 2025, CMP: ₹484 (-31.64%)) [Subs: 10]
+[P7:54/100] (#654/1373) Processing "voler-car-limited"... ✓ INSERTED [ID: 649] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:55/100] (#655/1373) Processing "maxvolt-energy-industries-limited"... ✓ INSERTED [ID: 650] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:56/100] (#656/1373) Processing "ajax-engineering-limited"... ✓ INSERTED [ID: 651] (Status: LISTED, Year: 2025, CMP: ₹606.45 (-3.59%)) [Subs: 10]
+[P7:57/100] (#657/1373) Processing "chandan-healthcare-limited"... ✓ INSERTED [ID: 652] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:58/100] (#658/1373) Processing "eleganz-interiors-limited"... ✓ INSERTED [ID: 653] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:59/100] (#659/1373) Processing "readymix-construction-machinery-limited"... ✓ INSERTED [ID: 654] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:60/100] (#660/1373) Processing "solarium-green-energy-limited"... ✓ INSERTED [ID: 655] (Status: LISTED, Year: 2025, CMP: ₹96.48 (-49.49%)) [Subs: 3]
+[P7:61/100] (#661/1373) Processing "ken-enterprises-limited"... ✓ INSERTED [ID: 656] (Status: LISTED, Year: 2025) [Subs: 1]
+[P7:62/100] (#662/1373) Processing "amwill-healthcare-limited"... ✓ INSERTED [ID: 657] (Status: LISTED, Year: 2025, CMP: ₹43 (-61.26%)) [Subs: 3]
+[P7:63/100] (#663/1373) Processing "chamunda-electricals-limited"... ✓ INSERTED [ID: 658] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:64/100] (#664/1373) Processing "dr-agarwals-health-care-limited"... ✓ INSERTED [ID: 659] (Status: LISTED, Year: 2025, CMP: ₹553.4 (37.66%)) [Subs: 12]
+[P7:65/100] (#665/1373) Processing "malpani-pipes-and-fittings-limited"... ✓ INSERTED [ID: 660] (Status: LISTED, Year: 2025) [Subs: 3]
+[P7:66/100] (#666/1373) Processing "gb-logistics-commerce-limited"... ✓ INSERTED [ID: 661] (Status: LISTED, Year: 2025, CMP: ₹31.62 (-69%)) [Subs: 3]
+[P7:67/100] (#667/1373) Processing "hm-electro-mech-limited"... ✓ INSERTED [ID: 662] (Status: LISTED, Year: 2025, CMP: ₹46 (-38.67%)) [Subs: 3]
+[P7:68/100] (#668/1373) Processing "cln-energy-limited"... ✓ INSERTED [ID: 663] (Status: LISTED, Year: 2025, CMP: ₹310.55 (24.22%)) [Subs: 3]
+[P7:69/100] (#669/1373) Processing "denta-water-and-infra-solutions-limited"... ✓ INSERTED [ID: 664] (Status: LISTED, Year: 2025, CMP: ₹225.62 (-23.26%)) [Subs: 8]
+[P7:70/100] (#670/1373) Processing "rexpro-enterprises-limited"... ✓ INSERTED [ID: 665] (Status: LISTED, Year: 2025) [Subs: 1]
+[P7:71/100] (#671/1373) Processing "capitalnumbers-infotech-limited"... ✓ INSERTED [ID: 666] (Status: LISTED, Year: 2025, CMP: ₹61.95 (-76.44%)) [Subs: 3]
+[P7:72/100] (#672/1373) Processing "ema-partners-india-limited"... ✓ INSERTED [ID: 667] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:73/100] (#673/1373) Processing "landmark-immigration-consultants-limited"... ✓ INSERTED [ID: 668] (Status: LISTED, Year: 2025) [Subs: 3]
+[P7:74/100] (#674/1373) Processing "stallion-india-fluorochemicals-limited"... ✓ INSERTED [ID: 669] (Status: LISTED, Year: 2025, CMP: ₹181.71 (101.9%)) [Subs: 8]
+[P7:75/100] (#675/1373) Processing "kabra-jewels-limited"... ✓ INSERTED [ID: 670] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:76/100] (#676/1373) Processing "rikhav-securities-limited"... ✓ INSERTED [ID: 671] (Status: LISTED, Year: 2025, CMP: ₹50 (-41.86%)) [Subs: 3]
+[P7:77/100] (#677/1373) Processing "laxmi-dental-limited"... ✓ INSERTED [ID: 672] (Status: LISTED, Year: 2025, CMP: ₹187.57 (-56.18%)) [Subs: 8]
+[P7:78/100] (#678/1373) Processing "barflex-polyfilms-limited"... ✓ INSERTED [ID: 673] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:79/100] (#679/1373) Processing "sat-kartar-shopping-limited"... ✓ INSERTED [ID: 674] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:80/100] (#680/1373) Processing "avax-apparels-and-ornaments-limited"... ✓ INSERTED [ID: 675] (Status: LISTED, Year: 2025, CMP: ₹51 (-27.14%)) [Subs: 2]
+[P7:81/100] (#681/1373) Processing "quadrant-future-tek-limited"... ✓ INSERTED [ID: 676] (Status: LISTED, Year: 2025, CMP: ₹393.5 (35.69%)) [Subs: 8]
+[P7:82/100] (#682/1373) Processing "delta-autocorp-limited"... ✓ INSERTED [ID: 677] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:83/100] (#683/1373) Processing "brgoyal-infrastructure-limited"... ✓ INSERTED [ID: 678] (Status: LISTED, Year: 2025, CMP: ₹200 (48.15%)) [Subs: 3]
+[P7:84/100] (#684/1373) Processing "capital-infra-trust"... ✓ INSERTED [ID: 679] (Status: LISTED, Year: 2025, CMP: ₹78.8 (-21.2%)) [Subs: 1]
+[P7:85/100] (#685/1373) Processing "standard-glass-lining-technology-limited"... ✓ INSERTED [ID: 680] (Status: LISTED, Year: 2025) [Subs: 8]
+[P7:86/100] (#686/1373) Processing "indobell-insulation-limited"... ✓ INSERTED [ID: 681] (Status: LISTED, Year: 2025, CMP: ₹78 (69.57%)) [Subs: 2]
+[P7:87/100] (#687/1373) Processing "fabtech-technologies-cleanrooms-limited"... ✓ INSERTED [ID: 682] (Status: LISTED, Year: 2025, CMP: ₹414.3 (387.41%)) [Subs: 3]
+[P7:88/100] (#688/1373) Processing "davin-sons-retail-limited"... ✓ INSERTED [ID: 683] (Status: LISTED, Year: 2025, CMP: ₹9.03 (-83.58%)) [Subs: 2]
+[P7:89/100] (#689/1373) Processing "parmeshwar-metal-limited"... ✓ INSERTED [ID: 684] (Status: LISTED, Year: 2025, CMP: ₹230.35 (277.62%)) [Subs: 3]
+[P7:90/100] (#690/1373) Processing "leo-dry-fruits-and-spices-trading-ltd"... ✓ INSERTED [ID: 685] (Status: LISTED, Year: 2025, CMP: ₹57.93 (11.4%)) [Subs: 3]
+[P7:91/100] (#691/1373) Processing "indo-farm-equipment-limited"... ✓ INSERTED [ID: 686] (Status: LISTED, Year: 2025, CMP: ₹116.02 (-46.04%)) [Subs: 8]
+[P7:92/100] (#692/1373) Processing "technichem-organics-limited"... ✓ INSERTED [ID: 687] (Status: LISTED, Year: 2025, CMP: ₹38 (-30.91%)) [Subs: 3]
+[P7:93/100] (#693/1373) Processing "citichem-india-limited"... ✓ INSERTED [ID: 688] (Status: LISTED, Year: 2025, CMP: ₹13.75 (-80.36%)) [Subs: 2]
+[P7:94/100] (#694/1373) Processing "anya-polytech-fertilizers-limited"... ✓ INSERTED [ID: 689] (Status: LISTED, Year: 2025) [Subs: 2]
+[P7:95/100] (#695/1373) Processing "unimech-aerospace-and-manufacturing-limited"... ✓ INSERTED [ID: 690] (Status: LISTED, Year: 2024, CMP: ₹1782.2 (127.03%)) [Subs: 10]
+[P7:96/100] (#696/1373) Processing "ventive-hospitality-limited"... ✓ INSERTED [ID: 691] (Status: LISTED, Year: 2024, CMP: ₹543.9 (-15.41%)) [Subs: 10]
+[P7:97/100] (#697/1373) Processing "senores-pharmaceuticals"... ✓ INSERTED [ID: 692] (Status: LISTED, Year: 2024, CMP: ₹1090.8 (178.98%)) [Subs: 10]
+[P7:98/100] (#698/1373) Processing "carraro-india-limited"... ✓ INSERTED [ID: 693] (Status: LISTED, Year: 2024, CMP: ₹457.25 (-35.05%)) [Subs: 8]
+[P7:99/100] (#699/1373) Processing "transrail-lighting-limited"... ✓ INSERTED [ID: 694] (Status: LISTED, Year: 2024, CMP: ₹427.95 (-0.94%)) [Subs: 10]
+[P7:100/100] (#700/1373) Processing "dam-capital-advisors-limited"... ✓ INSERTED [ID: 695] (Status: LISTED, Year: 2024, CMP: ₹144.89 (-48.8%)) [Subs: 10]
+
+--- Completed Page 7/14: Inserted 100, Updated 0, Subs 371 ---
+
+================================================================================
+>>> [PAGE 8/14] Fetching feed items for Page 8...
+================================================================================
+
+Notice: Re-refreshing portal signature for page 8...
+✓ Loaded 100 items on Page 8.
+
+[P8:1/100] (#701/1373) Processing "mamata-machinery-limited"... ✓ INSERTED [ID: 696] (Status: LISTED, Year: 2024, CMP: ₹323.65 (33.19%)) [Subs: 10]
+[P8:2/100] (#702/1373) Processing "concord-enviro-systems-limited"... ✓ INSERTED [ID: 697] (Status: LISTED, Year: 2024, CMP: ₹213.46 (-69.55%)) [Subs: 8]
+[P8:3/100] (#703/1373) Processing "sanathan-textiles-limited"... ✓ INSERTED [ID: 698] (Status: LISTED, Year: 2024, CMP: ₹571.9 (78.16%)) [Subs: 8]
+[P8:4/100] (#704/1373) Processing "newmalayalam-steel-limited"... ✓ INSERTED [ID: 699] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:5/100] (#705/1373) Processing "identical-brains-studios-limited"... ✓ INSERTED [ID: 700] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:6/100] (#706/1373) Processing "nacdac-infrastructure-limited"... ✓ INSERTED [ID: 701] (Status: LISTED, Year: 2024, CMP: ₹21 (-40%)) [Subs: 3]
+[P8:7/100] (#707/1373) Processing "international-gemmological-institute"... ✓ INSERTED [ID: 702] (Status: LISTED, Year: 2024) [Subs: 10]
+[P8:8/100] (#708/1373) Processing "hamps-bio-limited"... ✓ INSERTED [ID: 703] (Status: LISTED, Year: 2024, CMP: ₹25.5 (-50%)) [Subs: 2]
+[P8:9/100] (#709/1373) Processing "inventurus-knowledge-solutions-limited"... ✓ INSERTED [ID: 704] (Status: LISTED, Year: 2024, CMP: ₹1640.8 (23.46%)) [Subs: 10]
+[P8:10/100] (#710/1373) Processing "yash-highvoltage-limited"... ✓ INSERTED [ID: 705] (Status: LISTED, Year: 2024) [Subs: 3]
+[P8:11/100] (#711/1373) Processing "purple-united-sales-limited"... ✓ INSERTED [ID: 706] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:12/100] (#712/1373) Processing "vishal-mega-mart-limited"... ✓ INSERTED [ID: 707] (Status: LISTED, Year: 2024, CMP: ₹91.98 (17.92%)) [Subs: 8]
+[P8:13/100] (#713/1373) Processing "sai-life-sciences-limited"... ✓ INSERTED [ID: 708] (Status: LISTED, Year: 2024, CMP: ₹1800.7 (228%)) [Subs: 8]
+[P8:14/100] (#714/1373) Processing "one-mobikwik-systems-ltd"... ✓ INSERTED [ID: 709] (Status: LISTED, Year: 2024, CMP: ₹211.82 (-24.08%)) [Subs: 8]
+[P8:15/100] (#715/1373) Processing "supreme-facility-management-limited"... ✓ INSERTED [ID: 710] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:16/100] (#716/1373) Processing "jungle-camps-india-limited"... ✓ INSERTED [ID: 711] (Status: LISTED, Year: 2024, CMP: ₹41 (-43.06%)) [Subs: 3]
+[P8:17/100] (#717/1373) Processing "toss-the-coin-ltd"... ✓ INSERTED [ID: 712] (Status: LISTED, Year: 2024, CMP: ₹158.7 (-12.8%)) [Subs: 3]
+[P8:18/100] (#718/1373) Processing "dhanlaxmi-crop-science-ltd"... ✓ INSERTED [ID: 713] (Status: LISTED, Year: 2024, CMP: ₹55 (0%)) [Subs: 2]
+[P8:19/100] (#719/1373) Processing "emerald-tyre-manufacturers-limited"... ✓ INSERTED [ID: 714] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:20/100] (#720/1373) Processing "nisus-finance-services-co-limited"... ✓ INSERTED [ID: 715] (Status: LISTED, Year: 2024, CMP: ₹203 (12.78%)) [Subs: 4]
+[P8:21/100] (#721/1373) Processing "ganesh-infraworld-limited"... ✓ INSERTED [ID: 716] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:22/100] (#722/1373) Processing "suraksha-diagnostic-limited"... ✓ INSERTED [ID: 717] (Status: LISTED, Year: 2024, CMP: ₹311.5 (-29.37%)) [Subs: 8]
+[P8:23/100] (#723/1373) Processing "agarwal-toughened-glass-india-limited"... ✓ INSERTED [ID: 718] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:24/100] (#724/1373) Processing "apex-ecotech-limited"... ✓ INSERTED [ID: 719] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:25/100] (#725/1373) Processing "abha-power-and-steel-limited"... ✓ INSERTED [ID: 720] (Status: LISTED, Year: 2024) [Subs: 1]
+[P8:26/100] (#726/1373) Processing "rajputana-biodiesel-limited"... ✓ INSERTED [ID: 721] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:27/100] (#727/1373) Processing "rajesh-power-services-limited"... ✓ INSERTED [ID: 722] (Status: LISTED, Year: 2024, CMP: ₹794.15 (137.06%)) [Subs: 3]
+[P8:28/100] (#728/1373) Processing "c2c-advanced-systems-limited"... ✓ INSERTED [ID: 723] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:29/100] (#729/1373) Processing "enviro-infra-engineers-limited"... ✓ INSERTED [ID: 724] (Status: LISTED, Year: 2024, CMP: ₹168.35 (13.75%)) [Subs: 10]
+[P8:30/100] (#730/1373) Processing "lamosaic-india-limited"... ✓ INSERTED [ID: 725] (Status: LISTED, Year: 2024) [Subs: 1]
+[P8:31/100] (#731/1373) Processing "ntpc-green-energy-limited"... ✓ INSERTED [ID: 726] (Status: LISTED, Year: 2024, CMP: ₹83.27 (-22.9%)) [Subs: 12]
+[P8:32/100] (#732/1373) Processing "onyx-biotec-limited"... ✓ INSERTED [ID: 727] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:33/100] (#733/1373) Processing "zinka-logistics-solution-limited"... ✓ INSERTED [ID: 728] (Status: LISTED, Year: 2024, CMP: ₹515.2 (88.72%)) [Subs: 10]
+[P8:34/100] (#734/1373) Processing "mangal-compusolution-limited"... ✓ INSERTED [ID: 729] (Status: LISTED, Year: 2024, CMP: ₹38 (-15.56%)) [Subs: 2]
+[P8:35/100] (#735/1373) Processing "neelam-linens-and-garments"... ✓ INSERTED [ID: 730] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:36/100] (#736/1373) Processing "niva-bupa-health-insurance-company-limited"... ✓ INSERTED [ID: 731] (Status: LISTED, Year: 2024, CMP: ₹74.36 (0.49%)) [Subs: 8]
+[P8:37/100] (#737/1373) Processing "swiggy-limited"... ✓ INSERTED [ID: 732] (Status: LISTED, Year: 2024, CMP: ₹178.2 (-54.31%)) [Subs: 10]
+[P8:38/100] (#738/1373) Processing "acme-solar-holdings-limited"... ✓ INSERTED [ID: 733] (Status: LISTED, Year: 2024, CMP: ₹405.4 (40.28%)) [Subs: 10]
+[P8:39/100] (#739/1373) Processing "sagility-india-limited"... ✓ INSERTED [ID: 734] (Status: LISTED, Year: 2024, CMP: ₹45.25 (50.83%)) [Subs: 10]
+[P8:40/100] (#740/1373) Processing "afcons-infrastructure-limited"... ✓ INSERTED [ID: 735] (Status: LISTED, Year: 2024, CMP: ₹218.8 (-52.74%)) [Subs: 10]
+[P8:41/100] (#741/1373) Processing "usha-financial-services-limited"... ✓ INSERTED [ID: 736] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:42/100] (#742/1373) Processing "godavari-biorefineries-limited"... ✓ INSERTED [ID: 737] (Status: LISTED, Year: 2024, CMP: ₹197.77 (-43.82%)) [Subs: 8]
+[P8:43/100] (#743/1373) Processing "danish-power-limited"... ✓ INSERTED [ID: 738] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:44/100] (#744/1373) Processing "united-heat-transfer-limited"... ✓ INSERTED [ID: 739] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:45/100] (#745/1373) Processing "obsc-perfection-limited"... ✓ INSERTED [ID: 740] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:46/100] (#746/1373) Processing "waaree-energies-limited"... ✓ INSERTED [ID: 741] (Status: LISTED, Year: 2024, CMP: ₹2461 (63.74%)) [Subs: 10]
+[P8:47/100] (#747/1373) Processing "deepak-builders-engineers-india-limited"... ✓ INSERTED [ID: 742] (Status: LISTED, Year: 2024, CMP: ₹6.06 (-97.01%)) [Subs: 8]
+[P8:48/100] (#748/1373) Processing "premium-plast-limited"... ✓ INSERTED [ID: 743] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:49/100] (#749/1373) Processing "freshara-agro-exports-limited"... ✓ INSERTED [ID: 744] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:50/100] (#750/1373) Processing "lakshya-powertech-limited"... ✓ INSERTED [ID: 745] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:51/100] (#751/1373) Processing "hyundai-motor-india-limited"... ✓ INSERTED [ID: 746] (Status: LISTED, Year: 2024, CMP: ₹2215 (13.01%)) [Subs: 10]
+[P8:52/100] (#752/1373) Processing "pranik-logistics-limited"... ✓ INSERTED [ID: 747] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:53/100] (#753/1373) Processing "garuda-construction-and-engineering-limited"... ✓ INSERTED [ID: 748] (Status: LISTED, Year: 2024, CMP: ₹154.48 (62.61%)) [Subs: 8]
+[P8:54/100] (#754/1373) Processing "shiv-texchem-limited"... ✓ INSERTED [ID: 749] (Status: LISTED, Year: 2024) [Subs: 3]
+[P8:55/100] (#755/1373) Processing "khyati-global-ventures-limited"... ✓ INSERTED [ID: 750] (Status: LISTED, Year: 2024, CMP: ₹2.88 (-97.09%)) [Subs: 2]
+[P8:56/100] (#756/1373) Processing "neopolitan-pizza-and-foods-limited"... ✓ INSERTED [ID: 751] (Status: LISTED, Year: 2024, CMP: ₹6.6 (-67%)) [Subs: 2]
+[P8:57/100] (#757/1373) Processing "paramount-dye-tec-limited"... ✓ INSERTED [ID: 752] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:58/100] (#758/1373) Processing "subam-papers-limited"... ✓ INSERTED [ID: 753] (Status: LISTED, Year: 2024, CMP: ₹209 (37.5%)) [Subs: 3]
+[P8:59/100] (#759/1373) Processing "saj-hotels-limited"... ✓ INSERTED [ID: 754] (Status: LISTED, Year: 2024) [Subs: 1]
+[P8:60/100] (#760/1373) Processing "hvax-technologies-limited"... ✓ INSERTED [ID: 755] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:61/100] (#761/1373) Processing "divyadhan-recycling-industries-limited"... ✓ INSERTED [ID: 756] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:62/100] (#762/1373) Processing "sahasra-electronics-solutions-limited"... ✓ INSERTED [ID: 757] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:63/100] (#763/1373) Processing "forge-auto-international-limited"... ✓ INSERTED [ID: 758] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:64/100] (#764/1373) Processing "diffusion-engineers-limited"... ✓ INSERTED [ID: 759] (Status: LISTED, Year: 2024, CMP: ₹422.75 (151.64%)) [Subs: 10]
+[P8:65/100] (#765/1373) Processing "nexxus-petro-industries-limited"... ✓ INSERTED [ID: 760] (Status: LISTED, Year: 2024, CMP: ₹60 (-42.86%)) [Subs: 2]
+[P8:66/100] (#766/1373) Processing "krn-heat-exchanger-limited"... ✓ INSERTED [ID: 761] (Status: LISTED, Year: 2024, CMP: ₹970.1 (340.95%)) [Subs: 8]
+[P8:67/100] (#767/1373) Processing "techera-engineering-limited"... ✓ INSERTED [ID: 762] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:68/100] (#768/1373) Processing "unilex-colours-and-chemicals-limited"... ✓ INSERTED [ID: 763] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:69/100] (#769/1373) Processing "thinking-hats-entertainment-solutions-limited"... ✓ INSERTED [ID: 764] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:70/100] (#770/1373) Processing "wol3d-india-limited"... ✓ INSERTED [ID: 765] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:71/100] (#771/1373) Processing "rappid-valves"... ✓ INSERTED [ID: 766] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:72/100] (#772/1373) Processing "manba-finance-limited"... ✓ INSERTED [ID: 767] (Status: LISTED, Year: 2024, CMP: ₹141.44 (17.87%)) [Subs: 8]
+[P8:73/100] (#773/1373) Processing "bikewo-greentech-limited"... ✓ INSERTED [ID: 768] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:74/100] (#774/1373) Processing "sd-retail-limited"... ✓ INSERTED [ID: 769] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:75/100] (#775/1373) Processing "phoenix-overseas-limited"... ✓ INSERTED [ID: 770] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:76/100] (#776/1373) Processing "avi-ansh-textile-limited"... ✓ INSERTED [ID: 771] (Status: LISTED, Year: 2024) [Subs: 1]
+[P8:77/100] (#777/1373) Processing "kalana-ispat-limited"... ✓ INSERTED [ID: 772] (Status: LISTED, Year: 2024) [Subs: 1]
+[P8:78/100] (#778/1373) Processing "paramount-speciality-forgings-limited"... ✓ INSERTED [ID: 773] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:79/100] (#779/1373) Processing "arkade-developers-limited"... ✓ INSERTED [ID: 774] (Status: LISTED, Year: 2024, CMP: ₹111.78 (-12.67%)) [Subs: 10]
+[P8:80/100] (#780/1373) Processing "osel-devices-limited"... ✓ INSERTED [ID: 775] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:81/100] (#781/1373) Processing "northern-arc-capital-ltd"... ✓ INSERTED [ID: 776] (Status: LISTED, Year: 2024, CMP: ₹278.9 (6.05%)) [Subs: 10]
+[P8:82/100] (#782/1373) Processing "pelatro-limited"... ✓ INSERTED [ID: 777] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:83/100] (#783/1373) Processing "envirotech-systems-limited"... ✓ INSERTED [ID: 778] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:84/100] (#784/1373) Processing "western-carriers"... ✓ INSERTED [ID: 779] (Status: LISTED, Year: 2024, CMP: ₹79.59 (-53.73%)) [Subs: 8]
+[P8:85/100] (#785/1373) Processing "deccan-transcon-leasing-limited"... ✓ INSERTED [ID: 780] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:86/100] (#786/1373) Processing "popular-foundations-limited"... ✓ INSERTED [ID: 781] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:87/100] (#787/1373) Processing "sodhani-academy-of-fintech-enablers-limited"... ✓ INSERTED [ID: 782] (Status: LISTED, Year: 2024, CMP: ₹184 (360%)) [Subs: 2]
+[P8:88/100] (#788/1373) Processing "excellent-wires-and-packaging-limited"... ✓ INSERTED [ID: 783] (Status: LISTED, Year: 2024) [Subs: 1]
+[P8:89/100] (#789/1373) Processing "innomet-advanced-materials-limited"... ✓ INSERTED [ID: 784] (Status: LISTED, Year: 2024) [Subs: 1]
+[P8:90/100] (#790/1373) Processing "spp-polimers-limited"... ✓ INSERTED [ID: 785] (Status: LISTED, Year: 2024) [Subs: 1]
+[P8:91/100] (#791/1373) Processing "p-n-gadgil-jewellers-limited"... ✓ INSERTED [ID: 786] (Status: LISTED, Year: 2024, CMP: ₹570.3 (18.81%)) [Subs: 8]
+[P8:92/100] (#792/1373) Processing "bajaj-housing-finance-limited"... ✓ INSERTED [ID: 787] (Status: LISTED, Year: 2024, CMP: ₹81.95 (17.07%)) [Subs: 12]
+[P8:93/100] (#793/1373) Processing "tolins-tyres-limited"... ✓ INSERTED [ID: 788] (Status: LISTED, Year: 2024, CMP: ₹84.37 (-62.67%)) [Subs: 8]
+[P8:94/100] (#794/1373) Processing "aditya-ultra-steel-limited"... ✓ INSERTED [ID: 789] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:95/100] (#795/1373) Processing "kross-limited"... ✓ INSERTED [ID: 790] (Status: LISTED, Year: 2024, CMP: ₹278.3 (15.96%)) [Subs: 8]
+[P8:96/100] (#796/1373) Processing "shubhshree-biofuels-energy"... ✓ INSERTED [ID: 791] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:97/100] (#797/1373) Processing "share-samadhan-limited"... ✓ INSERTED [ID: 792] (Status: LISTED, Year: 2024, CMP: ₹42.83 (-42.12%)) [Subs: 3]
+[P8:98/100] (#798/1373) Processing "gajanand-international-limited"... ✓ INSERTED [ID: 793] (Status: LISTED, Year: 2024) [Subs: 1]
+[P8:99/100] (#799/1373) Processing "vision-infra-equipment-solutions-limited"... ✓ INSERTED [ID: 794] (Status: LISTED, Year: 2024) [Subs: 2]
+[P8:100/100] (#800/1373) Processing "my-mudra-fincorp-limited"... ✓ INSERTED [ID: 795] (Status: LISTED, Year: 2024) [Subs: 2]
+
+--- Completed Page 8/14: Inserted 100, Updated 0, Subs 429 ---
+
+================================================================================
+>>> [PAGE 9/14] Fetching feed items for Page 9...
+================================================================================
+✓ Loaded 100 items on Page 9.
+
+[P9:1/100] (#801/1373) Processing "shree-tirupati-balajee-agro-trading-company-limited"... ✓ INSERTED [ID: 796] (Status: LISTED, Year: 2024) [Subs: 8]
+[P9:2/100] (#802/1373) Processing "mach-conferences-and-events-limited"... ✓ INSERTED [ID: 797] (Status: LISTED, Year: 2024) [Subs: 3]
+[P9:3/100] (#803/1373) Processing "namo-ewaste-management-limited"... ✓ INSERTED [ID: 798] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:4/100] (#804/1373) Processing "naturewings-holidays-limited"... ✓ INSERTED [ID: 799] (Status: LISTED, Year: 2024, CMP: ₹68 (-8.11%)) [Subs: 2]
+[P9:5/100] (#805/1373) Processing "jeyyam-global-foods-limited"... ✓ INSERTED [ID: 800] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:6/100] (#806/1373) Processing "gala-precision-engineering-limited"... ✓ INSERTED [ID: 801] (Status: LISTED, Year: 2024, CMP: ₹1168.8 (120.95%)) [Subs: 9]
+[P9:7/100] (#807/1373) Processing "bazaar-style-retail-limited"... ✓ INSERTED [ID: 802] (Status: LISTED, Year: 2024) [Subs: 9]
+[P9:8/100] (#808/1373) Processing "boss-packaging-solutions-limited"... ✓ INSERTED [ID: 803] (Status: LISTED, Year: 2024) [Subs: 1]
+[P9:9/100] (#809/1373) Processing "travels-rentals-limited"... ✓ INSERTED [ID: 804] (Status: LISTED, Year: 2024, CMP: ₹7.2 (-82%)) [Subs: 2]
+[P9:10/100] (#810/1373) Processing "aeron-composite-limited"... ✓ INSERTED [ID: 805] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:11/100] (#811/1373) Processing "ecos"... ✓ INSERTED [ID: 806] (Status: LISTED, Year: 2024, CMP: ₹116.51 (-65.12%)) [Subs: 8]
+[P9:12/100] (#812/1373) Processing "paramatrix-technologies-limited"... ✓ INSERTED [ID: 807] (Status: LISTED, Year: 2024) [Subs: 1]
+[P9:13/100] (#813/1373) Processing "jay-bee-laminations-limited"... ✓ INSERTED [ID: 808] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:14/100] (#814/1373) Processing "premier-energies-limited"... ✓ INSERTED [ID: 809] (Status: LISTED, Year: 2024, CMP: ₹834.5 (85.44%)) [Subs: 8]
+[P9:15/100] (#815/1373) Processing "vdeal-system-limited"... ✓ INSERTED [ID: 810] (Status: LISTED, Year: 2024) [Subs: 1]
+[P9:16/100] (#816/1373) Processing "indian-phosphate-limited"... ✓ INSERTED [ID: 811] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:17/100] (#817/1373) Processing "rapid-multimodal-logistics-limited"... ✓ INSERTED [ID: 812] (Status: LISTED, Year: 2024, CMP: ₹185 (120.24%)) [Subs: 2]
+[P9:18/100] (#818/1373) Processing "resourceful-automobile-limited"... ✓ INSERTED [ID: 813] (Status: LISTED, Year: 2024, CMP: ₹51.3 (-56.15%)) [Subs: 2]
+[P9:19/100] (#819/1373) Processing "orient-technologies-limited"... ✓ INSERTED [ID: 814] (Status: LISTED, Year: 2024, CMP: ₹202.84 (-1.53%)) [Subs: 8]
+[P9:20/100] (#820/1373) Processing "qvc-exports-limited"... ✓ INSERTED [ID: 815] (Status: LISTED, Year: 2024) [Subs: 1]
+[P9:21/100] (#821/1373) Processing "ideal-technoplast-industries-limited"... ✓ INSERTED [ID: 816] (Status: LISTED, Year: 2024) [Subs: 1]
+[P9:22/100] (#822/1373) Processing "brace-port-logistics-limited"... ✓ INSERTED [ID: 817] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:23/100] (#823/1373) Processing "forcas-studio-limited"... ✓ INSERTED [ID: 818] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:24/100] (#824/1373) Processing "interarch-building-products-limited"... ✓ INSERTED [ID: 819] (Status: LISTED, Year: 2024, CMP: ₹1614.4 (79.38%)) [Subs: 9]
+[P9:25/100] (#825/1373) Processing "broach-lifecare-hospital-limited"... ✓ INSERTED [ID: 820] (Status: LISTED, Year: 2024, CMP: ₹11.35 (-54.6%)) [Subs: 2]
+[P9:26/100] (#826/1373) Processing "solve-plastic-products-limited"... ✓ INSERTED [ID: 821] (Status: LISTED, Year: 2024) [Subs: 1]
+[P9:27/100] (#827/1373) Processing "positron-energy-limited"... ✓ INSERTED [ID: 822] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:28/100] (#828/1373) Processing "sunlite-recycling-industries-ltd"... ✓ INSERTED [ID: 823] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:29/100] (#829/1373) Processing "saraswati-saree-depot-limited"... ✓ INSERTED [ID: 824] (Status: LISTED, Year: 2024, CMP: ₹65.25 (-59.22%)) [Subs: 8]
+[P9:30/100] (#830/1373) Processing "aesthetik-engineers-limited"... ✓ INSERTED [ID: 825] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:31/100] (#831/1373) Processing "brainbees-solutions-limited"... ✓ INSERTED [ID: 826] (Status: LISTED, Year: 2024, CMP: ₹170.2 (-63.4%)) [Subs: 9]
+[P9:32/100] (#832/1373) Processing "unicommerce-esolutions-limited"... ✓ INSERTED [ID: 827] (Status: LISTED, Year: 2024, CMP: ₹81.17 (-24.84%)) [Subs: 8]
+[P9:33/100] (#833/1373) Processing "ola-electric-mobility-limited"... ✓ INSERTED [ID: 828] (Status: LISTED, Year: 2024, CMP: ₹32.59 (-57.12%)) [Subs: 9]
+[P9:34/100] (#834/1373) Processing "afcom-holdings-limited"... ✓ INSERTED [ID: 829] (Status: LISTED, Year: 2024, CMP: ₹1370.85 (1169.31%)) [Subs: 3]
+[P9:35/100] (#835/1373) Processing "picture-post-studios-limited"... ✓ INSERTED [ID: 830] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:36/100] (#836/1373) Processing "dhariwal-corp-limited"... ✓ INSERTED [ID: 831] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:37/100] (#837/1373) Processing "ceigall-india-limited"... ✓ INSERTED [ID: 832] (Status: LISTED, Year: 2024, CMP: ₹379.4 (-5.39%)) [Subs: 9]
+[P9:38/100] (#838/1373) Processing "utssav-cz-gold-jewels-limited"... ✓ INSERTED [ID: 833] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:39/100] (#839/1373) Processing "sathlokhar-synergys-ec-global-limited"... ✓ INSERTED [ID: 834] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:40/100] (#840/1373) Processing "rajputana-industries-limited"... ✓ INSERTED [ID: 835] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:41/100] (#841/1373) Processing "bulkcorp-international-limited"... ✓ INSERTED [ID: 836] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:42/100] (#842/1373) Processing "ashapura-logistics-limited"... ✓ INSERTED [ID: 837] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:43/100] (#843/1373) Processing "akums-drugs-and-pharmaceuticals-limited"... ✓ INSERTED [ID: 838] (Status: LISTED, Year: 2024, CMP: ₹696.2 (2.53%)) [Subs: 9]
+[P9:44/100] (#844/1373) Processing "kizi-apparels-limited"... ✓ INSERTED [ID: 839] (Status: LISTED, Year: 2024, CMP: ₹19.08 (-9.14%)) [Subs: 2]
+[P9:45/100] (#845/1373) Processing "s-a-tech-software-india-limited"... ✓ INSERTED [ID: 840] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:46/100] (#846/1373) Processing "esprit-stones-limited"... ✓ INSERTED [ID: 841] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:47/100] (#847/1373) Processing "clinitech-laboratory-limited"... ✓ INSERTED [ID: 842] (Status: LISTED, Year: 2024, CMP: ₹32.72 (-65.92%)) [Subs: 2]
+[P9:48/100] (#848/1373) Processing "aprameya-engineering-limited"... ✓ INSERTED [ID: 843] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:49/100] (#849/1373) Processing "trom-industries-limited"... ✓ INSERTED [ID: 844] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:50/100] (#850/1373) Processing "chetana-education-limited"... ✓ INSERTED [ID: 845] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:51/100] (#851/1373) Processing "manglam-infra-and-engineering-limited"... ✓ INSERTED [ID: 846] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:52/100] (#852/1373) Processing "vlinfra-projects-limited"... ✓ INSERTED [ID: 847] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:53/100] (#853/1373) Processing "vvip-infratech-limited"... ✓ INSERTED [ID: 848] (Status: LISTED, Year: 2024, CMP: ₹150 (61.29%)) [Subs: 3]
+[P9:54/100] (#854/1373) Processing "sar-televenture-limited"... ✓ INSERTED [ID: 849] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:55/100] (#855/1373) Processing "rnfi-services-limited"... ✓ INSERTED [ID: 850] (Status: LISTED, Year: 2024) [Subs: 2]
+[P9:56/100] (#856/1373) Processing "sanstar-ltd"... ✓ INSERTED [ID: 851] (Status: LISTED, Year: 2024, CMP: ₹96.79 (1.88%)) [Subs: 8]
+[P9:57/100] (#857/1373) Processing "macobs-technologies-limited"... ✓ INSERTED [ID: 852] (Status: LISTED, Year: 2024)
+[P9:58/100] (#858/1373) Processing "kataria-industries-limited"... ✓ INSERTED [ID: 853] (Status: LISTED, Year: 2024)
+[P9:59/100] (#859/1373) Processing "tunwal-e-motors-limited"... ✓ INSERTED [ID: 854] (Status: LISTED, Year: 2024, CMP: ₹60.8 (3.05%))
+[P9:60/100] (#860/1373) Processing "sati-poly-plast-limited"... ✓ INSERTED [ID: 855] (Status: LISTED, Year: 2024, CMP: ₹246.4 (89.54%))
+[P9:61/100] (#861/1373) Processing "aelea-commodities-limited"... ✓ INSERTED [ID: 856] (Status: LISTED, Year: 2024, CMP: ₹101.05 (6.37%))
+[P9:62/100] (#862/1373) Processing "prizor-viztech-limited"... ✓ INSERTED [ID: 857] (Status: LISTED, Year: 2024, CMP: ₹182.2 (109.43%))
+[P9:63/100] (#863/1373) Processing "three-m-paper-boards-limited"... ✓ INSERTED [ID: 858] (Status: LISTED, Year: 2024, CMP: ₹22 (-68.12%))
+[P9:64/100] (#864/1373) Processing "sahaj-solar-limited"... ✓ INSERTED [ID: 859] (Status: LISTED, Year: 2024, CMP: ₹395.9 (119.94%))
+[P9:65/100] (#865/1373) Processing "ganesh-green-bharat-limited"... ✓ INSERTED [ID: 860] (Status: LISTED, Year: 2024, CMP: ₹481.9 (153.63%))
+[P9:66/100] (#866/1373) Processing "effwa-infra-research-limited"... ✓ INSERTED [ID: 861] (Status: LISTED, Year: 2024, CMP: ₹219 (167.07%))
+[P9:67/100] (#867/1373) Processing "ambey-laboratories-limited"... ✓ INSERTED [ID: 862] (Status: LISTED, Year: 2024)
+[P9:68/100] (#868/1373) Processing "emcure-pharmaceuticals-limited"... ✓ INSERTED [ID: 863] (Status: LISTED, Year: 2024, CMP: ₹2337.8 (131.92%))
+[P9:69/100] (#869/1373) Processing "bansal-wire-industries-limited"... ✓ INSERTED [ID: 864] (Status: LISTED, Year: 2024, CMP: ₹55.02 (-78.51%))
+[P9:70/100] (#870/1373) Processing "nephro-care-india-limited"... ✓ INSERTED [ID: 865] (Status: LISTED, Year: 2024, CMP: ₹234.8 (160.89%))
+[P9:71/100] (#871/1373) Processing "vraj-iron-and-steel-limited"... ✓ INSERTED [ID: 866] (Status: LISTED, Year: 2024, CMP: ₹129.3 (-37.54%))
+[P9:72/100] (#872/1373) Processing "diensten-tech-limited"... ✓ INSERTED [ID: 867] (Status: LISTED, Year: 2024, CMP: ₹186.3 (86.3%))
+[P9:73/100] (#873/1373) Processing "akiko-global-services-limited"... ✓ INSERTED [ID: 868] (Status: LISTED, Year: 2024, CMP: ₹76.75 (-0.32%))
+[P9:74/100] (#874/1373) Processing "divine-power-energy-limited"... ✓ INSERTED [ID: 869] (Status: LISTED, Year: 2024, CMP: ₹106 (165%))
+[P9:75/100] (#875/1373) Processing "petro-carbon-and-chemicals-limited"... ✓ INSERTED [ID: 870] (Status: LISTED, Year: 2024, CMP: ₹311.75 (82.31%))
+[P9:76/100] (#876/1373) Processing "allied-blenders-and-distillers-limited"... ✓ INSERTED [ID: 871] (Status: LISTED, Year: 2024, CMP: ₹794.3 (182.67%))
+[P9:77/100] (#877/1373) Processing "sylvan-plyboard"... ✓ INSERTED [ID: 872] (Status: LISTED, Year: 2024, CMP: ₹120.85 (119.73%))
+[P9:78/100] (#878/1373) Processing "shivalic-power-control-limited"... ✓ INSERTED [ID: 873] (Status: LISTED, Year: 2024, CMP: ₹327.35 (227.35%))
+[P9:79/100] (#879/1373) Processing "mason-infratech-limited"... ✓ INSERTED [ID: 874] (Status: LISTED, Year: 2024, CMP: ₹153.45 (139.77%))
+[P9:80/100] (#880/1373) Processing "visaman-global-sales-limited"... ✓ INSERTED [ID: 875] (Status: LISTED, Year: 2024, CMP: ₹39.2 (-8.84%))
+[P9:81/100] (#881/1373) Processing "stanley-lifestyles-limited"... ✓ INSERTED [ID: 876] (Status: LISTED, Year: 2024, CMP: ₹122.28 (-66.86%))
+[P9:82/100] (#882/1373) Processing "medicamen-organics-limited"... ✓ INSERTED [ID: 877] (Status: LISTED, Year: 2024, CMP: ₹101.45 (198.38%))
+[P9:83/100] (#883/1373) Processing "dindigul-farm-product-limited"... ✓ INSERTED [ID: 878] (Status: LISTED, Year: 2024, CMP: ₹32.48 (-39.85%))
+[P9:84/100] (#884/1373) Processing "winny-immigration-education-services-limited"... ✓ INSERTED [ID: 879] (Status: LISTED, Year: 2024, CMP: ₹290 (107.14%))
+[P9:85/100] (#885/1373) Processing "gem-enviro-management-limited"... ✓ INSERTED [ID: 880] (Status: LISTED, Year: 2024, CMP: ₹33.53 (-55.29%))
+[P9:86/100] (#886/1373) Processing "dee-development-engineers-limited"... ✓ INSERTED [ID: 881] (Status: LISTED, Year: 2024, CMP: ₹513.7 (153.05%))
+[P9:87/100] (#887/1373) Processing "durlax-top-surface-limited"... ✓ INSERTED [ID: 882] (Status: LISTED, Year: 2024, CMP: ₹77.6 (14.12%))
+[P9:88/100] (#888/1373) Processing "falcon-technoprojects-india-limited"... ✓ INSERTED [ID: 883] (Status: LISTED, Year: 2024, CMP: ₹70.75 (-23.1%))
+[P9:89/100] (#889/1373) Processing "akme-fintrade-india-ltd"... ✓ INSERTED [ID: 884] (Status: LISTED, Year: 2024, CMP: ₹7.99 (-93.34%))
+[P9:90/100] (#890/1373) Processing "gp-eco-solutions-india-limited"... ✓ INSERTED [ID: 885] (Status: LISTED, Year: 2024, CMP: ₹360.8 (283.83%))
+[P9:91/100] (#891/1373) Processing "united-cotfab-limited"... ✓ INSERTED [ID: 886] (Status: LISTED, Year: 2024, CMP: ₹13.35 (-80.93%))
+[P9:92/100] (#892/1373) Processing "le-travenues-technology-limited"... ✓ INSERTED [ID: 887] (Status: LISTED, Year: 2024, CMP: ₹170.2 (83.01%))
+[P9:93/100] (#893/1373) Processing "sattrix-information-security-limited"... ✓ INSERTED [ID: 888] (Status: LISTED, Year: 2024, CMP: ₹226.4 (87.11%))
+[P9:94/100] (#894/1373) Processing "magenta-lifecare-limited"... ✓ INSERTED [ID: 889] (Status: LISTED, Year: 2024, CMP: ₹11.16 (-68.11%))
+[P9:95/100] (#895/1373) Processing "3c-it-solutions-telecoms"... ✓ INSERTED [ID: 890] (Status: LISTED, Year: 2024, CMP: ₹19.1 (-63.27%))
+[P9:96/100] (#896/1373) Processing "kronox-lab-sciences-limited"... ✓ INSERTED [ID: 891] (Status: LISTED, Year: 2024, CMP: ₹177.53 (30.54%))
+[P9:97/100] (#897/1373) Processing "tbi-corn-limited"... ✓ INSERTED [ID: 892] (Status: LISTED, Year: 2024, CMP: ₹314.85 (234.95%))
+[P9:98/100] (#898/1373) Processing "aimtron-electronics-limited"... ✓ INSERTED [ID: 893] (Status: LISTED, Year: 2024, CMP: ₹545.3 (238.7%))
+[P9:99/100] (#899/1373) Processing "associated-coaters-limited"... ✓ INSERTED [ID: 894] (Status: LISTED, Year: 2024, CMP: ₹87.89 (-27.36%))
+[P9:100/100] (#900/1373) Processing "ztech-india-limited"... ✓ INSERTED [ID: 895] (Status: LISTED, Year: 2024, CMP: ₹272.85 (148.05%))
+
+--- Completed Page 9/14: Inserted 100, Updated 0, Subs 200 ---
+
+================================================================================
+>>> [PAGE 10/14] Fetching feed items for Page 10...
+================================================================================
+✓ Loaded 100 items on Page 10.
+
+[P10:1/100] (#901/1373) Processing "beacon-trusteeship-limited"... ✓ INSERTED [ID: 896] (Status: LISTED, Year: 2024, CMP: ₹117.4 (95.67%))
+[P10:2/100] (#902/1373) Processing "vilas-transcore-limited"... ✓ INSERTED [ID: 897] (Status: LISTED, Year: 2024, CMP: ₹490.7 (233.81%))
+[P10:3/100] (#903/1373) Processing "gsm-foils-limited"... ✓ INSERTED [ID: 898] (Status: LISTED, Year: 2024, CMP: ₹44.15 (37.97%))
+[P10:4/100] (#904/1373) Processing "awfis-space-solutions"... ✓ INSERTED [ID: 899] (Status: LISTED, Year: 2024, CMP: ₹277.19 (-27.63%))
+[P10:5/100] (#905/1373) Processing "rulka-electricals"... ✓ INSERTED [ID: 900] (Status: LISTED, Year: 2024, CMP: ₹519.5 (121.06%))
+[P10:6/100] (#906/1373) Processing "hoac-foods-india-limited"... ✓ INSERTED [ID: 901] (Status: LISTED, Year: 2024, CMP: ₹146.5 (205.21%))
+[P10:7/100] (#907/1373) Processing "go-digit-general-insurance"... ✓ INSERTED [ID: 902] (Status: LISTED, Year: 2024, CMP: ₹239 (-12.13%))
+[P10:8/100] (#908/1373) Processing "quest-laboratories-limited"... ✓ INSERTED [ID: 903] (Status: LISTED, Year: 2024, CMP: ₹137.5 (41.75%))
+[P10:9/100] (#909/1373) Processing "indian-emulsifiers-limited"... ✓ INSERTED [ID: 904] (Status: LISTED, Year: 2024, CMP: ₹358.5 (171.59%))
+[P10:10/100] (#910/1373) Processing "veritaas-advertising-ltd"... ✓ INSERTED [ID: 905] (Status: LISTED, Year: 2024, CMP: ₹137 (20.18%))
+[P10:11/100] (#911/1373) Processing "mandeep-auto-industries-limited"... ✓ INSERTED [ID: 906] (Status: LISTED, Year: 2024, CMP: ₹59.15 (-11.72%))
+[P10:12/100] (#912/1373) Processing "abs-marine-services-limited"... ✓ INSERTED [ID: 907] (Status: LISTED, Year: 2024, CMP: ₹329 (123.81%))
+[P10:13/100] (#913/1373) Processing "aztec-fluids-machinery-limited"... ✓ INSERTED [ID: 908] (Status: LISTED, Year: 2024, CMP: ₹96.8 (44.48%))
+[P10:14/100] (#914/1373) Processing "premier-roadlines-limited"... ✓ INSERTED [ID: 909] (Status: LISTED, Year: 2024, CMP: ₹130.7 (95.07%))
+[P10:15/100] (#915/1373) Processing "piotex-industries-limited"... ✓ INSERTED [ID: 910] (Status: LISTED, Year: 2024, CMP: ₹22.05 (-76.54%))
+[P10:16/100] (#916/1373) Processing "energy-mission-machineries"... ✓ INSERTED [ID: 911] (Status: LISTED, Year: 2024, CMP: ₹345.5 (150.36%))
+[P10:17/100] (#917/1373) Processing "tbo-tek"... ✓ INSERTED [ID: 912] (Status: LISTED, Year: 2024, CMP: ₹1547.4 (68.2%))
+[P10:18/100] (#918/1373) Processing "aadhar-housing-finance-limited"... ✓ INSERTED [ID: 913] (Status: LISTED, Year: 2024, CMP: ₹416.9 (32.35%))
+[P10:19/100] (#919/1373) Processing "tgif-agribusiness-ltd"... ✓ INSERTED [ID: 914] (Status: LISTED, Year: 2024, CMP: ₹128.95 (38.66%))
+[P10:20/100] (#920/1373) Processing "silkflex-polymers"... ✓ INSERTED [ID: 915] (Status: LISTED, Year: 2024, CMP: ₹73.55 (41.44%))
+[P10:21/100] (#921/1373) Processing "finelistings-technologies-limited"... ✓ INSERTED [ID: 916] (Status: LISTED, Year: 2024, CMP: ₹37.46 (-69.54%))
+[P10:22/100] (#922/1373) Processing "refractory-shapes-limited"... ✓ INSERTED [ID: 917] (Status: LISTED, Year: 2024, CMP: ₹203.15 (555.32%))
+[P10:23/100] (#923/1373) Processing "winsol-engineers-limited"... ✓ INSERTED [ID: 918] (Status: LISTED, Year: 2024, CMP: ₹378.85 (405.13%))
+[P10:24/100] (#924/1373) Processing "indegene-limited"... ✓ INSERTED [ID: 919] (Status: LISTED, Year: 2024, CMP: ₹657.65 (45.5%))
+[P10:25/100] (#925/1373) Processing "slone-infosystems-limited"... ✓ INSERTED [ID: 920] (Status: LISTED, Year: 2024, CMP: ₹160 (102.53%))
+[P10:26/100] (#926/1373) Processing "storage-technologies-automation"... ✓ INSERTED [ID: 921] (Status: LISTED, Year: 2024, CMP: ₹56.57 (-27.47%))
+[P10:27/100] (#927/1373) Processing "amkay-products-limited"... ✓ INSERTED [ID: 922] (Status: LISTED, Year: 2024, CMP: ₹51.75 (-5.91%))
+[P10:28/100] (#928/1373) Processing "sai-swami-metals-and-alloys"... ✓ INSERTED [ID: 923] (Status: LISTED, Year: 2024)
+[P10:29/100] (#929/1373) Processing "emmforce-autotech-ltd"... ✓ INSERTED [ID: 924] (Status: LISTED, Year: 2024, CMP: ₹136 (38.78%))
+[P10:30/100] (#930/1373) Processing "jnk-india-ltd"... ✓ INSERTED [ID: 925] (Status: LISTED, Year: 2024, CMP: ₹330.6 (-20.34%))
+[P10:31/100] (#931/1373) Processing "shivam-chemicals"... ✓ INSERTED [ID: 926] (Status: LISTED, Year: 2024, CMP: ₹156.95 (256.7%))
+[P10:32/100] (#932/1373) Processing "varyaa-creations"... ✓ INSERTED [ID: 927] (Status: LISTED, Year: 2024, CMP: ₹39.27 (-73.82%))
+[P10:33/100] (#933/1373) Processing "faalcon-concepts"... ✓ INSERTED [ID: 928] (Status: LISTED, Year: 2024, CMP: ₹34.3 (-44.68%))
+[P10:34/100] (#934/1373) Processing "vodafone-idea"... ✓ INSERTED [ID: 929] (Status: LISTED, Year: 2024)
+[P10:35/100] (#935/1373) Processing "ramdevbaba-solvent-limited"... ✓ INSERTED [ID: 930] (Status: LISTED, Year: 2024)
+[P10:36/100] (#936/1373) Processing "grill-splendour-services-limited"... ✓ INSERTED [ID: 931] (Status: LISTED, Year: 2024, CMP: ₹72 (-40%))
+[P10:37/100] (#937/1373) Processing "greenhitech-ventures-limited"... ✓ INSERTED [ID: 932] (Status: LISTED, Year: 2024, CMP: ₹39.27 (-21.46%))
+[P10:38/100] (#938/1373) Processing "dcg-cables-and-wires"... ✓ INSERTED [ID: 933] (Status: LISTED, Year: 2024)
+[P10:39/100] (#939/1373) Processing "teerth-gopicon-limited"... ✓ INSERTED [ID: 934] (Status: LISTED, Year: 2024)
+[P10:40/100] (#940/1373) Processing "bharti-hexacom-ltd"... ✓ INSERTED [ID: 935] (Status: LISTED, Year: 2024, CMP: ₹1631.4 (186.21%))
+[P10:41/100] (#941/1373) Processing "aluwind-architectural-limited"... ✓ INSERTED [ID: 936] (Status: LISTED, Year: 2024, CMP: ₹62.9 (39.78%))
+[P10:42/100] (#942/1373) Processing "creative-graphics-solutions-india-limited"... ✓ INSERTED [ID: 937] (Status: LISTED, Year: 2024, CMP: ₹178.3 (109.76%))
+[P10:43/100] (#943/1373) Processing "jay-kailash-namkeen"... ✓ INSERTED [ID: 938] (Status: LISTED, Year: 2024, CMP: ₹43.8 (-40%))
+[P10:44/100] (#944/1373) Processing "k2-infragen-limited"... ✓ INSERTED [ID: 939] (Status: LISTED, Year: 2024, CMP: ₹275 (131.09%))
+[P10:45/100] (#945/1373) Processing "yash-optics-and-lens"... ✓ INSERTED [ID: 940] (Status: LISTED, Year: 2024)
+[P10:46/100] (#946/1373) Processing "tac-infosec-limited"... ✓ INSERTED [ID: 941] (Status: LISTED, Year: 2024, CMP: ₹500.75 (372.41%))
+[P10:47/100] (#947/1373) Processing "radiowalla-network-limited"... ✓ INSERTED [ID: 942] (Status: LISTED, Year: 2024)
+[P10:48/100] (#948/1373) Processing "srm-contractors"... ✓ INSERTED [ID: 943] (Status: LISTED, Year: 2024, CMP: ₹424.3 (102.05%))
+[P10:49/100] (#949/1373) Processing "vruddhi-engineering-works"... ✓ INSERTED [ID: 944] (Status: LISTED, Year: 2024)
+[P10:50/100] (#950/1373) Processing "aspire-innovative-advertising"... ✓ INSERTED [ID: 945] (Status: LISTED, Year: 2024, CMP: ₹108.5 (100.93%))
+[P10:51/100] (#951/1373) Processing "bluepebble"... ✓ INSERTED [ID: 946] (Status: LISTED, Year: 2024, CMP: ₹264.05 (57.17%))
+[P10:52/100] (#952/1373) Processing "trust-fintech-limited"... ✓ INSERTED [ID: 947] (Status: LISTED, Year: 2024, CMP: ₹175.35 (73.61%))
+[P10:53/100] (#953/1373) Processing "gconnect-logitech-and-supply-chain"... ✓ INSERTED [ID: 948] (Status: LISTED, Year: 2024, CMP: ₹10 (-75%))
+[P10:54/100] (#954/1373) Processing "naman-in-store-india-ltd"... ✓ INSERTED [ID: 949] (Status: LISTED, Year: 2024, CMP: ₹117.35 (31.85%))
+[P10:55/100] (#955/1373) Processing "vishwas-agri-seeds-limited"... ✓ INSERTED [ID: 950] (Status: LISTED, Year: 2024, CMP: ₹86.75 (0.87%))
+[P10:56/100] (#956/1373) Processing "omfurn-india-limited"... ✓ INSERTED [ID: 951] (Status: LISTED, Year: 2024)
+[P10:57/100] (#957/1373) Processing "chatha-foods-limited"... ✓ INSERTED [ID: 952] (Status: LISTED, Year: 2024, CMP: ₹90.75 (62.05%))
+[P10:58/100] (#958/1373) Processing "kp-green-engineering"... ✓ INSERTED [ID: 953] (Status: LISTED, Year: 2024, CMP: ₹234.3 (62.71%))
+[P10:59/100] (#959/1373) Processing "enfuse-solutions-limited"... ✓ INSERTED [ID: 954] (Status: LISTED, Year: 2024, CMP: ₹184 (91.67%))
+[P10:60/100] (#960/1373) Processing "enser-communications"... ✓ INSERTED [ID: 955] (Status: LISTED, Year: 2024, CMP: ₹204.8 (192.57%))
+[P10:61/100] (#961/1373) Processing "krystal-integrated-services-limited"... ✓ INSERTED [ID: 956] (Status: LISTED, Year: 2024, CMP: ₹583.3 (-18.42%))
+[P10:62/100] (#962/1373) Processing "avp-infracon-limited"... ✓ INSERTED [ID: 957] (Status: LISTED, Year: 2024, CMP: ₹143.15 (90.87%))
+[P10:63/100] (#963/1373) Processing "signoria-creation"... ✓ INSERTED [ID: 958] (Status: LISTED, Year: 2024, CMP: ₹141.7 (118%))
+[P10:64/100] (#964/1373) Processing "popular-vehicles-services-limited"... ✓ INSERTED [ID: 959] (Status: LISTED, Year: 2024, CMP: ₹88.55 (-69.98%))
+[P10:65/100] (#965/1373) Processing "royal-sense-limited"... ✓ INSERTED [ID: 960] (Status: LISTED, Year: 2024, CMP: ₹65.25 (-4.04%))
+[P10:66/100] (#966/1373) Processing "pratham-epc-projects"... ✓ INSERTED [ID: 961] (Status: LISTED, Year: 2024, CMP: ₹302.35 (303.13%))
+[P10:67/100] (#967/1373) Processing "pune-e-stock-broking"... ✓ INSERTED [ID: 962] (Status: LISTED, Year: 2024, CMP: ₹308.2 (271.33%))
+[P10:68/100] (#968/1373) Processing "gopal-snacks"... ✓ INSERTED [ID: 963] (Status: LISTED, Year: 2024)
+[P10:69/100] (#969/1373) Processing "shree-karni-fabcom"... ✓ INSERTED [ID: 964] (Status: LISTED, Year: 2024)
+[P10:70/100] (#970/1373) Processing "koura-fine-diamond-jewelry"... ✓ INSERTED [ID: 965] (Status: LISTED, Year: 2024, CMP: ₹59 (7.27%))
+[P10:71/100] (#971/1373) Processing "sona-machinery"... ✓ INSERTED [ID: 966] (Status: LISTED, Year: 2024, CMP: ₹193.6 (35.38%))
+[P10:72/100] (#972/1373) Processing "jg-chemicals-limited"... ✓ INSERTED [ID: 967] (Status: LISTED, Year: 2024, CMP: ₹541.1 (144.84%))
+[P10:73/100] (#973/1373) Processing "rk-swamy"... ✓ INSERTED [ID: 968] (Status: LISTED, Year: 2024, CMP: ₹77.85 (-72.97%))
+[P10:74/100] (#974/1373) Processing "vr-infraspace"... ✓ INSERTED [ID: 969] (Status: LISTED, Year: 2024, CMP: ₹180 (111.76%))
+[P10:75/100] (#975/1373) Processing "mukka-proteins"... ✓ INSERTED [ID: 970] (Status: LISTED, Year: 2024, CMP: ₹24.71 (-11.75%))
+[P10:76/100] (#976/1373) Processing "mvk-agro-food-products"... ✓ INSERTED [ID: 971] (Status: LISTED, Year: 2024, CMP: ₹57.15 (-52.38%))
+[P10:77/100] (#977/1373) Processing "bharat-highways-infrastructure"... ✓ INSERTED [ID: 972] (Status: LISTED, Year: 2024)
+[P10:78/100] (#978/1373) Processing "purv-flexipack"... ✓ INSERTED [ID: 973] (Status: LISTED, Year: 2024, CMP: ₹164.15 (131.2%))
+[P10:79/100] (#979/1373) Processing "exicom-tele-systems"... ✓ INSERTED [ID: 974] (Status: LISTED, Year: 2024, CMP: ₹129.47 (-8.82%))
+[P10:80/100] (#980/1373) Processing "platinum-industries"... ✓ INSERTED [ID: 975] (Status: LISTED, Year: 2024)
+[P10:81/100] (#981/1373) Processing "owais-metal-and-mineral-processing"... ✓ INSERTED [ID: 976] (Status: LISTED, Year: 2024, CMP: ₹1359.45 (1462.59%))
+[P10:82/100] (#982/1373) Processing "sadhav-shipping"... ✓ INSERTED [ID: 977] (Status: LISTED, Year: 2024, CMP: ₹216.2 (127.58%))
+[P10:83/100] (#983/1373) Processing "gpt-healthcare"... ✓ INSERTED [ID: 978] (Status: LISTED, Year: 2024, CMP: ₹133.98 (-27.97%))
+[P10:84/100] (#984/1373) Processing "juniper-hotels-limited"... ✓ INSERTED [ID: 979] (Status: LISTED, Year: 2024, CMP: ₹195.69 (-45.64%))
+[P10:85/100] (#985/1373) Processing "deem-roll-tech"... ✓ INSERTED [ID: 980] (Status: LISTED, Year: 2024, CMP: ₹98 (-24.03%))
+[P10:86/100] (#986/1373) Processing "zenith-drugs"... ✓ INSERTED [ID: 981] (Status: LISTED, Year: 2024, CMP: ₹78.45 (-0.7%))
+[P10:87/100] (#987/1373) Processing "esconet-technologies"... ✓ INSERTED [ID: 982] (Status: LISTED, Year: 2024, CMP: ₹320 (280.95%))
+[P10:88/100] (#988/1373) Processing "thaai-casting"... ✓ INSERTED [ID: 983] (Status: LISTED, Year: 2024, CMP: ₹194 (151.95%))
+[P10:89/100] (#989/1373) Processing "interiors-and-more"... ✓ INSERTED [ID: 984] (Status: LISTED, Year: 2024, CMP: ₹277.5 (22.25%))
+[P10:90/100] (#990/1373) Processing "atmastco"... ✓ INSERTED [ID: 985] (Status: LISTED, Year: 2024, CMP: ₹306 (297.4%))
+[P10:91/100] (#991/1373) Processing "kalahri-dhaan-trendz"... ✓ INSERTED [ID: 986] (Status: LISTED, Year: 2024, CMP: ₹46.95 (4.33%))
+[P10:92/100] (#992/1373) Processing "vibhor-steel-tubes"... ✓ INSERTED [ID: 987] (Status: LISTED, Year: 2024, CMP: ₹101.99 (-32.46%))
+[P10:93/100] (#993/1373) Processing "wise-travel-india"... ✓ INSERTED [ID: 988] (Status: LISTED, Year: 2024)
+[P10:94/100] (#994/1373) Processing "entero-healthcare-solutions"... ✓ INSERTED [ID: 989] (Status: LISTED, Year: 2024, CMP: ₹1901.8 (51.18%))
+[P10:95/100] (#995/1373) Processing "polysil-irrigation-system"... ✓ INSERTED [ID: 990] (Status: LISTED, Year: 2024, CMP: ₹32.5 (-39.81%))
+[P10:96/100] (#996/1373) Processing "alpex-solar"... ✓ INSERTED [ID: 991] (Status: LISTED, Year: 2024, CMP: ₹838.95 (629.52%))
+[P10:97/100] (#997/1373) Processing "rudra-gas-enterprise"... ✓ INSERTED [ID: 992] (Status: LISTED, Year: 2024, CMP: ₹16.88 (-73.21%))
+[P10:98/100] (#998/1373) Processing "rashi-peripherals"... ✓ INSERTED [ID: 993] (Status: LISTED, Year: 2024, CMP: ₹650.2 (109.07%))
+[P10:99/100] (#999/1373) Processing "capital-small-finance-bank-limited"... ✓ INSERTED [ID: 994] (Status: LISTED, Year: 2024, CMP: ₹285.85 (-38.92%))
+[P10:100/100] (#1000/1373) Processing "jana-small-finance-bank"... ✓ INSERTED [ID: 995] (Status: LISTED, Year: 2024, CMP: ₹427.4 (3.24%))
+
+--- Completed Page 10/14: Inserted 100, Updated 0, Subs 0 ---
+
+================================================================================
+>>> [PAGE 11/14] Fetching feed items for Page 11...
+================================================================================
+✓ Loaded 100 items on Page 11.
+
+[P11:1/100] (#1001/1373) Processing "apeejay-surrendra-park-hotels"... ✓ INSERTED [ID: 996] (Status: LISTED, Year: 2024, CMP: ₹102.09 (-34.14%))
+[P11:2/100] (#1002/1373) Processing "italian-edibles-limited"... ✓ INSERTED [ID: 997] (Status: LISTED, Year: 2024, CMP: ₹33.55 (-50.66%))
+[P11:3/100] (#1003/1373) Processing "gabriel-pet-straps"... ✓ INSERTED [ID: 998] (Status: LISTED, Year: 2024, CMP: ₹64.1 (-36.53%))
+[P11:4/100] (#1004/1373) Processing "bls-e-services-limited"... ✓ INSERTED [ID: 999] (Status: LISTED, Year: 2024, CMP: ₹149.27 (10.57%))
+[P11:5/100] (#1005/1373) Processing "baweja-studios"... ✓ INSERTED [ID: 1000] (Status: LISTED, Year: 2024, CMP: ₹83.75 (-53.47%))
+[P11:6/100] (#1006/1373) Processing "megatherm-induction"... ✓ INSERTED [ID: 1001] (Status: LISTED, Year: 2024, CMP: ₹369.25 (241.9%))
+[P11:7/100] (#1007/1373) Processing "harshdeep-hortico"... ✓ INSERTED [ID: 1002] (Status: LISTED, Year: 2024, CMP: ₹87.2 (93.78%))
+[P11:8/100] (#1008/1373) Processing "mayank-cattle-food-limited"... ✓ INSERTED [ID: 1003] (Status: LISTED, Year: 2024, CMP: ₹150.6 (39.44%))
+[P11:9/100] (#1009/1373) Processing "fonebox-retail"... ✓ INSERTED [ID: 1004] (Status: LISTED, Year: 2024, CMP: ₹197.25 (181.79%))
+[P11:10/100] (#1010/1373) Processing "delaplex-limited"... ✓ INSERTED [ID: 1005] (Status: LISTED, Year: 2024, CMP: ₹269.1 (40.16%))
+[P11:11/100] (#1011/1373) Processing "docmode-health-technologies-limited"... ✓ INSERTED [ID: 1006] (Status: LISTED, Year: 2024, CMP: ₹104.7 (32.53%))
+[P11:12/100] (#1012/1373) Processing "nova-agritech-ltd"... ✓ INSERTED [ID: 1007] (Status: LISTED, Year: 2024, CMP: ₹22.27 (-45.68%))
+[P11:13/100] (#1013/1373) Processing "brisk-technovision"... ✓ INSERTED [ID: 1008] (Status: LISTED, Year: 2024, CMP: ₹81.49 (-47.76%))
+[P11:14/100] (#1014/1373) Processing "addictive-learning-technology"... ✓ INSERTED [ID: 1009] (Status: LISTED, Year: 2024)
+[P11:15/100] (#1015/1373) Processing "konstelec-engineers"... ✓ INSERTED [ID: 1010] (Status: LISTED, Year: 2024, CMP: ₹178.55 (155.07%))
+[P11:16/100] (#1016/1373) Processing "epack-durable"... ✓ INSERTED [ID: 1011] (Status: LISTED, Year: 2024, CMP: ₹165.64 (-27.98%))
+[P11:17/100] (#1017/1373) Processing "euphoria-infotech"... ✓ INSERTED [ID: 1012] (Status: LISTED, Year: 2024)
+[P11:18/100] (#1018/1373) Processing "qualitek-labs"... ✓ INSERTED [ID: 1013] (Status: LISTED, Year: 2024, CMP: ₹475 (375%))
+[P11:19/100] (#1019/1373) Processing "maxposure"... ✓ INSERTED [ID: 1014] (Status: LISTED, Year: 2024, CMP: ₹92.65 (180.76%))
+[P11:20/100] (#1020/1373) Processing "medi-assist-healthcare-services-limited"... ✓ INSERTED [ID: 1015] (Status: LISTED, Year: 2024, CMP: ₹268.75 (-35.71%))
+[P11:21/100] (#1021/1373) Processing "shree-marutinandan-tubes"... ✓ INSERTED [ID: 1016] (Status: LISTED, Year: 2024, CMP: ₹48 (-66.43%))
+[P11:22/100] (#1022/1373) Processing "new-swan-multitech"... ✓ INSERTED [ID: 1017] (Status: LISTED, Year: 2024, CMP: ₹37 (-43.94%))
+[P11:23/100] (#1023/1373) Processing "australian-premium-solar"... ✓ INSERTED [ID: 1018] (Status: LISTED, Year: 2024, CMP: ₹520.15 (863.24%))
+[P11:24/100] (#1024/1373) Processing "jyoti-cnc-automation-limited"... ✓ INSERTED [ID: 1019] (Status: LISTED, Year: 2024, CMP: ₹1052.45 (217.96%))
+[P11:25/100] (#1025/1373) Processing "ibl-finance-ltd"... ✓ INSERTED [ID: 1020] (Status: LISTED, Year: 2024, CMP: ₹52.2 (2.35%))
+[P11:26/100] (#1026/1373) Processing "kaushalya-logistics-limited"... ✓ INSERTED [ID: 1021] (Status: LISTED, Year: 2024, CMP: ₹99.75 (33%))
+[P11:27/100] (#1027/1373) Processing "kay-cee-energy-infra"... ✓ INSERTED [ID: 1022] (Status: LISTED, Year: 2024, CMP: ₹369.3 (583.89%))
+[P11:28/100] (#1028/1373) Processing "shree-balaji-valve-components"... ✓ INSERTED [ID: 1023] (Status: LISTED, Year: 2024, CMP: ₹113.25 (13.25%))
+[P11:29/100] (#1029/1373) Processing "akanksha-power-and-infrastructure"... ✓ INSERTED [ID: 1024] (Status: LISTED, Year: 2024)
+[P11:30/100] (#1030/1373) Processing "hrh-next"... ✓ INSERTED [ID: 1025] (Status: LISTED, Year: 2024, CMP: ₹46.55 (29.31%))
+[P11:31/100] (#1031/1373) Processing "manoj-ceramic-limited"... ✓ INSERTED [ID: 1026] (Status: LISTED, Year: 2024, CMP: ₹50.19 (-19.05%))
+[P11:32/100] (#1032/1373) Processing "aik-pipes-and-polymers"... ✓ INSERTED [ID: 1027] (Status: LISTED, Year: 2024)
+[P11:33/100] (#1033/1373) Processing "sameera-agro-and-infra"... ✓ INSERTED [ID: 1028] (Status: LISTED, Year: 2024, CMP: ₹80.25 (-55.42%))
+[P11:34/100] (#1034/1373) Processing "trident-techlabs-limited"... ✓ INSERTED [ID: 1029] (Status: LISTED, Year: 2023, CMP: ₹709 (1925.71%))
+[P11:35/100] (#1035/1373) Processing "innova-captab-limited"... ✓ INSERTED [ID: 1030] (Status: LISTED, Year: 2023, CMP: ₹977.8 (118.26%))
+[P11:36/100] (#1036/1373) Processing "supreme-power-equipment"... ✓ INSERTED [ID: 1031] (Status: LISTED, Year: 2023, CMP: ₹306 (370.77%))
+[P11:37/100] (#1037/1373) Processing "indifra-limited"... ✓ INSERTED [ID: 1032] (Status: LISTED, Year: 2023, CMP: ₹33.7 (-48.15%))
+[P11:38/100] (#1038/1373) Processing "azad-engineering-limited"... ✓ INSERTED [ID: 1033] (Status: LISTED, Year: 2023, CMP: ₹2341.3 (346.81%))
+[P11:39/100] (#1039/1373) Processing "happy-forgings"... ✓ INSERTED [ID: 1034] (Status: LISTED, Year: 2023, CMP: ₹1801.4 (111.93%))
+[P11:40/100] (#1040/1373) Processing "electro-force-india"... ✓ INSERTED [ID: 1035] (Status: LISTED, Year: 2023, CMP: ₹73.4 (-21.08%))
+[P11:41/100] (#1041/1373) Processing "shanti-spintex"... ✓ INSERTED [ID: 1036] (Status: LISTED, Year: 2023, CMP: ₹30.26 (-56.77%))
+[P11:42/100] (#1042/1373) Processing "rbz-jewellers-limited"... ✓ INSERTED [ID: 1037] (Status: LISTED, Year: 2023, CMP: ₹157.04 (57.04%))
+[P11:43/100] (#1043/1373) Processing "credo-brands-marketing"... ✓ INSERTED [ID: 1038] (Status: LISTED, Year: 2023, CMP: ₹73.81 (-73.64%))
+[P11:44/100] (#1044/1373) Processing "muthoot-microfin"... ✓ INSERTED [ID: 1039] (Status: LISTED, Year: 2023)
+[P11:45/100] (#1045/1373) Processing "suraj-estate-developers"... ✓ INSERTED [ID: 1040] (Status: LISTED, Year: 2023, CMP: ₹182.06 (-49.43%))
+[P11:46/100] (#1046/1373) Processing "motisons-jewellers"... ✓ INSERTED [ID: 1041] (Status: LISTED, Year: 2023, CMP: ₹12.98 (-76.4%))
+[P11:47/100] (#1047/1373) Processing "sahara-maritime-limited"... ✓ INSERTED [ID: 1042] (Status: LISTED, Year: 2023, CMP: ₹21 (-74.07%))
+[P11:48/100] (#1048/1373) Processing "siyaram-recycling-industries-ltd"... ✓ INSERTED [ID: 1043] (Status: LISTED, Year: 2023, CMP: ₹32.03 (-30.37%))
+[P11:49/100] (#1049/1373) Processing "shree-osfm-e-mobility-limited"... ✓ INSERTED [ID: 1044] (Status: LISTED, Year: 2023, CMP: ₹160 (146.15%))
+[P11:50/100] (#1050/1373) Processing "benchmark-computer-solutions-limited"... ✓ INSERTED [ID: 1045] (Status: LISTED, Year: 2023, CMP: ₹56 (-15.15%))
+[P11:51/100] (#1051/1373) Processing "inox-india-ltd"... ✓ INSERTED [ID: 1046] (Status: LISTED, Year: 2023, CMP: ₹2120.7 (221.32%))
+[P11:52/100] (#1052/1373) Processing "doms-industries"... ✓ INSERTED [ID: 1047] (Status: LISTED, Year: 2023, CMP: ₹2151.9 (172.39%))
+[P11:53/100] (#1053/1373) Processing "india-shelter-finance-corporation"... ✓ INSERTED [ID: 1048] (Status: LISTED, Year: 2023, CMP: ₹640 (29.82%))
+[P11:54/100] (#1054/1373) Processing "sj-logistics"... ✓ INSERTED [ID: 1049] (Status: LISTED, Year: 2023, CMP: ₹457 (265.6%))
+[P11:55/100] (#1055/1373) Processing "presstonic-engineering"... ✓ INSERTED [ID: 1050] (Status: LISTED, Year: 2023, CMP: ₹113.4 (57.5%))
+[P11:56/100] (#1056/1373) Processing "accent-microcell"... ✓ INSERTED [ID: 1051] (Status: LISTED, Year: 2023, CMP: ₹286.9 (104.93%))
+[P11:57/100] (#1057/1373) Processing "sheetal-universal"... ✓ INSERTED [ID: 1052] (Status: LISTED, Year: 2023, CMP: ₹58.95 (-15.79%))
+[P11:58/100] (#1058/1373) Processing "graphisads"... ✓ INSERTED [ID: 1053] (Status: LISTED, Year: 2023, CMP: ₹53.4 (-51.89%))
+[P11:59/100] (#1059/1373) Processing "marinetrans-india"... ✓ INSERTED [ID: 1054] (Status: LISTED, Year: 2023, CMP: ₹27 (3.85%))
+[P11:60/100] (#1060/1373) Processing "net-avenue-technologies"... ✓ INSERTED [ID: 1055] (Status: LISTED, Year: 2023)
+[P11:61/100] (#1061/1373) Processing "deepak-chemtex-ltd"... ✓ INSERTED [ID: 1056] (Status: LISTED, Year: 2023, CMP: ₹87.95 (9.94%))
+[P11:62/100] (#1062/1373) Processing "amic-forging"... ✓ INSERTED [ID: 1057] (Status: LISTED, Year: 2023, CMP: ₹2274.1 (1704.84%))
+[P11:63/100] (#1063/1373) Processing "swashthik-plascon"... ✓ INSERTED [ID: 1058] (Status: LISTED, Year: 2023, CMP: ₹17.5 (-79.65%))
+[P11:64/100] (#1064/1373) Processing "tata-technologies-limited"... ✓ INSERTED [ID: 1059] (Status: LISTED, Year: 2023, CMP: ₹727.9 (45.58%))
+[P11:65/100] (#1065/1373) Processing "fedbank-financial-services-limited"... ✓ INSERTED [ID: 1060] (Status: LISTED, Year: 2023, CMP: ₹141.89 (1.35%))
+[P11:66/100] (#1066/1373) Processing "gandhar-oil-refinery-india-ltd"... ✓ INSERTED [ID: 1061] (Status: LISTED, Year: 2023, CMP: ₹250.87 (48.44%))
+[P11:67/100] (#1067/1373) Processing "rocking-deals-circular-economy"... ✓ INSERTED [ID: 1062] (Status: LISTED, Year: 2023, CMP: ₹642.35 (358.82%))
+[P11:68/100] (#1068/1373) Processing "flair-writing-industries"... ✓ INSERTED [ID: 1063] (Status: LISTED, Year: 2023, CMP: ₹240.41 (-20.92%))
+[P11:69/100] (#1069/1373) Processing "indian-renewable-energy-development-agency-ireda"... ✓ INSERTED [ID: 1064] (Status: LISTED, Year: 2023, CMP: ₹131.7 (311.56%))
+[P11:70/100] (#1070/1373) Processing "arrowhead-seperation-engineering"... ✓ INSERTED [ID: 1065] (Status: LISTED, Year: 2023, CMP: ₹71 (-69.53%))
+[P11:71/100] (#1071/1373) Processing "kalyani-cast-tech"... ✓ INSERTED [ID: 1066] (Status: LISTED, Year: 2023, CMP: ₹144.99 (4.31%))
+[P11:72/100] (#1072/1373) Processing "ask-automotive"... ✓ INSERTED [ID: 1067] (Status: LISTED, Year: 2023)
+[P11:73/100] (#1073/1373) Processing "rox-hi-tech-limited"... ✓ INSERTED [ID: 1068] (Status: LISTED, Year: 2023, CMP: ₹128.8 (55.18%))
+[P11:74/100] (#1074/1373) Processing "sunrest-lifescience"... ✓ INSERTED [ID: 1069] (Status: LISTED, Year: 2023, CMP: ₹61.65 (-26.61%))
+[P11:75/100] (#1075/1373) Processing "protean-egov-technologies-limited"... ✓ INSERTED [ID: 1070] (Status: LISTED, Year: 2023, CMP: ₹705.6 (-10.91%))
+[P11:76/100] (#1076/1373) Processing "micropro-software-solutions"... ✓ INSERTED [ID: 1071] (Status: LISTED, Year: 2023, CMP: ₹42.55 (-47.47%))
+[P11:77/100] (#1077/1373) Processing "baba-food-processing"... ✓ INSERTED [ID: 1072] (Status: LISTED, Year: 2023, CMP: ₹53.05 (-30.2%))
+[P11:78/100] (#1078/1373) Processing "esaf-small-finance-bank"... ✓ INSERTED [ID: 1073] (Status: LISTED, Year: 2023, CMP: ₹44.71 (-25.48%))
+[P11:79/100] (#1079/1373) Processing "sar-televenture-limited"... ✓ UPDATED [ID: 849] (Status: LISTED, Year: 2023, CMP: ₹239.35 (335.18%))
+[P11:80/100] (#1080/1373) Processing "honasa-consumer-limited"... ✓ INSERTED [ID: 1074] (Status: LISTED, Year: 2023, CMP: ₹525.4 (62.16%))
+[P11:81/100] (#1081/1373) Processing "mish-designs-limited"... ✓ INSERTED [ID: 1075] (Status: LISTED, Year: 2023, CMP: ₹34.5 (-71.72%))
+[P11:82/100] (#1082/1373) Processing "cello-world-limited"... ✓ INSERTED [ID: 1076] (Status: LISTED, Year: 2023, CMP: ₹370 (-42.9%))
+[P11:83/100] (#1083/1373) Processing "transteel-seating-technologies"... ✓ INSERTED [ID: 1077] (Status: LISTED, Year: 2023, CMP: ₹68.95 (-1.5%))
+[P11:84/100] (#1084/1373) Processing "vrundavan-plantation"... ✓ INSERTED [ID: 1078] (Status: LISTED, Year: 2023, CMP: ₹33 (-69.44%))
+[P11:85/100] (#1085/1373) Processing "maitreya-medicare-ltd"... ✓ INSERTED [ID: 1079] (Status: LISTED, Year: 2023, CMP: ₹120.65 (47.13%))
+[P11:86/100] (#1086/1373) Processing "shanthala-fmcg-products"... ✓ INSERTED [ID: 1080] (Status: LISTED, Year: 2023, CMP: ₹67.1 (-26.26%))
+[P11:87/100] (#1087/1373) Processing "kk-shah-hospitals"... ✓ INSERTED [ID: 1081] (Status: LISTED, Year: 2023, CMP: ₹41.99 (-6.69%))
+[P11:88/100] (#1088/1373) Processing "paragon-fine-and-speciality-chemical"... ✓ INSERTED [ID: 1082] (Status: LISTED, Year: 2023, CMP: ₹136 (36%))
+[P11:89/100] (#1089/1373) Processing "blue-jet-healthcare"... ✓ INSERTED [ID: 1083] (Status: LISTED, Year: 2023, CMP: ₹517.6 (49.6%))
+[P11:90/100] (#1090/1373) Processing "on-door-concepts"... ✓ INSERTED [ID: 1084] (Status: LISTED, Year: 2023, CMP: ₹479.4 (130.48%))
+[P11:91/100] (#1091/1373) Processing "irm-energy-limited"... ✓ INSERTED [ID: 1085] (Status: LISTED, Year: 2023, CMP: ₹247.92 (-50.91%))
+[P11:92/100] (#1092/1373) Processing "rajgor-castor-derivatives"... ✓ INSERTED [ID: 1086] (Status: LISTED, Year: 2023, CMP: ₹35.3 (-29.4%))
+[P11:93/100] (#1093/1373) Processing "womencart-limited"... ✓ INSERTED [ID: 1087] (Status: LISTED, Year: 2023, CMP: ₹276 (220.93%))
+[P11:94/100] (#1094/1373) Processing "arvind-and-company-shipping"... ✓ INSERTED [ID: 1088] (Status: LISTED, Year: 2023)
+[P11:95/100] (#1095/1373) Processing "committed-cargo-care"... ✓ INSERTED [ID: 1089] (Status: LISTED, Year: 2023, CMP: ₹53.1 (-31.04%))
+[P11:96/100] (#1096/1373) Processing "vishnu-surya-projects-infra-ltd"... ✓ INSERTED [ID: 1090] (Status: LISTED, Year: 2023, CMP: ₹219.45 (222.72%))
+[P11:97/100] (#1097/1373) Processing "plada-infotech-services"... ✓ INSERTED [ID: 1091] (Status: LISTED, Year: 2023, CMP: ₹30.05 (-37.4%))
+[P11:98/100] (#1098/1373) Processing "sharp-chucks-and-machines"... ✓ INSERTED [ID: 1092] (Status: LISTED, Year: 2023, CMP: ₹123.2 (112.41%))
+[P11:99/100] (#1099/1373) Processing "plaza-wires-limited"... ✓ INSERTED [ID: 1093] (Status: LISTED, Year: 2023, CMP: ₹136.6 (152.96%))
+[P11:100/100] (#1100/1373) Processing "karnika-industries"... ✓ INSERTED [ID: 1094] (Status: LISTED, Year: 2023, CMP: ₹311.35 (309.67%))
+
+--- Completed Page 11/14: Inserted 99, Updated 1, Subs 0 ---
+
+================================================================================
+>>> [PAGE 12/14] Fetching feed items for Page 12...
+================================================================================
+
+Notice: Re-refreshing portal signature for page 12...
+✓ Loaded 100 items on Page 12.
+
+[P12:1/100] (#1101/1373) Processing "vivaa-tradecom-ltd"... ✓ INSERTED [ID: 1095] (Status: LISTED, Year: 2023, CMP: ₹135 (164.71%))
+[P12:2/100] (#1102/1373) Processing "valiant-laboratories"... ✓ INSERTED [ID: 1096] (Status: LISTED, Year: 2023, CMP: ₹94.91 (-32.21%))
+[P12:3/100] (#1103/1373) Processing "e-factor-experiences-limited"... ✓ INSERTED [ID: 1097] (Status: LISTED, Year: 2023, CMP: ₹212 (182.67%))
+[P12:4/100] (#1104/1373) Processing "canarys-automations"... ✓ INSERTED [ID: 1098] (Status: LISTED, Year: 2023, CMP: ₹54.1 (74.52%))
+[P12:5/100] (#1105/1373) Processing "vinyas-innovative-technologies"... ✓ INSERTED [ID: 1099] (Status: LISTED, Year: 2023, CMP: ₹1144.75 (593.79%))
+[P12:6/100] (#1106/1373) Processing "kontor-space"... ✓ INSERTED [ID: 1100] (Status: LISTED, Year: 2023, CMP: ₹150.25 (61.56%))
+[P12:7/100] (#1107/1373) Processing "oneclick-logistic-india-ltd"... ✓ INSERTED [ID: 1101] (Status: LISTED, Year: 2023, CMP: ₹89.45 (-9.65%))
+[P12:8/100] (#1108/1373) Processing "goyal-salt-limited"... ✓ INSERTED [ID: 1102] (Status: LISTED, Year: 2023, CMP: ₹174.6 (359.47%))
+[P12:9/100] (#1109/1373) Processing "sunita-tools-limited"... ✓ INSERTED [ID: 1103] (Status: LISTED, Year: 2023, CMP: ₹1007.65 (594.93%))
+[P12:10/100] (#1110/1373) Processing "city-crops-agro-limited"... ✓ INSERTED [ID: 1104] (Status: LISTED, Year: 2023, CMP: ₹78.07 (212.28%))
+[P12:11/100] (#1111/1373) Processing "jsw-infrastructure"... ✓ INSERTED [ID: 1105] (Status: LISTED, Year: 2023, CMP: ₹341.25 (186.76%))
+[P12:12/100] (#1112/1373) Processing "saakshi-medtech-and-panels"... ✓ INSERTED [ID: 1106] (Status: LISTED, Year: 2023, CMP: ₹271.55 (179.95%))
+[P12:13/100] (#1113/1373) Processing "inspire-films"... ✓ INSERTED [ID: 1107] (Status: LISTED, Year: 2023, CMP: ₹33 (-44.07%))
+[P12:14/100] (#1114/1373) Processing "digikore-studios-limited"... ✓ INSERTED [ID: 1108] (Status: LISTED, Year: 2023, CMP: ₹499.35 (192.02%))
+[P12:15/100] (#1115/1373) Processing "newjaisa-technologies-limited"... ✓ INSERTED [ID: 1109] (Status: LISTED, Year: 2023, CMP: ₹124 (163.83%))
+[P12:16/100] (#1116/1373) Processing "arabian-petroleum"... ✓ INSERTED [ID: 1110] (Status: LISTED, Year: 2023, CMP: ₹82.55 (17.93%))
+[P12:17/100] (#1117/1373) Processing "updater-services"... ✓ INSERTED [ID: 1111] (Status: LISTED, Year: 2023, CMP: ₹214.02 (-28.66%))
+[P12:18/100] (#1118/1373) Processing "manoj-vaibhav-gems-n-jewellers"... ✓ INSERTED [ID: 1112] (Status: LISTED, Year: 2023, CMP: ₹162.46 (-24.44%))
+[P12:19/100] (#1119/1373) Processing "organic-recycling-systems"... ✓ INSERTED [ID: 1113] (Status: LISTED, Year: 2023, CMP: ₹208.6 (4.3%))
+[P12:20/100] (#1120/1373) Processing "hi-green-carbon"... ✓ INSERTED [ID: 1114] (Status: LISTED, Year: 2023, CMP: ₹167.35 (123.13%))
+[P12:21/100] (#1121/1373) Processing "mangalam-alloys"... ✓ INSERTED [ID: 1115] (Status: LISTED, Year: 2023, CMP: ₹41.25 (-48.44%))
+[P12:22/100] (#1122/1373) Processing "marco-cables-conductors"... ✓ INSERTED [ID: 1116] (Status: LISTED, Year: 2023, CMP: ₹51 (41.67%))
+[P12:23/100] (#1123/1373) Processing "signatureglobal-india"... ✓ INSERTED [ID: 1117] (Status: LISTED, Year: 2023, CMP: ₹859.4 (123.22%))
+[P12:24/100] (#1124/1373) Processing "sai-silks"... ✓ INSERTED [ID: 1118] (Status: LISTED, Year: 2023, CMP: ₹88.32 (-60.22%))
+[P12:25/100] (#1125/1373) Processing "madhusudan-masala"... ✓ INSERTED [ID: 1119] (Status: LISTED, Year: 2023, CMP: ₹162.05 (131.5%))
+[P12:26/100] (#1126/1373) Processing "techknowgreen-solutions"... ✓ INSERTED [ID: 1120] (Status: LISTED, Year: 2023, CMP: ₹120.3 (39.88%))
+[P12:27/100] (#1127/1373) Processing "master-components"... ✓ INSERTED [ID: 1121] (Status: LISTED, Year: 2023, CMP: ₹312 (122.86%))
+[P12:28/100] (#1128/1373) Processing "cellecor-gadgets-ltd"... ✓ INSERTED [ID: 1122] (Status: LISTED, Year: 2023, CMP: ₹288.8 (213.91%))
+[P12:29/100] (#1129/1373) Processing "yatra-online"... ✓ INSERTED [ID: 1123] (Status: LISTED, Year: 2023, CMP: ₹89.02 (-37.31%))
+[P12:30/100] (#1130/1373) Processing "holmarc-opto-mechatronics"... ✓ INSERTED [ID: 1124] (Status: LISTED, Year: 2023, CMP: ₹108.95 (172.38%))
+[P12:31/100] (#1131/1373) Processing "kody-technolab"... ✓ INSERTED [ID: 1125] (Status: LISTED, Year: 2023)
+[P12:32/100] (#1132/1373) Processing "samhi-hotels-limited"... ✓ INSERTED [ID: 1126] (Status: LISTED, Year: 2023, CMP: ₹156.25 (24.01%))
+[P12:33/100] (#1133/1373) Processing "zaggle-prepaid-ocean-services"... ✓ INSERTED [ID: 1127] (Status: LISTED, Year: 2023, CMP: ₹153.12 (-6.63%))
+[P12:34/100] (#1134/1373) Processing "r-r-kabel-limited"... ✓ INSERTED [ID: 1128] (Status: LISTED, Year: 2023, CMP: ₹1810.2 (74.9%))
+[P12:35/100] (#1135/1373) Processing "kundan-edifice"... ✓ INSERTED [ID: 1129] (Status: LISTED, Year: 2023, CMP: ₹19.01 (-79.11%))
+[P12:36/100] (#1136/1373) Processing "chavda-infra-ltd"... ✓ INSERTED [ID: 1130] (Status: LISTED, Year: 2023, CMP: ₹155.9 (139.85%))
+[P12:37/100] (#1137/1373) Processing "ems-limited"... ✓ INSERTED [ID: 1131] (Status: LISTED, Year: 2023, CMP: ₹302.15 (43.2%))
+[P12:38/100] (#1138/1373) Processing "jiwanram-sheoduttrai-industries"... ✓ INSERTED [ID: 1132] (Status: LISTED, Year: 2023, CMP: ₹14.5 (-36.96%))
+[P12:39/100] (#1139/1373) Processing "unihealth-consultancy"... ✓ INSERTED [ID: 1133] (Status: LISTED, Year: 2023, CMP: ₹121 (-8.33%))
+[P12:40/100] (#1140/1373) Processing "meson-valves-india-limited"... ✓ INSERTED [ID: 1134] (Status: LISTED, Year: 2023)
+[P12:41/100] (#1141/1373) Processing "jupiter-life-line-hospitals"... ✓ INSERTED [ID: 1135] (Status: LISTED, Year: 2023, CMP: ₹317.4 (-56.82%))
+[P12:42/100] (#1142/1373) Processing "kahan-packaging"... ✓ INSERTED [ID: 1136] (Status: LISTED, Year: 2023, CMP: ₹12.01 (-84.99%))
+[P12:43/100] (#1143/1373) Processing "ratnaveer-precision-engineering"... ✓ INSERTED [ID: 1137] (Status: LISTED, Year: 2023, CMP: ₹370.25 (277.81%))
+[P12:44/100] (#1144/1373) Processing "basilic-fly-studio"... ✓ INSERTED [ID: 1138] (Status: LISTED, Year: 2023, CMP: ₹567.6 (485.15%))
+[P12:45/100] (#1145/1373) Processing "pramara-promotions"... ✓ INSERTED [ID: 1139] (Status: LISTED, Year: 2023, CMP: ₹154.5 (145.24%))
+[P12:46/100] (#1146/1373) Processing "saroja-pharma-industries"... ✓ INSERTED [ID: 1140] (Status: LISTED, Year: 2023, CMP: ₹41 (-51.19%))
+[P12:47/100] (#1147/1373) Processing "rishabh-instruments"... ✓ INSERTED [ID: 1141] (Status: LISTED, Year: 2023, CMP: ₹610.25 (38.38%))
+[P12:48/100] (#1148/1373) Processing "cps-shapers"... ✓ INSERTED [ID: 1142] (Status: LISTED, Year: 2023, CMP: ₹285.2 (54.16%))
+[P12:49/100] (#1149/1373) Processing "mono-pharmacare"... ✓ INSERTED [ID: 1143] (Status: LISTED, Year: 2023, CMP: ₹40.85 (45.89%))
+[P12:50/100] (#1150/1373) Processing "sahaj-fashions"... ✓ INSERTED [ID: 1144] (Status: LISTED, Year: 2023, CMP: ₹22.4 (-25.33%))
+[P12:51/100] (#1151/1373) Processing "vishnu-prakash-r-punglia"... ✓ INSERTED [ID: 1145] (Status: LISTED, Year: 2023, CMP: ₹25.76 (-73.98%))
+[P12:52/100] (#1152/1373) Processing "aeroflex-industries-limited"... ✓ INSERTED [ID: 1146] (Status: LISTED, Year: 2023, CMP: ₹473.05 (338.01%))
+[P12:53/100] (#1153/1373) Processing "sungarner-energies-limited"... ✓ INSERTED [ID: 1147] (Status: LISTED, Year: 2023, CMP: ₹360.1 (333.86%))
+[P12:54/100] (#1154/1373) Processing "pyramid-technoplast"... ✓ INSERTED [ID: 1148] (Status: LISTED, Year: 2023, CMP: ₹148.63 (-10.46%))
+[P12:55/100] (#1155/1373) Processing "bondada-engineering"... ✓ INSERTED [ID: 1149] (Status: LISTED, Year: 2023, CMP: ₹255.85 (241.13%))
+[P12:56/100] (#1156/1373) Processing "crop-life-science-limited"... ✓ INSERTED [ID: 1150] (Status: LISTED, Year: 2023, CMP: ₹48.35 (-7.02%))
+[P12:57/100] (#1157/1373) Processing "shoora-designs-limited"... ✓ INSERTED [ID: 1151] (Status: LISTED, Year: 2023, CMP: ₹27 (-43.75%))
+[P12:58/100] (#1158/1373) Processing "tvs-supply-chain-solutions"... ✓ INSERTED [ID: 1152] (Status: LISTED, Year: 2023, CMP: ₹133.88 (-32.04%))
+[P12:59/100] (#1159/1373) Processing "shelter-pharma-limited"... ✓ INSERTED [ID: 1153] (Status: LISTED, Year: 2023, CMP: ₹45.54 (8.43%))
+[P12:60/100] (#1160/1373) Processing "srivari-spices-and-foods"... ✓ INSERTED [ID: 1154] (Status: LISTED, Year: 2023)
+[P12:61/100] (#1161/1373) Processing "yudiz-solutions-limited"... ✓ INSERTED [ID: 1155] (Status: LISTED, Year: 2023, CMP: ₹60.95 (-63.06%))
+[P12:62/100] (#1162/1373) Processing "concord-biotech-limited"... ✓ INSERTED [ID: 1156] (Status: LISTED, Year: 2023, CMP: ₹548.2 (-26.02%))
+[P12:63/100] (#1163/1373) Processing "sangani-hospitals"... ✓ INSERTED [ID: 1157] (Status: LISTED, Year: 2023, CMP: ₹45 (12.5%))
+[P12:64/100] (#1164/1373) Processing "sbfc-finance-limited"... ✓ INSERTED [ID: 1158] (Status: LISTED, Year: 2023, CMP: ₹85.89 (50.68%))
+[P12:65/100] (#1165/1373) Processing "vinsys-it-services"... ✓ INSERTED [ID: 1159] (Status: LISTED, Year: 2023, CMP: ₹404.7 (216.17%))
+[P12:66/100] (#1166/1373) Processing "oriana-power"... ✓ INSERTED [ID: 1160] (Status: LISTED, Year: 2023, CMP: ₹2077.8 (1660.85%))
+[P12:67/100] (#1167/1373) Processing "zeal-global-services"... ✓ INSERTED [ID: 1161] (Status: LISTED, Year: 2023, CMP: ₹189.5 (83.98%))
+[P12:68/100] (#1168/1373) Processing "yatharth-hospital"... ✓ INSERTED [ID: 1162] (Status: LISTED, Year: 2023, CMP: ₹1093.25 (264.42%))
+[P12:69/100] (#1169/1373) Processing "shri-techtex-limited"... ✓ INSERTED [ID: 1163] (Status: LISTED, Year: 2023, CMP: ₹69.85 (14.51%))
+[P12:70/100] (#1170/1373) Processing "innovatus-entertainment"... ✓ INSERTED [ID: 1164] (Status: LISTED, Year: 2023, CMP: ₹14.14 (-71.72%))
+[P12:71/100] (#1171/1373) Processing "khazanchi-jewellers"... ✓ INSERTED [ID: 1165] (Status: LISTED, Year: 2023, CMP: ₹711.25 (408.04%))
+[P12:72/100] (#1172/1373) Processing "yasons-chemex-care"... ✓ INSERTED [ID: 1166] (Status: LISTED, Year: 2023, CMP: ₹25 (-37.5%))
+[P12:73/100] (#1173/1373) Processing "asarfi-hospital"... ✓ INSERTED [ID: 1167] (Status: LISTED, Year: 2023, CMP: ₹173.15 (232.98%))
+[P12:74/100] (#1174/1373) Processing "netweb-technologies-india-limited"... ✓ INSERTED [ID: 1168] (Status: LISTED, Year: 2023, CMP: ₹4095.5 (719.1%))
+[P12:75/100] (#1175/1373) Processing "service-care-ltd"... ✓ INSERTED [ID: 1169] (Status: LISTED, Year: 2023, CMP: ₹54.1 (-19.25%))
+[P12:76/100] (#1176/1373) Processing "utkarsh-small-finance-bank-limited"... ✓ INSERTED [ID: 1170] (Status: LISTED, Year: 2023, CMP: ₹11.87 (-52.52%))
+[P12:77/100] (#1177/1373) Processing "ahasolar-technologies"... ✓ INSERTED [ID: 1171] (Status: LISTED, Year: 2023, CMP: ₹25.79 (-83.57%))
+[P12:78/100] (#1178/1373) Processing "kaka-industries-ltd"... ✓ INSERTED [ID: 1172] (Status: LISTED, Year: 2023, CMP: ₹230 (296.55%))
+[P12:79/100] (#1179/1373) Processing "drone-destination"... ✓ INSERTED [ID: 1173] (Status: LISTED, Year: 2023, CMP: ₹347 (433.85%))
+[P12:80/100] (#1180/1373) Processing "acceleratebs-india"... ✓ INSERTED [ID: 1174] (Status: LISTED, Year: 2023, CMP: ₹142 (57.78%))
+[P12:81/100] (#1181/1373) Processing "senco-gold"... ✓ INSERTED [ID: 1175] (Status: LISTED, Year: 2023, CMP: ₹320.1 (0.98%))
+[P12:82/100] (#1182/1373) Processing "alphalogic-industries"... ✓ INSERTED [ID: 1176] (Status: LISTED, Year: 2023, CMP: ₹141 (46.88%))
+[P12:83/100] (#1183/1373) Processing "synoptics-technologies"... ✓ INSERTED [ID: 1177] (Status: LISTED, Year: 2023, CMP: ₹104.3 (-55.99%))
+[P12:84/100] (#1184/1373) Processing "tridhya-tech"... ✓ INSERTED [ID: 1178] (Status: LISTED, Year: 2023, CMP: ₹30.15 (-28.21%))
+[P12:85/100] (#1185/1373) Processing "global-pet-industries-ltd"... ✓ INSERTED [ID: 1179] (Status: LISTED, Year: 2023, CMP: ₹96.85 (97.65%))
+[P12:86/100] (#1186/1373) Processing "cyient-dlm-limited"... ✓ INSERTED [ID: 1180] (Status: LISTED, Year: 2023, CMP: ₹818.25 (208.77%))
+[P12:87/100] (#1187/1373) Processing "ideaforge-technology-ltd"... ✓ INSERTED [ID: 1181] (Status: LISTED, Year: 2023, CMP: ₹692.9 (3.11%))
+[P12:88/100] (#1188/1373) Processing "pentagon-rubber-ltd"... ✓ INSERTED [ID: 1182] (Status: LISTED, Year: 2023, CMP: ₹122.95 (75.64%))
+[P12:89/100] (#1189/1373) Processing "essen-speciality-films"... ✓ INSERTED [ID: 1183] (Status: LISTED, Year: 2023, CMP: ₹119.3 (11.5%))
+[P12:90/100] (#1190/1373) Processing "greenchef-appliances-ltd"... ✓ INSERTED [ID: 1184] (Status: LISTED, Year: 2023, CMP: ₹75.4 (-13.33%))
+[P12:91/100] (#1191/1373) Processing "magson-retail-and-distribution-ltd"... ✓ INSERTED [ID: 1185] (Status: LISTED, Year: 2023, CMP: ₹93 (43.08%))
+[P12:92/100] (#1192/1373) Processing "veefin-solutions-ltd"... ✓ INSERTED [ID: 1186] (Status: LISTED, Year: 2023, CMP: ₹301.56 (267.76%))
+[P12:93/100] (#1193/1373) Processing "hma-agro-industries-limited"... ✓ INSERTED [ID: 1187] (Status: LISTED, Year: 2023)
+[P12:94/100] (#1194/1373) Processing "aatmaj-healthcare-ltd"... ✓ INSERTED [ID: 1188] (Status: LISTED, Year: 2023, CMP: ₹26.75 (-55.42%))
+[P12:95/100] (#1195/1373) Processing "vilin-bio-med-limited"... ✓ INSERTED [ID: 1189] (Status: LISTED, Year: 2023, CMP: ₹18 (-40%))
+[P12:96/100] (#1196/1373) Processing "cell-point"... ✓ INSERTED [ID: 1190] (Status: LISTED, Year: 2023, CMP: ₹34.1 (-65.9%))
+[P12:97/100] (#1197/1373) Processing "cosmic-crf-limited"... ✓ INSERTED [ID: 1191] (Status: LISTED, Year: 2023, CMP: ₹968.35 (208.39%))
+[P12:98/100] (#1198/1373) Processing "bizotic-commercial"... ✓ INSERTED [ID: 1192] (Status: LISTED, Year: 2023, CMP: ₹84.48 (-51.73%))
+[P12:99/100] (#1199/1373) Processing "urban-enviro-waste-management-limited"... ✓ INSERTED [ID: 1193] (Status: LISTED, Year: 2023, CMP: ₹369.25 (269.25%))
+[P12:100/100] (#1200/1373) Processing "spectrum-talent-management"... ✓ INSERTED [ID: 1194] (Status: LISTED, Year: 2023, CMP: ₹109.8 (-36.53%))
+
+--- Completed Page 12/14: Inserted 100, Updated 0, Subs 0 ---
+
+================================================================================
+>>> [PAGE 13/14] Fetching feed items for Page 13...
+================================================================================
+✓ Loaded 100 items on Page 13.
+
+[P13:1/100] (#1201/1373) Processing "sonalis-consumer-products"... ✓ INSERTED [ID: 1195] (Status: LISTED, Year: 2023, CMP: ₹29.04 (-3.2%))
+[P13:2/100] (#1202/1373) Processing "ikio-lighting-limited"... ✓ INSERTED [ID: 1196] (Status: LISTED, Year: 2023, CMP: ₹192.65 (-32.4%))
+[P13:3/100] (#1203/1373) Processing "kore-digital-ltd"... ✓ INSERTED [ID: 1197] (Status: LISTED, Year: 2023, CMP: ₹1624 (802.22%))
+[P13:4/100] (#1204/1373) Processing "comrade-appliances-ltd"... ✓ INSERTED [ID: 1198] (Status: LISTED, Year: 2023, CMP: ₹48.38 (-10.41%))
+[P13:5/100] (#1205/1373) Processing "sahana-system-limited-ipo"... ✓ INSERTED [ID: 1199] (Status: LISTED, Year: 2023, CMP: ₹1571 (1063.7%))
+[P13:6/100] (#1206/1373) Processing "cff-fluid-control-ltd"... ✓ UPDATED [ID: 549] (Status: LISTED, Year: 2023, CMP: ₹999.3 (505.64%))
+[P13:7/100] (#1207/1373) Processing "infollion-research-services-ltd"... ✓ INSERTED [ID: 1200] (Status: LISTED, Year: 2023, CMP: ₹271 (230.49%))
+[P13:8/100] (#1208/1373) Processing "hemant-surgical-industries"... ✓ INSERTED [ID: 1201] (Status: LISTED, Year: 2023, CMP: ₹590.3 (555.89%))
+[P13:9/100] (#1209/1373) Processing "proventus-agrocom-ltd"... ✓ INSERTED [ID: 1202] (Status: LISTED, Year: 2023, CMP: ₹1090 (41.37%))
+[P13:10/100] (#1210/1373) Processing "vasa-denticity"... ✓ INSERTED [ID: 1203] (Status: LISTED, Year: 2023, CMP: ₹563.1 (339.92%))
+[P13:11/100] (#1211/1373) Processing "crayons-advertising-ltd"... ✓ INSERTED [ID: 1204] (Status: LISTED, Year: 2023, CMP: ₹124 (90.77%))
+[P13:12/100] (#1212/1373) Processing "remus-pharmaceuticals"... ✓ INSERTED [ID: 1205] (Status: LISTED, Year: 2023, CMP: ₹1911.3 (55.52%))
+[P13:13/100] (#1213/1373) Processing "krishca-strapping-solutions"... ✓ INSERTED [ID: 1206] (Status: LISTED, Year: 2023, CMP: ₹341.2 (531.85%))
+[P13:14/100] (#1214/1373) Processing "auro-impex-chemicals"... ✓ INSERTED [ID: 1207] (Status: LISTED, Year: 2023, CMP: ₹80.6 (3.33%))
+[P13:15/100] (#1215/1373) Processing "nexus-select-trust"... ✓ INSERTED [ID: 1208] (Status: LISTED, Year: 2023, CMP: ₹148.24 (48.24%))
+[P13:16/100] (#1216/1373) Processing "innokaiz-india-limited"... ✓ INSERTED [ID: 1209] (Status: LISTED, Year: 2023, CMP: ₹9.65 (-87.63%))
+[P13:17/100] (#1217/1373) Processing "de-neers-tools-limited"... ✓ INSERTED [ID: 1210] (Status: LISTED, Year: 2023, CMP: ₹199 (97.03%))
+[P13:18/100] (#1218/1373) Processing "mankind-pharma-ltd"... ✓ INSERTED [ID: 1211] (Status: LISTED, Year: 2023, CMP: ₹2665 (146.76%))
+[P13:19/100] (#1219/1373) Processing "retina-paints-ltd"... ✓ INSERTED [ID: 1212] (Status: LISTED, Year: 2023, CMP: ₹24.74 (-17.53%))
+[P13:20/100] (#1220/1373) Processing "quicktouch-technologies-ltd"... ✓ INSERTED [ID: 1213] (Status: LISTED, Year: 2023, CMP: ₹135 (121.31%))
+[P13:21/100] (#1221/1373) Processing "a-g-universal-limited"... ✓ INSERTED [ID: 1214] (Status: LISTED, Year: 2023, CMP: ₹62.9 (4.83%))
+[P13:22/100] (#1222/1373) Processing "pattech-fitwell-tube-components-limited"... ✓ INSERTED [ID: 1215] (Status: LISTED, Year: 2023, CMP: ₹97.95 (95.9%))
+[P13:23/100] (#1223/1373) Processing "avalon-technologies-ltd"... ✓ INSERTED [ID: 1216] (Status: LISTED, Year: 2023, CMP: ₹1728.3 (296.4%))
+[P13:24/100] (#1224/1373) Processing "mos-utility-limited"... ✓ INSERTED [ID: 1217] (Status: LISTED, Year: 2023, CMP: ₹187.95 (147.3%))
+[P13:25/100] (#1225/1373) Processing "sancode-technologies-limited"... ✓ INSERTED [ID: 1218] (Status: LISTED, Year: 2023, CMP: ₹1228.5 (2513.83%))
+[P13:26/100] (#1226/1373) Processing "infinium-pharmachem-limited"... ✓ INSERTED [ID: 1219] (Status: LISTED, Year: 2023, CMP: ₹222.95 (65.15%))
+[P13:27/100] (#1227/1373) Processing "exhicon-events-media-solutions"... ✓ INSERTED [ID: 1220] (Status: LISTED, Year: 2023, CMP: ₹498.5 (678.91%))
+[P13:28/100] (#1228/1373) Processing "sotac-pharmaceuticals-ltd"... ✓ INSERTED [ID: 1221] (Status: LISTED, Year: 2023, CMP: ₹154.05 (38.78%))
+[P13:29/100] (#1229/1373) Processing "maiden-forgings-limited"... ✓ INSERTED [ID: 1222] (Status: LISTED, Year: 2023, CMP: ₹89 (41.27%))
+[P13:30/100] (#1230/1373) Processing "udayshivakumar-infra-ltd"... ✓ INSERTED [ID: 1223] (Status: LISTED, Year: 2023, CMP: ₹19.03 (-45.63%))
+[P13:31/100] (#1231/1373) Processing "dev-labtech-venture-ltd"... ✓ INSERTED [ID: 1224] (Status: LISTED, Year: 2023)
+[P13:32/100] (#1232/1373) Processing "command-polymers-ltd"... ✓ INSERTED [ID: 1225] (Status: LISTED, Year: 2023, CMP: ₹20 (-28.57%))
+[P13:33/100] (#1233/1373) Processing "nirman-agri-genetics-limited"... ✓ INSERTED [ID: 1226] (Status: LISTED, Year: 2023, CMP: ₹415.75 (319.95%))
+[P13:34/100] (#1234/1373) Processing "bright-outdoor-media-limited"... ✓ INSERTED [ID: 1227] (Status: LISTED, Year: 2023, CMP: ₹8.35 (-94.28%))
+[P13:35/100] (#1235/1373) Processing "quality-foils"... ✓ INSERTED [ID: 1228] (Status: LISTED, Year: 2023, CMP: ₹111 (85%))
+[P13:36/100] (#1236/1373) Processing "global-surfaces-limited"... ✓ INSERTED [ID: 1229] (Status: LISTED, Year: 2023, CMP: ₹22.37 (-84.02%))
+[P13:37/100] (#1237/1373) Processing "labelkraft-technologies-limited"... ✓ INSERTED [ID: 1230] (Status: LISTED, Year: 2023, CMP: ₹66 (20%))
+[P13:38/100] (#1238/1373) Processing "vels-film-international-limited"... ✓ INSERTED [ID: 1231] (Status: LISTED, Year: 2023, CMP: ₹58 (-41.41%))
+[P13:39/100] (#1239/1373) Processing "sudarshan-pharma-industries-ltd"... ✓ INSERTED [ID: 1232] (Status: LISTED, Year: 2023, CMP: ₹29.9 (-59.04%))
+[P13:40/100] (#1240/1373) Processing "prospect-commodities-limited"... ✓ INSERTED [ID: 1233] (Status: LISTED, Year: 2023)
+[P13:41/100] (#1241/1373) Processing "mcon-rasayan-india-limited"... ✓ INSERTED [ID: 1234] (Status: LISTED, Year: 2023, CMP: ₹186.35 (365.88%))
+[P13:42/100] (#1242/1373) Processing "vertexplus-technologies-ltd"... ✓ INSERTED [ID: 1235] (Status: LISTED, Year: 2023, CMP: ₹168.65 (75.68%))
+[P13:43/100] (#1243/1373) Processing "systango-technologies-ltd"... ✓ INSERTED [ID: 1236] (Status: LISTED, Year: 2023, CMP: ₹253.4 (181.56%))
+[P13:44/100] (#1244/1373) Processing "divgi-torqtransfer-systems-ltd"... ✓ INSERTED [ID: 1237] (Status: LISTED, Year: 2023, CMP: ₹784.75 (33.01%))
+[P13:45/100] (#1245/1373) Processing "itcons-e-solutions-ltd"... ✓ INSERTED [ID: 1238] (Status: LISTED, Year: 2023, CMP: ₹215.8 (323.14%))
+[P13:46/100] (#1246/1373) Processing "resgen-limited"... ✓ INSERTED [ID: 1239] (Status: LISTED, Year: 2023, CMP: ₹46.16 (-1.79%))
+[P13:47/100] (#1247/1373) Processing "amanaya-ventures-ltd"... ✓ INSERTED [ID: 1240] (Status: LISTED, Year: 2023, CMP: ₹18.9 (-17.83%))
+[P13:48/100] (#1248/1373) Processing "svj-enterprises-ltd"... ✓ INSERTED [ID: 1241] (Status: LISTED, Year: 2023, CMP: ₹112.3 (211.94%))
+[P13:49/100] (#1249/1373) Processing "srivasavi-adhesive-tapes-limited-ipo"... ✓ INSERTED [ID: 1242] (Status: LISTED, Year: 2023, CMP: ₹107 (160.98%))
+[P13:50/100] (#1250/1373) Processing "patron-exim-ltd"... ✓ INSERTED [ID: 1243] (Status: LISTED, Year: 2023, CMP: ₹2.18 (-91.93%))
+[P13:51/100] (#1251/1373) Processing "macfos-ltd"... ✓ INSERTED [ID: 1244] (Status: LISTED, Year: 2023, CMP: ₹1080 (958.82%))
+[P13:52/100] (#1252/1373) Processing "sealmatic-india-ltd"... ✓ INSERTED [ID: 1245] (Status: LISTED, Year: 2023, CMP: ₹465.85 (107.04%))
+[P13:53/100] (#1253/1373) Processing "viaz-tyres-ltd"... ✓ INSERTED [ID: 1246] (Status: LISTED, Year: 2023, CMP: ₹56.5 (-8.87%))
+[P13:54/100] (#1254/1373) Processing "agarwal-float-glass-india-ltd"... ✓ INSERTED [ID: 1247] (Status: LISTED, Year: 2023, CMP: ₹84.95 (102.26%))
+[P13:55/100] (#1255/1373) Processing "indong-tea-company-limited"... ✓ INSERTED [ID: 1248] (Status: LISTED, Year: 2023, CMP: ₹6 (-76.92%))
+[P13:56/100] (#1256/1373) Processing "lead-reclaim-and-rubber-products-limited"... ✓ INSERTED [ID: 1249] (Status: LISTED, Year: 2023, CMP: ₹33 (32%))
+[P13:57/100] (#1257/1373) Processing "shera-energy-limited"... ✓ INSERTED [ID: 1250] (Status: LISTED, Year: 2023, CMP: ₹192.9 (238.42%))
+[P13:58/100] (#1258/1373) Processing "earthstahl-alloys-ltd"... ✓ INSERTED [ID: 1251] (Status: LISTED, Year: 2023, CMP: ₹12.52 (-68.7%))
+[P13:59/100] (#1259/1373) Processing "gayatri-rubbers-and-chemicals-ltd"... ✓ INSERTED [ID: 1252] (Status: LISTED, Year: 2023, CMP: ₹369.95 (1133.17%))
+[P13:60/100] (#1260/1373) Processing "transvoy-logistics-india-ltd"... ✓ INSERTED [ID: 1253] (Status: LISTED, Year: 2023, CMP: ₹89.81 (26.49%))
+[P13:61/100] (#1261/1373) Processing "dharni-capital-services"... ✓ INSERTED [ID: 1254] (Status: LISTED, Year: 2023, CMP: ₹58 (190%))
+[P13:62/100] (#1262/1373) Processing "aristo-bio-tech-and-lifescience-ltd"... ✓ INSERTED [ID: 1255] (Status: LISTED, Year: 2023, CMP: ₹89.15 (23.82%))
+[P13:63/100] (#1263/1373) Processing "ducol-organics-and-colors-limited-nse-sme"... ✓ INSERTED [ID: 1256] (Status: LISTED, Year: 2023, CMP: ₹123.7 (58.59%))
+[P13:64/100] (#1264/1373) Processing "eastern-logica-infoway-ltd"... ✓ INSERTED [ID: 1257] (Status: LISTED, Year: 2023)
+[P13:65/100] (#1265/1373) Processing "chaman-metallics-limited"... ✓ INSERTED [ID: 1258] (Status: LISTED, Year: 2023)
+[P13:66/100] (#1266/1373) Processing "sah-polymers-limited"... ✓ INSERTED [ID: 1259] (Status: LISTED, Year: 2023)
+[P13:67/100] (#1267/1373) Processing "rex-sealing-and-packaging-industries-limited"... ✓ INSERTED [ID: 1260] (Status: LISTED, Year: 2023, CMP: ₹130 (-3.7%))
+[P13:68/100] (#1268/1373) Processing "svs-ventures-limited"... ✓ INSERTED [ID: 1261] (Status: LISTED, Year: 2023, CMP: ₹4.25 (-78.75%))
+[P13:69/100] (#1269/1373) Processing "anlon-technology-solutions"... ✓ INSERTED [ID: 1262] (Status: LISTED, Year: 2023, CMP: ₹506 (406%))
+[P13:70/100] (#1270/1373) Processing "rbm-infracon-limited"... ✓ INSERTED [ID: 1263] (Status: LISTED, Year: 2023)
+[P13:71/100] (#1271/1373) Processing "radiant-cash-management-services-limited"... ✓ INSERTED [ID: 1264] (Status: LISTED, Year: 2023, CMP: ₹32.77 (-66.9%))
+[P13:72/100] (#1272/1373) Processing "homesfy-realty-limited"... ✓ INSERTED [ID: 1265] (Status: LISTED, Year: 2023, CMP: ₹662 (236.04%))
+[P13:73/100] (#1273/1373) Processing "moxsh-overseas-limited"... ✓ INSERTED [ID: 1266] (Status: LISTED, Year: 2022, CMP: ₹165 (7.84%))
+[P13:74/100] (#1274/1373) Processing "elin-electronics-limited"... ✓ INSERTED [ID: 1267] (Status: LISTED, Year: 2022, CMP: ₹78.84 (-68.08%))
+[P13:75/100] (#1275/1373) Processing "kfin-technologies-limited"... ✓ INSERTED [ID: 1268] (Status: LISTED, Year: 2022, CMP: ₹934.9 (155.44%))
+[P13:76/100] (#1276/1373) Processing "arihant-academy-ltd"... ✓ INSERTED [ID: 1269] (Status: LISTED, Year: 2022, CMP: ₹859.7 (855.22%))
+[P13:77/100] (#1277/1373) Processing "uma-converter-ltd"... ✓ INSERTED [ID: 1270] (Status: LISTED, Year: 2022, CMP: ₹33.35 (1.06%))
+[P13:78/100] (#1278/1373) Processing "dollex-agrotech-ltd"... ✓ INSERTED [ID: 1271] (Status: LISTED, Year: 2022, CMP: ₹37.97 (8.49%))
+[P13:79/100] (#1279/1373) Processing "droneacharya-aerial-innovations-ltd"... ✓ INSERTED [ID: 1272] (Status: LISTED, Year: 2022, CMP: ₹27.32 (-49.41%))
+[P13:80/100] (#1280/1373) Processing "landmark-cars-limited"... ✓ INSERTED [ID: 1273] (Status: LISTED, Year: 2022, CMP: ₹469 (-7.31%))
+[P13:81/100] (#1281/1373) Processing "abans-holding-ltd"... ✓ INSERTED [ID: 1274] (Status: LISTED, Year: 2022)
+[P13:82/100] (#1282/1373) Processing "sula-vineyards-ltd"... ✓ INSERTED [ID: 1275] (Status: LISTED, Year: 2022, CMP: ₹139.25 (-60.99%))
+[P13:83/100] (#1283/1373) Processing "all-e-technologies-ltd"... ✓ INSERTED [ID: 1276] (Status: LISTED, Year: 2022, CMP: ₹344.25 (282.5%))
+[P13:84/100] (#1284/1373) Processing "pngs-gargi-fashion"... ✓ INSERTED [ID: 1277] (Status: LISTED, Year: 2022, CMP: ₹519.95 (1633.17%))
+[P13:85/100] (#1285/1373) Processing "arham-technologies-ltd"... ✓ INSERTED [ID: 1278] (Status: LISTED, Year: 2022, CMP: ₹208.31 (395.98%))
+[P13:86/100] (#1286/1373) Processing "uniparts-india-limited"... ✓ INSERTED [ID: 1279] (Status: LISTED, Year: 2022, CMP: ₹704.5 (22.1%))
+[P13:87/100] (#1287/1373) Processing "dharmaj-crop-guard-limited"... ✓ INSERTED [ID: 1280] (Status: LISTED, Year: 2022, CMP: ₹244.1 (3%))
+[P13:88/100] (#1288/1373) Processing "baheti-recycling-industries-ltd"... ✓ INSERTED [ID: 1281] (Status: LISTED, Year: 2022, CMP: ₹748.65 (1563.67%))
+[P13:89/100] (#1289/1373) Processing "pritika-engineering-components-ltd"... ✓ INSERTED [ID: 1282] (Status: LISTED, Year: 2022, CMP: ₹79.1 (172.76%))
+[P13:90/100] (#1290/1373) Processing "ambo-agritec-ltd"... ✓ INSERTED [ID: 1283] (Status: LISTED, Year: 2022, CMP: ₹9.21 (-69.3%))
+[P13:91/100] (#1291/1373) Processing "keystone-realtors-limited"... ✓ INSERTED [ID: 1284] (Status: LISTED, Year: 2022, CMP: ₹364.65 (-32.6%))
+[P13:92/100] (#1292/1373) Processing "inox-green-energy-services-ltd"... ✓ INSERTED [ID: 1285] (Status: LISTED, Year: 2022, CMP: ₹111.27 (71.18%))
+[P13:93/100] (#1293/1373) Processing "kaynes-technology-india-ltd"... ✓ INSERTED [ID: 1286] (Status: LISTED, Year: 2022, CMP: ₹2910 (395.74%))
+[P13:94/100] (#1294/1373) Processing "five-star-business-finance-ltd"... ✓ INSERTED [ID: 1287] (Status: LISTED, Year: 2022, CMP: ₹433 (-8.65%))
+[P13:95/100] (#1295/1373) Processing "archean-chemical-industries-limited"... ✓ INSERTED [ID: 1288] (Status: LISTED, Year: 2022)
+[P13:96/100] (#1296/1373) Processing "global-health-limited"... ✓ INSERTED [ID: 1289] (Status: LISTED, Year: 2022, CMP: ₹1480.2 (340.54%))
+[P13:97/100] (#1297/1373) Processing "bikaji-foods-international-ltd"... ✓ INSERTED [ID: 1290] (Status: LISTED, Year: 2022, CMP: ₹508.95 (69.65%))
+[P13:98/100] (#1298/1373) Processing "technopack-polymers-limited"... ✓ INSERTED [ID: 1291] (Status: LISTED, Year: 2022, CMP: ₹12.8 (-76.73%))
+[P13:99/100] (#1299/1373) Processing "amiable-logistics"... ✓ INSERTED [ID: 1292] (Status: LISTED, Year: 2022, CMP: ₹77 (-4.94%))
+[P13:100/100] (#1300/1373) Processing "fusion-micro-finance-limited"... ✓ INSERTED [ID: 1293] (Status: LISTED, Year: 2022, CMP: ₹153.9 (-58.18%))
+
+--- Completed Page 13/14: Inserted 99, Updated 1, Subs 0 ---
+
+================================================================================
+>>> [PAGE 14/14] Fetching feed items for Page 14...
+================================================================================
+✓ Loaded 73 items on Page 14.
+
+[P14:1/73] (#1301/1373) Processing "vital-chemtech-limited"... ✓ INSERTED [ID: 1294] (Status: LISTED, Year: 2022, CMP: ₹51.6 (-48.91%))
+[P14:2/73] (#1302/1373) Processing "daps-advertising-limited"... ✓ INSERTED [ID: 1295] (Status: LISTED, Year: 2022, CMP: ₹21.9 (-27%))
+[P14:3/73] (#1303/1373) Processing "dcx-systems-limited"... ✓ INSERTED [ID: 1296] (Status: LISTED, Year: 2022)
+[P14:4/73] (#1304/1373) Processing "integrated-personnel-services-limited"... ✓ UPDATED [ID: 504] (Status: LISTED, Year: 2022, CMP: ₹160 (171.19%))
+[P14:5/73] (#1305/1373) Processing "rite-zone-chemcon-india-limited"... ✓ INSERTED [ID: 1297] (Status: LISTED, Year: 2022, CMP: ₹39 (-48%))
+[P14:6/73] (#1306/1373) Processing "national-highways-infra-trust"... ✓ INSERTED [ID: 1298] (Status: LISTED, Year: 2022)
+[P14:7/73] (#1307/1373) Processing "phantom-digital-effects-limited"... ✓ INSERTED [ID: 1299] (Status: LISTED, Year: 2022, CMP: ₹410.25 (331.84%))
+[P14:8/73] (#1308/1373) Processing "tracxn-technologies-limited"... ✓ INSERTED [ID: 1300] (Status: LISTED, Year: 2022, CMP: ₹25.61 (-67.99%))
+[P14:9/73] (#1309/1373) Processing "electronics-mart-india-limited"... ✓ INSERTED [ID: 1301] (Status: LISTED, Year: 2022, CMP: ₹137.72 (133.42%))
+[P14:10/73] (#1310/1373) Processing "vedant-asset-limited"... ✓ INSERTED [ID: 1302] (Status: LISTED, Year: 2022)
+[P14:11/73] (#1311/1373) Processing "pace-e-commerce-ventures-limited"... ✓ INSERTED [ID: 1303] (Status: LISTED, Year: 2022, CMP: ₹14.15 (-86.26%))
+[P14:12/73] (#1312/1373) Processing "frog-cellsat-limited"... ✓ INSERTED [ID: 1304] (Status: LISTED, Year: 2022)
+[P14:13/73] (#1313/1373) Processing "swastik-pipe-limited"... ✓ INSERTED [ID: 1305] (Status: LISTED, Year: 2022, CMP: ₹67.65 (-32.35%))
+[P14:14/73] (#1314/1373) Processing "lloyds-luxuries-limited"... ✓ INSERTED [ID: 1306] (Status: LISTED, Year: 2022)
+[P14:15/73] (#1315/1373) Processing "silicon-rental-solutions-limited"... ✓ INSERTED [ID: 1307] (Status: LISTED, Year: 2022, CMP: ₹69.04 (-11.49%))
+[P14:16/73] (#1316/1373) Processing "cargosol-logistics-limited"... ✓ INSERTED [ID: 1308] (Status: LISTED, Year: 2022, CMP: ₹24.61 (-12.11%))
+[P14:17/73] (#1317/1373) Processing "qms-medical-allied-services-ltd"... ✓ INSERTED [ID: 1309] (Status: LISTED, Year: 2022)
+[P14:18/73] (#1318/1373) Processing "cyber-media-research-services-ltd"... ✓ INSERTED [ID: 1310] (Status: LISTED, Year: 2022, CMP: ₹145 (-19.44%))
+[P14:19/73] (#1319/1373) Processing "concord-control-systems-limited"... ✓ INSERTED [ID: 1311] (Status: LISTED, Year: 2022)
+[P14:20/73] (#1320/1373) Processing "reetech-international-cargo-and-courier-limited"... ✓ INSERTED [ID: 1312] (Status: LISTED, Year: 2022, CMP: ₹19.5 (-81.43%))
+[P14:21/73] (#1321/1373) Processing "cargotrans-maritime-limited"... ✓ INSERTED [ID: 1313] (Status: LISTED, Year: 2022, CMP: ₹60.62 (34.71%))
+[P14:22/73] (#1322/1373) Processing "maagh-advertising-and-marketing-services-ltd"... ✓ INSERTED [ID: 1314] (Status: LISTED, Year: 2022)
+[P14:23/73] (#1323/1373) Processing "insolation-energy-limited"... ✓ INSERTED [ID: 1315] (Status: LISTED, Year: 2022, CMP: ₹68.02 (79%))
+[P14:24/73] (#1324/1373) Processing "steelman-telecom-limited"... ✓ INSERTED [ID: 1316] (Status: LISTED, Year: 2022)
+[P14:25/73] (#1325/1373) Processing "trident-lifeline-limited"... ✓ INSERTED [ID: 1317] (Status: LISTED, Year: 2022, CMP: ₹406.05 (302.03%))
+[P14:26/73] (#1326/1373) Processing "mafia-trends-limited"... ✓ INSERTED [ID: 1318] (Status: LISTED, Year: 2022, CMP: ₹5.6 (-80%))
+[P14:27/73] (#1327/1373) Processing "containe-technologies-ltd"... ✓ INSERTED [ID: 1319] (Status: LISTED, Year: 2022, CMP: ₹18.15 (21%))
+[P14:28/73] (#1328/1373) Processing "varanium-cloud-limited"... ✓ INSERTED [ID: 1320] (Status: LISTED, Year: 2022)
+[P14:29/73] (#1329/1373) Processing "maks-energy-solutions-india-ltd"... ✓ INSERTED [ID: 1321] (Status: LISTED, Year: 2022, CMP: ₹62.9 (214.5%))
+[P14:30/73] (#1330/1373) Processing "kandarp-digi-smart-bpo-limited"... ✓ INSERTED [ID: 1322] (Status: LISTED, Year: 2022)
+[P14:31/73] (#1331/1373) Processing "annapurna-swadisht-limited"... ✓ INSERTED [ID: 1323] (Status: LISTED, Year: 2022, CMP: ₹114.33 (63.33%))
+[P14:32/73] (#1332/1373) Processing "harsha-engineers-international-ltd"... ✓ INSERTED [ID: 1324] (Status: LISTED, Year: 2022, CMP: ₹442.6 (34.12%))
+[P14:33/73] (#1333/1373) Processing "tapi-fruit-processing-ltd"... ✓ INSERTED [ID: 1325] (Status: LISTED, Year: 2022)
+[P14:34/73] (#1334/1373) Processing "ishan-international-limited"... ✓ INSERTED [ID: 1326] (Status: LISTED, Year: 2022, CMP: ₹2.25 (-97.19%))
+[P14:35/73] (#1335/1373) Processing "sabar-flex-india-limited"... ✓ INSERTED [ID: 1327] (Status: LISTED, Year: 2022, CMP: ₹26.65 (142.27%))
+[P14:36/73] (#1336/1373) Processing "mega-flex-plastics-limited"... ✓ INSERTED [ID: 1328] (Status: LISTED, Year: 2022, CMP: ₹35.7 (-10.75%))
+[P14:37/73] (#1337/1373) Processing "shantidoot-infra-services-limited"... ✓ INSERTED [ID: 1329] (Status: LISTED, Year: 2022)
+[P14:38/73] (#1338/1373) Processing "viviana-power-tech-limited"... ✓ INSERTED [ID: 1330] (Status: LISTED, Year: 2022, CMP: ₹655.5 (1091.82%))
+[P14:39/73] (#1339/1373) Processing "tamilnad-mercantile-bank-limited"... ✓ INSERTED [ID: 1331] (Status: LISTED, Year: 2022, CMP: ₹880.35 (67.69%))
+[P14:40/73] (#1340/1373) Processing "virtuoso-optoelectronics-limited"... ✓ INSERTED [ID: 1332] (Status: LISTED, Year: 2022, CMP: ₹475.25 (748.66%))
+[P14:41/73] (#1341/1373) Processing "ep-bio-composites-limited"... ✓ INSERTED [ID: 1333] (Status: LISTED, Year: 2022, CMP: ₹81.09 (-35.64%))
+[P14:42/73] (#1342/1373) Processing "jay-jalaram-technologies-ltd"... ✓ INSERTED [ID: 1334] (Status: LISTED, Year: 2022)
+[P14:43/73] (#1343/1373) Processing "jfl-life-sciences-limited"... ✓ INSERTED [ID: 1335] (Status: LISTED, Year: 2022, CMP: ₹51.05 (-16.31%))
+[P14:44/73] (#1344/1373) Processing "ameya-precision-engineers-ltd"... ✓ INSERTED [ID: 1336] (Status: LISTED, Year: 2022, CMP: ₹121.15 (256.32%))
+[P14:45/73] (#1345/1373) Processing "dipna-pharmachem-limited"... ✓ INSERTED [ID: 1337] (Status: LISTED, Year: 2022)
+[P14:46/73] (#1346/1373) Processing "dreamfolks-services-limited"... ✓ INSERTED [ID: 1338] (Status: LISTED, Year: 2022, CMP: ₹59.57 (-81.73%))
+[P14:47/73] (#1347/1373) Processing "rhetan-tmt-limited"... ✓ INSERTED [ID: 1339] (Status: LISTED, Year: 2022)
+[P14:48/73] (#1348/1373) Processing "naturo-indiabull-limited"... ✓ INSERTED [ID: 1340] (Status: LISTED, Year: 2022, CMP: ₹2.36 (-92.13%))
+[P14:49/73] (#1349/1373) Processing "olatech-solutions-limited"... ✓ INSERTED [ID: 1341] (Status: LISTED, Year: 2022, CMP: ₹51.5 (90.74%))
+[P14:50/73] (#1350/1373) Processing "syrma-sgs-technology-ltd"... ✓ INSERTED [ID: 1342] (Status: LISTED, Year: 2022, CMP: ₹1515.6 (588.91%))
+[P14:51/73] (#1351/1373) Processing "veekayem-fashion-and-apparels-limited"... ✓ INSERTED [ID: 1343] (Status: LISTED, Year: 2022, CMP: ₹208.95 (646.25%))
+[P14:52/73] (#1352/1373) Processing "upsurge-seeds-of-agriculture-limited"... ✓ INSERTED [ID: 1344] (Status: LISTED, Year: 2022, CMP: ₹279.05 (132.54%))
+[P14:53/73] (#1353/1373) Processing "agni-green-power-limited"... ✓ INSERTED [ID: 1345] (Status: LISTED, Year: 2022, CMP: ₹51.8 (418%))
+[P14:54/73] (#1354/1373) Processing "healthy-life-agritec-limited"... ✓ INSERTED [ID: 1346] (Status: LISTED, Year: 2022)
+[P14:55/73] (#1355/1373) Processing "skp-bearing-industries-limited"... ✓ INSERTED [ID: 1347] (Status: LISTED, Year: 2022, CMP: ₹219.95 (214.21%))
+[P14:56/73] (#1356/1373) Processing "jayant-infratech-limited"... ✓ INSERTED [ID: 1348] (Status: LISTED, Year: 2022, CMP: ₹112.65 (68.13%))
+[P14:57/73] (#1357/1373) Processing "b-right-realestate-limited"... ✓ UPDATED [ID: 1227] (Status: LISTED, Year: 2022, CMP: ₹8.35 (-94.54%))
+[P14:58/73] (#1358/1373) Processing "kesar-india-limited"... ✓ INSERTED [ID: 1349] (Status: LISTED, Year: 2022, CMP: ₹1210 (611.76%))
+[P14:59/73] (#1359/1373) Processing "mangalam-worldwide-limited"... ✓ INSERTED [ID: 1350] (Status: LISTED, Year: 2022, CMP: ₹43.86 (-56.57%))
+[P14:60/73] (#1360/1373) Processing "veerkrupa-jewellers-limited"... ✓ INSERTED [ID: 1351] (Status: LISTED, Year: 2022, CMP: ₹0.48 (-98.22%))
+[P14:61/73] (#1361/1373) Processing "kck-industries-limited"... ✓ INSERTED [ID: 1352] (Status: LISTED, Year: 2022, CMP: ₹214 (613.33%))
+[P14:62/73] (#1362/1373) Processing "sailani-tours-n-travels-limited"... ✓ INSERTED [ID: 1353] (Status: LISTED, Year: 2022, CMP: ₹8.77 (-41.53%))
+[P14:63/73] (#1363/1373) Processing "pearl-green-clubs-and-resorts-limited"... ✓ INSERTED [ID: 1354] (Status: LISTED, Year: 2022, CMP: ₹103.9 (-44.14%))
+[P14:64/73] (#1364/1373) Processing "modis-navnirman-limited"... ✓ INSERTED [ID: 1355] (Status: LISTED, Year: 2022, CMP: ₹455.3 (152.94%))
+[P14:65/73] (#1365/1373) Processing "goel-food-products-limited"... ✓ INSERTED [ID: 1356] (Status: LISTED, Year: 2022, CMP: ₹11.68 (-83.78%))
+[P14:66/73] (#1366/1373) Processing "scarnose-international-limited"... ✓ INSERTED [ID: 1357] (Status: LISTED, Year: 2022, CMP: ₹39.24 (-28.65%))
+[P14:67/73] (#1367/1373) Processing "silver-pearl-hospitality-luxury-spaces-ltd"... ✓ INSERTED [ID: 1358] (Status: LISTED, Year: 2022, CMP: ₹5.48 (-69.56%))
+[P14:68/73] (#1368/1373) Processing "fidel-softech-limited"... ✓ INSERTED [ID: 1359] (Status: LISTED, Year: 2022, CMP: ₹110 (197.3%))
+[P14:69/73] (#1369/1373) Processing "aether-industries-limited"... ✓ INSERTED [ID: 1360] (Status: LISTED, Year: 2022, CMP: ₹1620.3 (152.38%))
+[P14:70/73] (#1370/1373) Processing "globesecure-technologies-limited"... ✓ INSERTED [ID: 1361] (Status: LISTED, Year: 2022, CMP: ₹43.95 (51.55%))
+[P14:71/73] (#1371/1373) Processing "rachana-infrastructure-limited"... ✓ INSERTED [ID: 1362] (Status: LISTED, Year: 2022, CMP: ₹65.55 (-52.5%))
+[P14:72/73] (#1372/1373) Processing "emudhra-limited"... ✓ INSERTED [ID: 1363] (Status: LISTED, Year: 2022, CMP: ₹357.9 (39.8%))
+[P14:73/73] (#1373/1373) Processing "milestone-gears-ltd"... ✓ INSERTED [ID: 1364] (Status: OPEN, Year: 2026)
+
+--- Completed Page 14/14: Inserted 71, Updated 2, Subs 0 ---
+
+
+================================================================================
+🎉 ALL PAGES PROCESSED SUCCESSFULLY IN ONE GO!
+  • Pages Processed:            14 (Page 1 to 14)
+  • Total IPOs in portal feed:  1373
+  • Total Processed this run:   1373
+  • Newly Inserted into DB:     1364
+  • Updated in DB:              9
+  • Subscription Rows Upserted: 5467
+================================================================================
+
+C:\Users\Admin\Desktop\projects\ipo-manager\api>

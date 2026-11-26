@@ -1,0 +1,796 @@
+import type { Transaction } from 'sequelize';
+import { AppError } from '../../common/errors/app-error.js';
+import { sequelize } from '../../config/database.js';
+import { DematAccountRepository } from '../demat-accounts/demat-account.repository.js';
+import { FundingSourceRepository } from '../funding-sources/funding-source.repository.js';
+import { IpoRepository } from '../ipos/ipo.repository.js';
+import { lookupService } from '../lookups/lookup.service.js';
+import type { IpoApplication } from './application.model.js';
+import { ApplicationRepository } from './application.repository.js';
+import type {
+  ApplicationCategoryCode,
+  ApplicationFilterOptions,
+  ApplicationFinancials,
+  BatchAllotmentDto,
+  BulkCreateApplicationDto,
+  CreateApplicationDto,
+  FormInitData,
+  RecordAllotmentDto,
+  RecordRefundDto,
+  RecordSaleDto,
+  UpdateApplicationDto,
+  UpdateSettlementDto,
+} from './application.types.js';
+
+export function validateCategoryLimits(categoryCode: string, appliedAmount: number): void {
+  if (categoryCode === 'RETAIL' && appliedAmount > 200000) {
+    throw AppError.badRequest(
+      `Retail quota cannot exceed ₹2,00,000 (current amount: ₹${appliedAmount.toLocaleString('en-IN')}). Please select SHNI or BHNI.`,
+      'RETAIL_LIMIT_EXCEEDED',
+    );
+  }
+  if (categoryCode === 'SHNI') {
+    if (appliedAmount <= 200000) {
+      throw AppError.badRequest(
+        `SHNI category requires application amount greater than ₹2,00,000 (current amount: ₹${appliedAmount.toLocaleString('en-IN')}). Please select RETAIL.`,
+        'SHNI_MIN_LIMIT',
+      );
+    }
+    if (appliedAmount > 1000000) {
+      throw AppError.badRequest(
+        `SHNI category cannot exceed ₹10,00,000 (current amount: ₹${appliedAmount.toLocaleString('en-IN')}). Please select BHNI.`,
+        'SHNI_MAX_LIMIT',
+      );
+    }
+  }
+  if (categoryCode === 'BHNI' && appliedAmount <= 1000000) {
+    throw AppError.badRequest(
+      `BHNI category requires application amount greater than ₹10,00,000 (current amount: ₹${appliedAmount.toLocaleString('en-IN')}). Please select SHNI or RETAIL.`,
+      'BHNI_MIN_LIMIT',
+    );
+  }
+}
+
+export function calculateFinancials(app: IpoApplication): ApplicationFinancials {
+  const minPrice = Number(app.ipo?.minPrice || 0);
+  const maxPrice = Number(app.ipo?.maxPrice || 0);
+  const sharesApplied = app.sharesApplied;
+  const sharesAllotted = app.sharesAllotted || 0;
+  const appliedAmount = Number(app.appliedAmount || 0);
+  const allottedAmount = Number(app.allottedAmount || 0);
+  const refundAmount = Number(app.refundAmount || 0);
+  const settlementStatus = app.settlementStatus?.code || 'NOT_REQUIRED';
+  const commissionRate = Number(app.commissionRate || 0);
+  const salePrice = app.salePrice !== null ? Number(app.salePrice) : null;
+  const saleDate = app.saleDate || null;
+
+  let grossRevenue = 0;
+  let grossProfit = 0;
+  let commissionAmount = 0;
+  let netProfit = 0;
+  let roiPercentage = 0;
+
+  if (salePrice !== null && sharesAllotted > 0) {
+    grossRevenue = Number((sharesAllotted * salePrice).toFixed(2));
+    grossProfit = Number((grossRevenue - allottedAmount).toFixed(2));
+    if (grossProfit > 0 && commissionRate > 0) {
+      commissionAmount = Number(((grossProfit * commissionRate) / 100).toFixed(2));
+    }
+    netProfit = Number((grossProfit - commissionAmount).toFixed(2));
+    if (allottedAmount > 0) {
+      roiPercentage = Number(((netProfit / allottedAmount) * 100).toFixed(2));
+    }
+  }
+
+  return {
+    sharesApplied,
+    sharesAllotted,
+    minPrice,
+    maxPrice,
+    salePrice,
+    saleDate,
+    appliedAmount,
+    allottedAmount,
+    refundAmount,
+    grossRevenue,
+    grossProfit,
+    commissionRate,
+    commissionAmount,
+    netProfit,
+    roiPercentage,
+    settlementStatus,
+  };
+}
+
+export class ApplicationService {
+  private applicationRepo: ApplicationRepository;
+  private ipoRepo: IpoRepository;
+  private dematRepo: DematAccountRepository;
+  private fundingRepo: FundingSourceRepository;
+
+  constructor(
+    applicationRepo = new ApplicationRepository(),
+    ipoRepo = new IpoRepository(),
+    dematRepo = new DematAccountRepository(),
+    fundingRepo = new FundingSourceRepository(),
+  ) {
+    this.applicationRepo = applicationRepo;
+    this.ipoRepo = ipoRepo;
+    this.dematRepo = dematRepo;
+    this.fundingRepo = fundingRepo;
+  }
+
+  async getFormInitData(userId: number): Promise<FormInitData> {
+    const [dematAccounts, fundingSources, categories, ipos] = await Promise.all([
+      this.dematRepo.findAllByUserId(userId),
+      this.fundingRepo.findAllByUserId(userId),
+      lookupService.getLookupDetailsByCategory('APPLICATION_CATEGORY'),
+      this.ipoRepo.findAll({ limit: 100 }),
+    ]);
+
+    return {
+      dematAccounts: dematAccounts.map((d) => ({
+        id: d.id,
+        holderName: d.holderName,
+        panNumber: d.panNumber || null,
+        holderType: d.holderType
+          ? {
+              id: d.holderType.id,
+              code: d.holderType.code,
+              displayName: d.holderType.displayName,
+            }
+          : undefined,
+      })),
+      fundingSources: fundingSources.map((f) => ({
+        id: f.id,
+        displayLabel: f.displayLabel || `${f.investorName} · ${f.bank?.displayName || ''}`,
+        investorName: f.investorName,
+        dematAccountId: f.dematAccountId ?? null,
+        bank: f.bank
+          ? {
+              code: f.bank.code,
+              displayName: f.bank.displayName,
+            }
+          : undefined,
+        fundingMethod: f.fundingMethod
+          ? {
+              code: f.fundingMethod.code,
+              displayName: f.fundingMethod.displayName,
+            }
+          : undefined,
+      })),
+      categories: categories.map((c) => ({
+        id: c.id,
+        code: c.code,
+        displayName: c.displayName,
+      })),
+      ipos: (ipos.ipos || []).map((i: any) => {
+        const iJson: any = typeof i.toJSON === 'function' ? i.toJSON() : i;
+        return {
+          id: iJson.id,
+          companyName: iJson.companyName,
+          symbol: iJson.symbol,
+          minPrice: Number(iJson.minPrice || 0),
+          maxPrice: Number(iJson.maxPrice || 0),
+          lotSize: Number(iJson.lotSize || 0),
+          minInvestment:
+            iJson.minInvestment ||
+            (iJson.lotSize && iJson.maxPrice ? Number(iJson.lotSize * iJson.maxPrice) : 0),
+          status: iJson.status,
+        };
+      }),
+    };
+  }
+
+  private async validateApplicationRules(
+    dematAccountId: number,
+    ipoId: number,
+    categoryCode: string,
+    demat: any,
+    panNumber?: string | null,
+    transaction?: Transaction,
+  ): Promise<void> {
+    const isThirdParty = demat.holderType?.code === 'THIRD_PARTY';
+    const panToSave = (panNumber || demat.panNumber || '').trim().toUpperCase();
+
+    let existingApps = this.applicationRepo.findAllByDematAndIpo
+      ? await this.applicationRepo.findAllByDematAndIpo(dematAccountId, ipoId, transaction)
+      : [];
+    if (existingApps.length === 0 && this.applicationRepo.findByDematAndIpo) {
+      const single = await this.applicationRepo.findByDematAndIpo(
+        dematAccountId,
+        ipoId,
+        transaction,
+      );
+      if (single) existingApps = [single];
+    }
+
+    const MAIN_CATEGORIES = ['RETAIL', 'SHNI', 'BHNI'];
+    const SHAREHOLDER_CATEGORIES = ['SHAREHOLDER'];
+
+    if (!isThirdParty) {
+      if (MAIN_CATEGORIES.includes(categoryCode)) {
+        const existingMain = existingApps.find((app) =>
+          !app.category?.code || MAIN_CATEGORIES.includes(app.category?.code || ''),
+        );
+        if (existingMain) {
+          throw AppError.conflict(
+            `Demat account '${demat.holderName}' already has an application under ${
+              existingMain.category?.displayName || existingMain.category?.code || 'Retail'
+            } for this IPO. Only one application among Retail, sHNI, or bHNI is allowed per Demat account.`,
+            'DUPLICATE_APPLICATION',
+          );
+        }
+      } else if (SHAREHOLDER_CATEGORIES.includes(categoryCode)) {
+        const existingShareholder = existingApps.find((app) =>
+          app.category?.code === 'SHAREHOLDER',
+        );
+        if (existingShareholder) {
+          throw AppError.conflict(
+            `Demat account '${demat.holderName}' already has an application under Shareholder category for this IPO.`,
+            'DUPLICATE_APPLICATION',
+          );
+        }
+      } else {
+        const existingExact = existingApps.find((app) => !app.category?.code || app.category?.code === categoryCode);
+        if (existingExact) {
+          throw AppError.conflict(
+            `Demat account '${demat.holderName}' already has an application under this category for this IPO.`,
+            'DUPLICATE_APPLICATION',
+          );
+        }
+      }
+    } else {
+      // Third Party Demat Account: Can have multiple applications with different PAN numbers
+      if (panToSave) {
+        const samePanApps = existingApps.filter(
+          (app) => (app.panNumber || '').trim().toUpperCase() === panToSave,
+        );
+        if (MAIN_CATEGORIES.includes(categoryCode)) {
+          const existingMain = samePanApps.find((app) =>
+            MAIN_CATEGORIES.includes(app.category?.code || ''),
+          );
+          if (existingMain) {
+            throw AppError.conflict(
+              `PAN '${panToSave}' already has an application under ${
+                existingMain.category?.displayName || existingMain.category?.code
+              } for this IPO.`,
+              'DUPLICATE_APPLICATION',
+            );
+          }
+        } else if (SHAREHOLDER_CATEGORIES.includes(categoryCode)) {
+          const existingShareholder = samePanApps.find((app) =>
+            SHAREHOLDER_CATEGORIES.includes(app.category?.code || ''),
+          );
+          if (existingShareholder) {
+            throw AppError.conflict(
+              `PAN '${panToSave}' already has a Shareholder application for this IPO.`,
+              'DUPLICATE_APPLICATION',
+            );
+          }
+        } else {
+          const existingExact = samePanApps.find((app) => app.category?.code === categoryCode);
+          if (existingExact) {
+            throw AppError.conflict(
+              `PAN '${panToSave}' already has an application under this category for this IPO.`,
+              'DUPLICATE_APPLICATION',
+            );
+          }
+        }
+      }
+    }
+  }
+
+  async getApplications(
+    userId: number,
+    options: ApplicationFilterOptions = {},
+  ): Promise<{ applications: any[]; total: number; page: number; totalPages: number }> {
+    const { rows, count } = await this.applicationRepo.findAllByUserId(userId, options);
+    const page = Math.max(1, options.page || 1);
+    const limit = Math.min(100, Math.max(1, options.limit || 50));
+    const enriched = rows.map((app) => {
+      const appJson: any = typeof app.toJSON === 'function' ? app.toJSON() : app;
+      const financials = calculateFinancials(app);
+      if (appJson.ipo && !appJson.ipo.minInvestment) {
+        appJson.ipo.minInvestment =
+          appJson.ipo.lotSize && appJson.ipo.maxPrice
+            ? Number(appJson.ipo.lotSize * appJson.ipo.maxPrice)
+            : 0;
+      }
+      return {
+        ...appJson,
+        referenceNumber: `APP-${String(app.id).padStart(4, '0')}`,
+        ...financials,
+      };
+    });
+    return {
+      applications: enriched,
+      total: count,
+      page,
+      totalPages: Math.ceil(count / limit),
+    };
+  }
+
+  async getApplicationById(id: number, userId: number): Promise<any> {
+    const app = await this.applicationRepo.findByIdAndUserId(id, userId);
+    if (!app) {
+      throw AppError.notFound(`IPO application with ID '${id}' not found`);
+    }
+    const appJson: any = typeof app.toJSON === 'function' ? app.toJSON() : app;
+    const financials = calculateFinancials(app);
+    if (appJson.ipo && !appJson.ipo.minInvestment) {
+      appJson.ipo.minInvestment =
+        appJson.ipo.lotSize && appJson.ipo.maxPrice
+          ? Number(appJson.ipo.lotSize * appJson.ipo.maxPrice)
+          : 0;
+    }
+    return {
+      ...appJson,
+      referenceNumber: `APP-${String(app.id).padStart(4, '0')}`,
+      ...financials,
+    };
+  }
+
+  async createApplication(userId: number, dto: CreateApplicationDto): Promise<IpoApplication> {
+    // 1. Verify IPO exists
+    const ipo = await this.ipoRepo.findById(dto.ipoId);
+    if (!ipo) {
+      throw AppError.notFound(`IPO with ID '${dto.ipoId}' not found`);
+    }
+
+    // 2. Verify Demat account belongs to user
+    const demat = await this.dematRepo.findByIdAndUserId(dto.dematAccountId, userId);
+    if (!demat) {
+      throw AppError.notFound(
+        `Demat account with ID '${dto.dematAccountId}' not found in your profile`,
+      );
+    }
+
+    // 3. Verify Funding source belongs to user
+    const funding = await this.fundingRepo.findByIdAndUserId(dto.fundingSourceId, userId);
+    if (!funding) {
+      throw AppError.notFound(
+        `Funding source with ID '${dto.fundingSourceId}' not found in your profile`,
+      );
+    }
+
+    // 4. Duplicate application & eligibility checks
+    await this.validateApplicationRules(
+      dto.dematAccountId,
+      dto.ipoId,
+      dto.categoryCode,
+      demat,
+      dto.panNumber,
+    );
+
+    // 5. Calculations
+    const lotsApplied = Math.max(1, Number(dto.lotsApplied) || 1);
+    const sharesApplied = lotsApplied * ipo.lotSize;
+    const appliedAmount = sharesApplied * Number(ipo.maxPrice);
+
+    // 6. Validate Category quota limits
+    validateCategoryLimits(dto.categoryCode, appliedAmount);
+
+    // 7. Resolve Lookups
+    const applicationTypeId = await lookupService.getDetailId(
+      'APPLICATION_TYPE',
+      dto.applicationTypeCode,
+    );
+    const categoryId = await lookupService.getDetailId('APPLICATION_CATEGORY', dto.categoryCode);
+    const statusId = await lookupService.getDetailId('APPLICATION_STATUS', 'PENDING');
+    const settlementStatusId = await lookupService.getDetailId(
+      'SETTLEMENT_STATUS',
+      dto.applicationTypeCode === 'THIRD_PARTY' ? 'PENDING' : 'NOT_REQUIRED',
+    );
+
+    const commissionRate = dto.commissionRate !== undefined ? Math.max(0, dto.commissionRate) : 0.0;
+    const panNumberToSave = (dto.panNumber || demat.panNumber || '').trim().toUpperCase() || null;
+
+    const created = await this.applicationRepo.create({
+      userId,
+      ipoId: dto.ipoId,
+      dematAccountId: dto.dematAccountId,
+      fundingSourceId: dto.fundingSourceId,
+      applicationTypeId,
+      categoryId,
+      lotsApplied,
+      sharesApplied,
+      appliedAmount,
+      commissionRate,
+      panNumber: panNumberToSave,
+      statusId,
+      settlementStatusId,
+    });
+
+    return this.getApplicationById(created.id, userId);
+  }
+
+  async bulkCreateApplications(
+    userId: number,
+    dto: BulkCreateApplicationDto,
+  ): Promise<{ totalCreated: number; applications: IpoApplication[] }> {
+    if (!dto.applications || dto.applications.length === 0) {
+      throw AppError.badRequest('At least one application must be provided for bulk creation');
+    }
+
+    // 1. Verify IPO exists
+    const ipo = await this.ipoRepo.findById(dto.ipoId);
+    if (!ipo) {
+      throw AppError.notFound(`IPO with ID '${dto.ipoId}' not found`);
+    }
+
+    // 2. Verify funding source belongs to user
+    const funding = await this.fundingRepo.findByIdAndUserId(dto.fundingSourceId, userId);
+    if (!funding) {
+      throw AppError.notFound(
+        `Funding source with ID '${dto.fundingSourceId}' not found in your profile`,
+      );
+    }
+
+    // 3. Resolve Lookups beforehand
+    const appTypeCode = dto.applicationTypeCode || 'THIRD_PARTY';
+    const applicationTypeId = await lookupService.getDetailId('APPLICATION_TYPE', appTypeCode);
+    const statusId = await lookupService.getDetailId('APPLICATION_STATUS', 'PENDING');
+    const settlementStatusId = await lookupService.getDetailId(
+      'SETTLEMENT_STATUS',
+      appTypeCode === 'THIRD_PARTY' ? 'PENDING' : 'NOT_REQUIRED',
+    );
+
+    // 4. Duplicate checks inside the batch itself
+    const seenDematKeys = new Set<string>();
+    for (const item of dto.applications) {
+      const demat = await this.dematRepo.findByIdAndUserId(item.dematAccountId, userId);
+      const isThirdParty = demat?.holderType?.code === 'THIRD_PARTY';
+      const cat = item.categoryCode || dto.defaultCategoryCode || 'RETAIL';
+      const pan = (item.panNumber || demat?.panNumber || '').trim().toUpperCase();
+
+      const key = isThirdParty && pan
+        ? `${item.dematAccountId}_${cat}_${pan}`
+        : isThirdParty
+          ? null
+          : `${item.dematAccountId}_${cat}`;
+
+      if (key && seenDematKeys.has(key)) {
+        throw AppError.conflict(
+          `Duplicate Demat account '${item.dematAccountId}' detected within the same batch submission`,
+          'DUPLICATE_IN_BATCH',
+        );
+      }
+      if (key) seenDematKeys.add(key);
+    }
+
+    // 5. Execute atomically within a database transaction
+    return await sequelize.transaction(async (t) => {
+      const recordsToInsert = [];
+
+      for (const item of dto.applications) {
+        // Verify Demat account belongs to user
+        const demat = await this.dematRepo.findByIdAndUserId(item.dematAccountId, userId);
+        if (!demat) {
+          throw AppError.notFound(
+            `Demat account with ID '${item.dematAccountId}' not found in your profile`,
+          );
+        }
+
+        const categoryCode = (item.categoryCode ||
+          dto.defaultCategoryCode ||
+          'RETAIL') as ApplicationCategoryCode;
+
+        await this.validateApplicationRules(
+          item.dematAccountId,
+          dto.ipoId,
+          categoryCode,
+          demat,
+          item.panNumber,
+          t,
+        );
+
+        const lotsApplied = Math.max(1, item.lotsApplied || dto.defaultLotsApplied || 1);
+        const sharesApplied = lotsApplied * ipo.lotSize;
+        const appliedAmount = sharesApplied * Number(ipo.maxPrice);
+        const commissionRate = item.commissionRate ?? dto.defaultCommissionRate ?? 0.0;
+        const panNumberToSave = (item.panNumber || demat.panNumber || '').trim().toUpperCase() || null;
+
+        validateCategoryLimits(categoryCode, appliedAmount);
+
+        const categoryId = await lookupService.getDetailId('APPLICATION_CATEGORY', categoryCode);
+
+        recordsToInsert.push({
+          userId,
+          ipoId: dto.ipoId,
+          dematAccountId: item.dematAccountId,
+          fundingSourceId: item.fundingSourceId || dto.fundingSourceId,
+          applicationTypeId,
+          categoryId,
+          lotsApplied,
+          sharesApplied,
+          appliedAmount,
+          commissionRate,
+          panNumber: panNumberToSave,
+          statusId,
+          settlementStatusId,
+        });
+      }
+
+      const createdList = await this.applicationRepo.bulkCreate(recordsToInsert, t);
+
+      // Reload created applications with their associations
+      const loadedApps: IpoApplication[] = [];
+      for (const created of createdList) {
+        const full = await this.applicationRepo.findByIdAndUserId(created.id, userId);
+        if (full) loadedApps.push(full);
+      }
+
+      return {
+        totalCreated: loadedApps.length,
+        applications: loadedApps,
+      };
+    });
+  }
+
+  async updateApplication(
+    id: number,
+    userId: number,
+    dto: UpdateApplicationDto,
+  ): Promise<IpoApplication> {
+    const existing = await this.getApplicationById(id, userId);
+
+    if (existing.status?.code !== 'PENDING') {
+      throw AppError.badRequest(
+        `Cannot modify an application that is already '${existing.status?.code}'`,
+        'APPLICATION_NOT_PENDING',
+      );
+    }
+
+    const updatePayload: Record<string, unknown> = {};
+
+    let currentLots = existing.lotsApplied;
+    let currentCategoryCode = existing.category?.code || 'RETAIL';
+
+    if (dto.categoryCode) {
+      currentCategoryCode = dto.categoryCode;
+      updatePayload.categoryId = await lookupService.getDetailId(
+        'APPLICATION_CATEGORY',
+        dto.categoryCode,
+      );
+    }
+
+    if (dto.lotsApplied !== undefined) {
+      currentLots = Math.max(1, dto.lotsApplied);
+      const sharesApplied = currentLots * (existing.ipo?.lotSize || 1);
+      const appliedAmount = sharesApplied * Number(existing.ipo?.maxPrice || 0);
+
+      validateCategoryLimits(currentCategoryCode, appliedAmount);
+
+      updatePayload.lotsApplied = currentLots;
+      updatePayload.sharesApplied = sharesApplied;
+      updatePayload.appliedAmount = appliedAmount;
+    }
+
+    if (dto.commissionRate !== undefined) {
+      updatePayload.commissionRate = Math.max(0, dto.commissionRate);
+    }
+
+    if (dto.fundingSourceId) {
+      const funding = await this.fundingRepo.findByIdAndUserId(dto.fundingSourceId, userId);
+      if (!funding) {
+        throw AppError.notFound(`Funding source with ID '${dto.fundingSourceId}' not found`);
+      }
+      updatePayload.fundingSourceId = dto.fundingSourceId;
+    }
+
+    await this.applicationRepo.update(id, userId, updatePayload);
+    return this.getApplicationById(id, userId);
+  }
+
+  async deleteApplication(id: number, userId: number): Promise<void> {
+    const existing = await this.getApplicationById(id, userId);
+
+    if (existing.status?.code !== 'PENDING') {
+      throw AppError.badRequest(
+        `Cannot cancel an application that is already '${existing.status?.code}'`,
+        'CANNOT_CANCEL_PROCESSED_APPLICATION',
+      );
+    }
+
+    await this.applicationRepo.delete(id, userId);
+  }
+
+  async recordAllotment(
+    id: number,
+    userId: number,
+    dto: RecordAllotmentDto,
+    transaction?: Transaction,
+  ): Promise<IpoApplication> {
+    const app = await this.getApplicationById(id, userId);
+
+    if (app.salePrice !== null) {
+      throw AppError.badRequest(
+        'Cannot modify allotment after shares have already been sold',
+        'SHARES_ALREADY_SOLD',
+      );
+    }
+
+    const maxPrice = Number(app.ipo?.maxPrice || 0);
+    let sharesAllotted = 0;
+    let allottedAmount = 0;
+    let refundAmount = 0;
+    const statusId = await lookupService.getDetailId('APPLICATION_STATUS', 'ALLOTMENT');
+    let settlementStatusId = app.settlementStatusId;
+
+    if (dto.statusCode === 'NOT_ALLOTTED') {
+      sharesAllotted = 0;
+      allottedAmount = 0;
+      refundAmount = app.appliedAmount;
+      settlementStatusId = await lookupService.getDetailId('SETTLEMENT_STATUS', 'NOT_REQUIRED');
+    } else {
+      sharesAllotted = dto.sharesAllotted !== undefined ? dto.sharesAllotted : app.sharesApplied;
+      if (sharesAllotted < 0) {
+        throw AppError.badRequest(
+          'Allotted shares cannot be negative',
+          'INVALID_ALLOTMENT_SHARES',
+        );
+      }
+      if (sharesAllotted > app.sharesApplied) {
+        throw AppError.badRequest(
+          `Allotted shares (${sharesAllotted}) cannot exceed applied shares (${app.sharesApplied})`,
+          'INVALID_ALLOTMENT_SHARES',
+        );
+      }
+      allottedAmount = Number((sharesAllotted * maxPrice).toFixed(2));
+      refundAmount = Number((app.appliedAmount - allottedAmount).toFixed(2));
+      if (sharesAllotted === 0) {
+        settlementStatusId = await lookupService.getDetailId('SETTLEMENT_STATUS', 'NOT_REQUIRED');
+      }
+    }
+
+    await this.applicationRepo.update(
+      id,
+      userId,
+      {
+        statusId,
+        sharesAllotted,
+        allottedAmount,
+        refundAmount,
+        settlementStatusId,
+      },
+      transaction,
+    );
+
+    return this.getApplicationById(id, userId);
+  }
+
+  async batchRecordAllotment(
+    userId: number,
+    dto: BatchAllotmentDto,
+  ): Promise<{ totalUpdated: number; applications: IpoApplication[] }> {
+    if (!dto.items || dto.items.length === 0) {
+      throw AppError.badRequest('At least one allotment item must be provided');
+    }
+
+    return await sequelize.transaction(async (t) => {
+      const updatedList: IpoApplication[] = [];
+      for (const item of dto.items) {
+        const updated = await this.recordAllotment(
+          item.applicationId,
+          userId,
+          {
+            statusCode: item.statusCode,
+            sharesAllotted: item.sharesAllotted,
+          },
+          t,
+        );
+        updatedList.push(updated);
+      }
+      return {
+        totalUpdated: updatedList.length,
+        applications: updatedList,
+      };
+    });
+  }
+
+  async recordRefund(id: number, userId: number, dto?: RecordRefundDto): Promise<IpoApplication> {
+    const app = await this.getApplicationById(id, userId);
+
+    if (app.refundAmount <= 0) {
+      throw AppError.badRequest('No refund is due for this application', 'NO_REFUND_DUE');
+    }
+
+    const refundStatusId = await lookupService.getDetailId('REFUND_STATUS', 'RECEIVED');
+    const updatePayload: Record<string, unknown> = { refundStatusId };
+
+    if (dto?.refundAmount !== undefined) {
+      if (dto.refundAmount <= 0) {
+        throw AppError.badRequest('Refund amount must be greater than 0', 'INVALID_REFUND_AMOUNT');
+      }
+      updatePayload.refundAmount = dto.refundAmount;
+    }
+
+    await this.applicationRepo.update(id, userId, updatePayload);
+    return this.getApplicationById(id, userId);
+  }
+
+  async recordSale(
+    id: number,
+    userId: number,
+    dto: RecordSaleDto,
+  ): Promise<{ application: IpoApplication; financials: ApplicationFinancials }> {
+    const app = await this.getApplicationById(id, userId);
+
+    if (app.sharesAllotted <= 0) {
+      throw AppError.badRequest(
+        'Cannot record share sale for application with zero allotted shares',
+        'NO_ALLOTTED_SHARES',
+      );
+    }
+
+    if (dto.salePrice <= 0) {
+      throw AppError.badRequest('Sale price must be a positive number', 'INVALID_SALE_PRICE');
+    }
+
+    const saleDateObj = new Date(dto.saleDate);
+    const today = new Date();
+    today.setHours(23, 59, 59, 999);
+    if (Number.isNaN(saleDateObj.getTime()) || saleDateObj > today) {
+      throw AppError.badRequest('Sale date cannot be in the future', 'INVALID_SALE_DATE');
+    }
+
+    const settledStatusId = await lookupService.getDetailId('APPLICATION_STATUS', 'SETTLED');
+    const settledSettlementStatusId = await lookupService.getDetailId('SETTLEMENT_STATUS', 'SETTLED');
+
+    await this.applicationRepo.update(id, userId, {
+      salePrice: dto.salePrice,
+      saleDate: dto.saleDate,
+      statusId: settledStatusId,
+      settlementStatusId: settledSettlementStatusId,
+      closedAt: new Date(),
+    });
+
+    const updated = await this.getApplicationById(id, userId);
+    const financials = calculateFinancials(updated);
+
+    return {
+      application: updated,
+      financials,
+    };
+  }
+
+  async updateSettlement(
+    id: number,
+    userId: number,
+    dto: UpdateSettlementDto,
+  ): Promise<IpoApplication> {
+    await this.getApplicationById(id, userId);
+
+    const settlementStatusId = await lookupService.getDetailId(
+      'SETTLEMENT_STATUS',
+      dto.settlementStatusCode,
+    );
+
+    await this.applicationRepo.update(id, userId, { settlementStatusId });
+    return this.getApplicationById(id, userId);
+  }
+
+  async closeApplication(id: number, userId: number): Promise<any> {
+    const app = await this.getApplicationById(id, userId);
+    if (!app) {
+      throw AppError.notFound(`IPO application with ID '${id}' not found`);
+    }
+
+    const closedStatusId = await lookupService.getDetailId('APPLICATION_STATUS', 'CLOSED');
+
+    await this.applicationRepo.update(id, userId, {
+      statusId: closedStatusId,
+      closedAt: new Date(),
+    });
+
+    return this.getApplicationById(id, userId);
+  }
+
+  async getApplicationFinancialsById(id: number, userId: number): Promise<ApplicationFinancials> {
+    const app = await this.getApplicationById(id, userId);
+    return calculateFinancials(app);
+  }
+}
+
+export const applicationService = new ApplicationService();

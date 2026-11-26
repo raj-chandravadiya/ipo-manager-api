@@ -1,0 +1,16 @@
+export interface CreateDematAccountDto {
+  holderTypeCode: 'OWN' | 'FAMILY_FRIEND' | 'THIRD_PARTY';
+  holderName?: string;
+  panNumber?: string;
+  mobileNumber?: string;
+}
+
+export interface UpdateDematAccountDto {
+  holderName?: string;
+  panNumber?: string;
+  mobileNumber?: string;
+}
+
+export interface DematFilterOptions {
+  holderType?: string;
+}
