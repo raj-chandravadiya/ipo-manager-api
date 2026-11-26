@@ -24,7 +24,14 @@ app.use(
 			if (!origin || env.cors.origin === "*" || !env.isProduction) {
 				return callback(null, true);
 			}
-			return callback(null, origin === env.cors.origin);
+			const allowedOrigins = env.cors.origin
+				.split(",")
+				.map((o) => o.trim())
+				.filter(Boolean);
+			if (allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
+				return callback(null, true);
+			}
+			return callback(null, false);
 		},
 		credentials: true,
 	}),
