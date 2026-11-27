@@ -36,6 +36,8 @@ import { Lookup } from '../modules/lookups/lookup.model.js';
 export const PAGE_SIZE = 100; // Items per page (portal maximum is 100)
 export const SITE_URL = 'https://www.ipopremium.in'; // Hardcoded portal URL (no configuration table entry)
 
+const curlCommand = os.platform() === 'win32' ? 'curl.exe' : 'curl';
+
 // ============================================================================
 // Month Lookups & Data Structures
 // ============================================================================
@@ -394,7 +396,7 @@ function curlGet(url: string, cookieFile: string, referer?: string): string {
     ? `-b "${cookieFile}" -c "${cookieFile}"`
     : `-c "${cookieFile}"`;
   const refArg = referer ? `-H "Referer: ${referer}"` : '';
-  const cmd = `curl.exe -s -L -g --max-time 15 ${cookieArg} -A "${userAgent}" ${refArg} "${url}"`;
+  const cmd = `${curlCommand} -s -L -g --max-time 15 ${cookieArg} -A "${userAgent}" ${refArg} "${url}"`;
   return execSync(cmd, { encoding: 'utf8', maxBuffer: 25 * 1024 * 1024, timeout: 20000 });
 }
 
@@ -420,7 +422,7 @@ function fetchMarketQuote(symbol: string): number | null {
   for (const suffix of ['.NS', '.BO']) {
     try {
       const url = `https://query1.finance.yahoo.com/v8/finance/chart/${cleanSymbol}${suffix}?interval=1d`;
-      const res = execSync(`curl.exe -s -A "Mozilla/5.0" "${url}"`, { encoding: 'utf8', timeout: 4000 });
+      const res = execSync(`${curlCommand} -s -A "Mozilla/5.0" "${url}"`, { encoding: 'utf8', timeout: 4000 });
       const data = JSON.parse(res);
       const meta = data.chart?.result?.[0]?.meta;
       if (meta?.regularMarketPrice && Number(meta.regularMarketPrice) > 0) {
