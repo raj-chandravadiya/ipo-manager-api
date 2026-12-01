@@ -65,6 +65,7 @@ CREATE TABLE IF NOT EXISTS ipos (
     listing_percentage NUMERIC(8, 2),
     current_price NUMERIC(12, 2),
     current_percentage NUMERIC(8, 2),
+    current_price_fetched_at TIMESTAMPTZ,
     open_date DATE NOT NULL,
     close_date DATE NOT NULL,
     allotment_date DATE,
@@ -89,6 +90,7 @@ COMMENT ON COLUMN ipos.listing_price IS 'Debut listing price per share on stock 
 COMMENT ON COLUMN ipos.listing_percentage IS 'Percentage gain/loss at listing relative to issue max_price.';
 COMMENT ON COLUMN ipos.current_price IS 'Current market live rate (CMP / LTP) per share.';
 COMMENT ON COLUMN ipos.current_percentage IS 'Current market profit/loss percentage relative to issue max_price.';
+COMMENT ON COLUMN ipos.current_price_fetched_at IS 'Timestamp when current_price was last fetched on demand from market/scraper source.';
 COMMENT ON COLUMN ipos.registrar IS 'Name of the registrar handling allotment and refund processing.';
 COMMENT ON COLUMN ipos.registrar_url IS 'Official allotment status verification portal URL of the registrar.';
 COMMENT ON COLUMN ipos.is_allotment_declared IS 'True when registrar officially announces basis of allotment on portal.';

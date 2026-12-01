@@ -48,17 +48,15 @@ export async function updateIpoStatusHandler(context: TaskContext) {
   context.log(`Evaluating IPO status transitions for current date: ${currentDate}...`);
 
   // 3. Smart query filter: OPEN DATE <= CURRENT DATE <= LISTING DATE (and not already LISTED)
+  // Fetch non-ALLOTTED, non-LISTED IPOs where openDate <= today.
+  // NOTE: ALLOTTED -> LISTED transition is handled exclusively by fetch-listing-gain when listing gain is confirmed.
   const ipos = await Ipo.findAll({
     where: {
       openDate: {
         [Op.lte]: currentDate,
       },
-      [Op.or]: [
-        { listingDate: { [Op.gte]: currentDate } },
-        { listingDate: null },
-      ],
       statusId: {
-        [Op.ne]: LISTED_ID,
+        [Op.notIn]: [ALLOTTED_ID, LISTED_ID],
       },
     },
     include: [{ model: LookupDetail, as: 'status' }],
@@ -95,17 +93,9 @@ export async function updateIpoStatusHandler(context: TaskContext) {
 
     const closeDatePlusOne = getNextDay(ipo.closeDate);
 
-    // Rule 3: If current date = Listing Date -> LISTED
-    if (ipo.listingDate && currentDate >= ipo.listingDate) {
-      if (currentStatusId !== LISTED_ID) {
-        targetStatusId = LISTED_ID;
-        targetStatusCode = 'LISTED';
-        reason = `Current date (${currentDate}) reached listing date (${ipo.listingDate}).`;
-      }
-    }
     // Rule 2: If current date = Close Date + 1 -> CLOSED
     // Only transition if currently OPEN (do not overwrite if already ALLOTTED or LISTED)
-    else if (currentDate >= closeDatePlusOne) {
+    if (currentDate >= closeDatePlusOne) {
       if (
         currentStatusId === OPEN_ID ||
         (currentStatusId !== CLOSED_ID && currentStatusId !== ALLOTTED_ID && currentStatusId !== LISTED_ID)

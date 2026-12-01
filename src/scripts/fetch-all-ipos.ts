@@ -1485,6 +1485,10 @@ async function run() {
 								currentPercentage !== null
 									? currentPercentage
 									: existingIpo.currentPercentage,
+							currentPriceFetchedAt:
+								currentPrice !== null
+									? new Date()
+									: existingIpo.currentPriceFetchedAt,
 							isAllotmentDeclared:
 								isDeclared || existingIpo.isAllotmentDeclared,
 							allotmentDeclaredAt:
@@ -1519,6 +1523,7 @@ async function run() {
 							listingPercentage,
 							currentPrice,
 							currentPercentage,
+							currentPriceFetchedAt: currentPrice !== null ? new Date() : null,
 							isAllotmentDeclared: isDeclared,
 							allotmentDeclaredAt: declaredAt,
 						});

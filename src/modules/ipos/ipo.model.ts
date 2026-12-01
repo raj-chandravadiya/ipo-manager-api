@@ -27,6 +27,7 @@ export class Ipo extends Model<InferAttributes<Ipo>, InferCreationAttributes<Ipo
   declare listingPercentage: CreationOptional<number | null>;
   declare currentPrice: CreationOptional<number | null>;
   declare currentPercentage: CreationOptional<number | null>;
+  declare currentPriceFetchedAt: CreationOptional<Date | null>;
   declare openDate: string;
   declare closeDate: string;
   declare allotmentDate: CreationOptional<string | null>;
@@ -166,6 +167,11 @@ Ipo.init(
         const val = this.getDataValue('currentPercentage');
         return val !== null && val !== undefined ? Number(val) : null;
       },
+    },
+    currentPriceFetchedAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      field: 'current_price_fetched_at',
     },
     openDate: {
       type: DataTypes.DATEONLY,

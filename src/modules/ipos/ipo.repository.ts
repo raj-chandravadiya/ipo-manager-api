@@ -57,6 +57,7 @@ export class IpoRepository {
         'id',
         'companyName',
         'symbol',
+        'statusId',
         'minPrice',
         'maxPrice',
         'lotSize',
@@ -66,6 +67,11 @@ export class IpoRepository {
         'listingDate',
         'gmpPrice',
         'gmpPercentage',
+        'listingPrice',
+        'listingPercentage',
+        'currentPrice',
+        'currentPercentage',
+        'currentPriceFetchedAt',
         'isAllotmentDeclared',
       ],
       include: includeOptions,
@@ -141,6 +147,7 @@ export class IpoRepository {
       listingPercentage?: number | null;
       currentPrice?: number | null;
       currentPercentage?: number | null;
+      currentPriceFetchedAt?: Date | string | null;
       openDate: string;
       closeDate: string;
       allotmentDate?: string | null;
@@ -170,6 +177,7 @@ export class IpoRepository {
         listingPercentage: data.listingPercentage ?? null,
         currentPrice: data.currentPrice ?? null,
         currentPercentage: data.currentPercentage ?? null,
+        currentPriceFetchedAt: data.currentPriceFetchedAt ? new Date(data.currentPriceFetchedAt) : null,
         openDate: data.openDate,
         closeDate: data.closeDate,
         allotmentDate: data.allotmentDate || null,
@@ -202,6 +210,7 @@ export class IpoRepository {
       listingPercentage: number | null;
       currentPrice: number | null;
       currentPercentage: number | null;
+      currentPriceFetchedAt: Date | null;
       openDate: string;
       closeDate: string;
       allotmentDate: string | null;

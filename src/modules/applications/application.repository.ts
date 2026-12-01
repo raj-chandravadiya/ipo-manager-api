@@ -16,6 +16,7 @@ export class ApplicationRepository {
           'id',
           'companyName',
           'symbol',
+          'statusId',
           'minPrice',
           'maxPrice',
           'lotSize',
@@ -26,6 +27,7 @@ export class ApplicationRepository {
           'listingDate',
           'currentPrice',
           'currentPercentage',
+          'currentPriceFetchedAt',
         ],
         include: [
           {

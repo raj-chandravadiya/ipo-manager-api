@@ -1,5 +1,6 @@
 import type { Transaction } from 'sequelize';
 import { AppError } from '../../common/errors/app-error.js';
+import { refreshIpoCurrentPricesIfStale } from '../../common/utils/current-price.util.js';
 import { sequelize } from '../../config/database.js';
 import { DematAccountRepository } from '../demat-accounts/demat-account.repository.js';
 import { FundingSourceRepository } from '../funding-sources/funding-source.repository.js';
@@ -286,6 +287,8 @@ export class ApplicationService {
     options: ApplicationFilterOptions = {},
   ): Promise<{ applications: any[]; total: number; page: number; totalPages: number }> {
     const { rows, count } = await this.applicationRepo.findAllByUserId(userId, options);
+    const linkedIpos = rows.map((app) => app.ipo).filter((ipo): ipo is NonNullable<typeof ipo> => Boolean(ipo));
+    await refreshIpoCurrentPricesIfStale(linkedIpos);
     const page = Math.max(1, options.page || 1);
     const limit = Math.min(100, Math.max(1, options.limit || 50));
     const enriched = rows.map((app) => {
@@ -315,6 +318,9 @@ export class ApplicationService {
     const app = await this.applicationRepo.findByIdAndUserId(id, userId);
     if (!app) {
       throw AppError.notFound(`IPO application with ID '${id}' not found`);
+    }
+    if (app.ipo) {
+      await refreshIpoCurrentPricesIfStale([app.ipo]);
     }
     const appJson: any = typeof app.toJSON === 'function' ? app.toJSON() : app;
     const financials = calculateFinancials(app);

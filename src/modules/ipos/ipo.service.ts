@@ -1,4 +1,5 @@
 import { AppError } from '../../common/errors/app-error.js';
+import { refreshIpoCurrentPricesIfStale } from '../../common/utils/current-price.util.js';
 import { configurationService } from '../configurations/configuration.service.js';
 import { lookupService } from '../lookups/lookup.service.js';
 import type { Ipo } from './ipo.model.js';
@@ -13,7 +14,9 @@ export class IpoService {
   }
 
   async getIpos(options: IpoFilterOptions = {}) {
-    return this.ipoRepo.findAll(options);
+    const result = await this.ipoRepo.findAll(options);
+    await refreshIpoCurrentPricesIfStale(result.ipos);
+    return result;
   }
 
   async getIpoById(id: number): Promise<any> {
@@ -21,6 +24,8 @@ export class IpoService {
     if (!ipo) {
       throw AppError.notFound(`IPO with ID '${id}' not found`);
     }
+
+    await refreshIpoCurrentPricesIfStale([ipo]);
 
     const plain =
       typeof (ipo as any).get === 'function'
@@ -213,6 +218,12 @@ export class IpoService {
       listingPercentage,
       currentPrice: dto.currentPrice ?? null,
       currentPercentage,
+      currentPriceFetchedAt:
+        dto.currentPriceFetchedAt !== undefined
+          ? dto.currentPriceFetchedAt
+          : dto.currentPrice !== undefined && dto.currentPrice !== null
+            ? new Date()
+            : null,
       openDate: dto.openDate,
       closeDate: dto.closeDate,
       allotmentDate: dto.allotmentDate,
@@ -267,6 +278,7 @@ export class IpoService {
 
     if (dto.currentPrice !== undefined) {
       updatePayload.currentPrice = dto.currentPrice;
+      updatePayload.currentPriceFetchedAt = dto.currentPrice !== null ? new Date() : null;
       if (dto.currentPrice !== null && effectiveMaxPrice > 0) {
         updatePayload.currentPercentage = Number(
           (((dto.currentPrice - effectiveMaxPrice) / effectiveMaxPrice) * 100).toFixed(2),

@@ -5,7 +5,6 @@ import { fetchUpcomingIposHandler } from './fetch-upcoming-ipos.handler.js';
 import { updateIpoGmpHandler } from './update-ipo-gmp.handler.js';
 import { updateSubscriptionDetailsHandler } from './update-subscription-details.handler.js';
 import { fetchListingGainHandler } from './fetch-listing-gain.handler.js';
-import { updateCurrentPriceHandler } from './update-current-price.handler.js';
 
 export * from './types.js';
 export { checkAllotmentOutStatusHandler } from './check-allotment-out-status.handler.js';
@@ -14,7 +13,6 @@ export { fetchUpcomingIposHandler } from './fetch-upcoming-ipos.handler.js';
 export { updateIpoGmpHandler } from './update-ipo-gmp.handler.js';
 export { updateSubscriptionDetailsHandler } from './update-subscription-details.handler.js';
 export { fetchListingGainHandler } from './fetch-listing-gain.handler.js';
-export { updateCurrentPriceHandler } from './update-current-price.handler.js';
 
 /**
  * Registry of all scheduler task handlers.
@@ -40,10 +38,6 @@ export const taskHandlers: Record<string, TaskHandler> = {
   fetch_listing_gain: fetchListingGainHandler,
   updateListingGain: fetchListingGainHandler,
   update_listing_gain: fetchListingGainHandler,
-  updateCurrentPrice: updateCurrentPriceHandler,
-  update_current_price: updateCurrentPriceHandler,
-  updateCurrentMarketPrice: updateCurrentPriceHandler,
-  update_current_market_price: updateCurrentPriceHandler,
 };
 
 export function getTaskHandler(name: string): TaskHandler | undefined {

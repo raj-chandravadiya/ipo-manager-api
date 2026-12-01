@@ -13,6 +13,7 @@ export interface CreateIpoDto {
   listingPercentage?: number | null;
   currentPrice?: number | null;
   currentPercentage?: number | null;
+  currentPriceFetchedAt?: Date | string | null;
   openDate: string; // YYYY-MM-DD
   closeDate: string; // YYYY-MM-DD
   allotmentDate?: string;
@@ -40,6 +41,7 @@ export interface UpdateIpoDto {
   listingPercentage?: number | null;
   currentPrice?: number | null;
   currentPercentage?: number | null;
+  currentPriceFetchedAt?: Date | string | null;
   openDate?: string;
   closeDate?: string;
   allotmentDate?: string;
