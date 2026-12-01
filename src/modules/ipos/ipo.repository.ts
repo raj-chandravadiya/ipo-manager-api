@@ -72,6 +72,8 @@ export class IpoRepository {
         'currentPrice',
         'currentPercentage',
         'currentPriceFetchedAt',
+        'registrar',
+        'registrarUrl',
         'isAllotmentDeclared',
       ],
       include: includeOptions,
@@ -108,6 +110,30 @@ export class IpoRepository {
         },
       ],
       order: [[{ model: IpoSubscriptionDetail, as: 'subscriptionDetails' }, 'id', 'ASC']],
+    });
+  }
+
+  async findByIds(ids: number[]): Promise<Ipo[]> {
+    if (!ids.length) return [];
+    return Ipo.findAll({
+      where: {
+        id: {
+          [Op.in]: ids,
+        },
+      },
+      attributes: [
+        'id',
+        'companyName',
+        'symbol',
+        'statusId',
+        'maxPrice',
+        'lotSize',
+        'listingPrice',
+        'currentPrice',
+        'currentPercentage',
+        'currentPriceFetchedAt',
+      ],
+      include: [{ model: LookupDetail, as: 'status', attributes: ['id', 'code', 'displayName'] }],
     });
   }
 

@@ -31,6 +31,26 @@ export class IpoController {
     }
   }
 
+  async getIpoCurrentPrice(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const id = Number(req.params.id);
+      const result = await ipoService.getIpoCurrentPrice(id);
+      sendSuccess(res, result, 'IPO current market price retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getBatchIpoCurrentPrices(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const ipoIds = Array.isArray(req.body?.ipoIds) ? req.body.ipoIds.map(Number) : [];
+      const result = await ipoService.getBatchIpoCurrentPrices(ipoIds);
+      sendSuccess(res, result, 'Batch IPO current market prices retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async createIpo(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const ipo = await ipoService.createIpo(req.body);

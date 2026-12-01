@@ -32,10 +32,11 @@ export interface CurrentPriceTarget {
 
 interface SiteIpoItem {
   id: number;
-  company_name: string;
-  slug: string;
-  script_code: string | null;
-  current_status: string;
+  name?: string;
+  company_name?: string;
+  slug?: string;
+  script_code?: string | null;
+  current_status?: string;
 }
 
 const inFlightIpoRefreshes = new Map<number, Promise<void>>();
@@ -55,15 +56,19 @@ export function isCurrentPriceStale(
   return now.getTime() - parsedMs > staleMs;
 }
 
+function stripSegmentSuffix(name: string): string {
+  return name.replace(/(?:mainboard|bse\s*sme|nse\s*sme|sme)$/i, '').trim();
+}
+
 function normalizeForMatch(name: string): string {
-  return name
+  return stripSegmentSuffix(name)
     .toLowerCase()
     .replace(/\b(limited|ltd|ipo|india|private|pvt|industries|infra|projects|services)\b/g, '')
     .replace(/[^a-z0-9]/g, '');
 }
 
 function getSearchQuery(name: string): string {
-  return name
+  return stripSegmentSuffix(name)
     .replace(/\b(limited|ltd\.?|ipo)\b/gi, '')
     .replace(/[^a-zA-Z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
@@ -79,7 +84,7 @@ function findMatchInList(
 
   return items.find((item) => {
     const cleanName = cheerio
-      .load(item.company_name || '')
+      .load(item.name || item.company_name || '')
       .text()
       .trim();
     const normItemName = normalizeForMatch(cleanName);
@@ -89,9 +94,9 @@ function findMatchInList(
       if (siteCode && siteCode === dbSymbol) return true;
     }
 
-    if (normDbName === normItemName) return true;
-    if (normDbName.length >= 5 && normItemName.includes(normDbName)) return true;
-    if (normItemName.length >= 5 && normDbName.includes(normItemName)) return true;
+    if (normItemName && normDbName === normItemName) return true;
+    if (normItemName && normDbName.length >= 5 && normItemName.includes(normDbName)) return true;
+    if (normItemName && normItemName.length >= 5 && normDbName.includes(normItemName)) return true;
 
     const slugClean = normalizeForMatch(item.slug || '');
     if (slugClean && (slugClean.includes(normDbName) || normDbName.includes(slugClean))) {
@@ -102,23 +107,35 @@ function findMatchInList(
   });
 }
 
-function fetchYahooMarketQuote(symbol: string): number | null {
+async function fetchYahooMarketQuote(symbol: string): Promise<number | null> {
   const parts = symbol.replace(/^(?:BAKI_|AI_)/i, '').split('_');
   const cleanSymbol = (parts[0] || '').trim().toUpperCase();
   if (!cleanSymbol) return null;
 
-  for (const suffix of ['.NS', '.BO']) {
-    try {
-      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${cleanSymbol}${suffix}?interval=1d`;
-      const res = curlExecSimple(url, [], 4500);
-      const data = JSON.parse(res);
-      const price = data?.chart?.result?.[0]?.meta?.regularMarketPrice;
-      if (price !== undefined && price !== null && Number(price) > 0) {
-        return Number(price);
+  const suffixes = ['.NS', '-SM.NS', '.BO'] as const;
+  const candidates = await Promise.all(
+    suffixes.map(async (suffix) => {
+      try {
+        const url = `https://query1.finance.yahoo.com/v8/finance/chart/${cleanSymbol}${suffix}?interval=1d`;
+        const res = await fetch(url, {
+          headers: { 'User-Agent': 'Mozilla/5.0' },
+          signal: AbortSignal.timeout(4000),
+        });
+        if (!res.ok) return null;
+        const data = (await res.json()) as any;
+        const price = data?.chart?.result?.[0]?.meta?.regularMarketPrice;
+        if (price !== undefined && price !== null && Number(price) > 0) {
+          return Number(price);
+        }
+      } catch {
+        // ignore network/timeout for this suffix
       }
-    } catch {
-      // try next suffix
-    }
+      return null;
+    }),
+  );
+
+  for (const price of candidates) {
+    if (price !== null) return price;
   }
 
   return null;
@@ -253,16 +270,20 @@ async function scrapeLivePriceForIpo(
   if (matched?.id) {
     const detailUrl = `${portal.baseUrl}/view/ipo/${matched.id}/${matched.slug || 'details'}`;
 
-    // 1. Try portal live quote endpoint (works with optional session cookie or referer)
+    // 1. Try portal live quote endpoint (works with optional session cookie or XHR headers)
     try {
       const detailsUrl = `${portal.baseUrl}/view/ipo/getDetails?ipo_id=${matched.id}`;
-      const res = portal.sessionCookie
-        ? curlExecSimple(
-            detailsUrl,
-            ['-b', portal.sessionCookie, '-H', 'X-Requested-With: XMLHttpRequest'],
-            4500,
-          )
-        : curlGet(detailsUrl, portal.cookieFile, detailUrl);
+      const xhrHeaders = [
+        '-b',
+        portal.sessionCookie || portal.cookieFile,
+        '-H',
+        'X-Requested-With: XMLHttpRequest',
+        '-H',
+        'Accept: application/json, text/javascript, */*; q=0.01',
+        '-H',
+        `Referer: ${detailUrl}`,
+      ];
+      const res = curlExecSimple(detailsUrl, xhrHeaders, 4500);
       if (res && res.trim().startsWith('{')) {
         const parsed = JSON.parse(res);
         if (parsed?.ltp && Number(parsed.ltp) > 0) {
@@ -301,7 +322,7 @@ async function scrapeLivePriceForIpo(
   }
 
   for (const sym of candidateSymbols) {
-    const quotePrice = fetchYahooMarketQuote(sym);
+    const quotePrice = await fetchYahooMarketQuote(sym);
     if (quotePrice !== null && quotePrice > 0) {
       return quotePrice;
     }
@@ -390,45 +411,51 @@ export async function refreshIpoCurrentPricesIfStale<T extends CurrentPriceTarge
     const batchPromise = (async () => {
       const cookieFile = path.join(os.tmpdir(), `cmp_ondemand_${Date.now()}.txt`);
       try {
-        let portal: {
+        let portalPromise: Promise<{
           baseUrl: string;
           cookieFile: string;
           signedUrl: string;
           siteItems: SiteIpoItem[];
           sessionCookie?: string;
-        } | null = null;
+        }> | null = null;
 
-        const initPortal = async () => {
-          const { baseUrl, sessionCookie } = await resolveProviderSettings();
-          let signedUrl = '';
-          let siteItems: SiteIpoItem[] = [];
-          try {
-            const homeHtml = curlGet(`${baseUrl}/`, cookieFile);
-            assertSupportedSiteVersion(homeHtml, (msg) => console.warn(msg));
-            const match = homeHtml.match(/url:\s*"([^"]+)"/);
-            if (match?.[1]) {
-              signedUrl = match[1].replace(/\\\//g, '/').replace(/\\u0026/g, '&');
-              const jsonText = curlGet(
-                `${signedUrl}&start=0&length=100&all=true&all_ipos=true`,
-                cookieFile,
-                `${baseUrl}/`,
-              );
-              const parsed = JSON.parse(jsonText);
-              siteItems = parsed.data || [];
-            }
-          } catch (err) {
-            if (err instanceof PortalVersionMismatchError) {
-              console.warn(`[CurrentPrice OnDemand] ${err.message}`);
-            } else {
-              console.warn('[CurrentPrice OnDemand] Portal feed init notice:', err);
-            }
+        const getPortal = () => {
+          if (!portalPromise) {
+            portalPromise = (async () => {
+              const { baseUrl, sessionCookie } = await resolveProviderSettings();
+              let signedUrl = '';
+              let siteItems: SiteIpoItem[] = [];
+              try {
+                const homeHtml = curlGet(`${baseUrl}/`, cookieFile);
+                assertSupportedSiteVersion(homeHtml, (msg) => console.warn(msg));
+                const match = homeHtml.match(/url:\s*"([^"]+)"/);
+                if (match?.[1]) {
+                  signedUrl = match[1].replace(/\\\//g, '/').replace(/\\u0026/g, '&');
+                  const jsonText = curlGet(
+                    `${signedUrl}&start=0&length=100&all=true&all_ipos=true`,
+                    cookieFile,
+                    `${baseUrl}/`,
+                  );
+                  const parsed = JSON.parse(jsonText);
+                  siteItems = parsed.data || [];
+                }
+              } catch (err) {
+                if (err instanceof PortalVersionMismatchError) {
+                  console.warn(`[CurrentPrice OnDemand] ${err.message}`);
+                } else {
+                  console.warn('[CurrentPrice OnDemand] Portal feed init notice:', err);
+                }
+              }
+              return { baseUrl, cookieFile, signedUrl, siteItems, sessionCookie };
+            })();
           }
-          return { baseUrl, cookieFile, signedUrl, siteItems, sessionCookie };
+          return portalPromise;
         };
 
-        for (const { ipoId, group } of staleEntries) {
+        const processEntry = async (entry: { ipoId: number; group: T[] }) => {
+          const { ipoId, group } = entry;
           const representative = group[0];
-          if (!representative) continue;
+          if (!representative) return;
 
           const fetchedAt = new Date();
           let scrapedPrice: number | null = null;
@@ -437,10 +464,14 @@ export async function refreshIpoCurrentPricesIfStale<T extends CurrentPriceTarge
             if (options.fetcher) {
               scrapedPrice = await options.fetcher(representative);
             } else {
-              if (!portal) {
-                portal = await initPortal();
+              // Fast non-blocking Yahoo lookup first for NSE/NSE-SME/BSE symbols
+              if (representative.symbol) {
+                scrapedPrice = await fetchYahooMarketQuote(representative.symbol);
               }
-              scrapedPrice = await scrapeLivePriceForIpo(representative, portal);
+              if (scrapedPrice === null) {
+                const portal = await getPortal();
+                scrapedPrice = await scrapeLivePriceForIpo(representative, portal);
+              }
             }
           } catch (err) {
             console.warn(`[CurrentPrice OnDemand] Failed fetching CMP for IPO ${ipoId}:`, err);
@@ -486,7 +517,19 @@ export async function refreshIpoCurrentPricesIfStale<T extends CurrentPriceTarge
               currentPriceFetchedAt: fetchedAt,
             });
           }
-        }
+        };
+
+        const queue = [...staleEntries];
+        const concurrency = Math.min(6, queue.length);
+        await Promise.all(
+          Array.from({ length: concurrency }, async () => {
+            while (queue.length > 0) {
+              const next = queue.shift();
+              if (!next) break;
+              await processEntry(next);
+            }
+          }),
+        );
       } finally {
         if (fs.existsSync(cookieFile)) {
           try {

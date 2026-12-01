@@ -1,3 +1,4 @@
+import { Op } from "sequelize";
 import { AppError } from "../../common/errors/app-error.js";
 import { IpoApplication } from "../applications/application.model.js";
 import { DematAccount } from "../demat-accounts/demat-account.model.js";
@@ -150,7 +151,10 @@ export class AllotmentService {
 		const existingApp = await IpoApplication.findOne({
 			where: {
 				ipoId,
-				"$dematAccount.pan_number$": pan,
+				[Op.or]: [
+					{ panNumber: pan },
+					{ "$dematAccount.pan_number$": pan },
+				],
 			},
 			include: [
 				{ model: DematAccount, as: "dematAccount" },
@@ -160,10 +164,10 @@ export class AllotmentService {
 
 		if (
 			existingApp?.status?.code &&
-			(existingApp.status.code === "ALLOTMENT" ||
-				existingApp.status.code === "ALLOTTED" ||
+			(existingApp.status.code === "ALLOTTED" ||
 				existingApp.status.code === "NOT_ALLOTTED" ||
-				existingApp.status.code === "PARTIALLY_ALLOTTED")
+				existingApp.status.code === "PARTIALLY_ALLOTTED" ||
+				(existingApp.sharesAllotted || 0) > 0)
 		) {
 			const status =
 				(existingApp.sharesAllotted || 0) > 0 ? "ALLOTTED" : "NOT_ALLOTTED";
@@ -374,7 +378,7 @@ export class AllotmentService {
 			);
 		}
 
-		const pan = app.dematAccount?.panNumber;
+		const pan = (app.panNumber || app.dematAccount?.panNumber || "").trim().toUpperCase();
 		if (!pan) {
 			throw AppError.badRequest(
 				"Could not determine PAN for this application. Ensure Demat Account has a valid PAN.",
@@ -394,22 +398,27 @@ export class AllotmentService {
 		sharesAllotted: number,
 		_sharesApplied?: number,
 	): Promise<void> {
-		const statusId = await lookupService.getDetailId(
-			"APPLICATION_STATUS",
-			"ALLOTMENT",
-		);
 		const allottedAmount = Number((sharesAllotted * ipo.maxPrice).toFixed(2));
 		const refundAmount = Math.max(
 			0,
 			Number((app.appliedAmount - allottedAmount).toFixed(2)),
 		);
 
-		await app.update({
+		const updatePayload: Partial<IpoApplication> = {
 			sharesAllotted,
 			allottedAmount,
 			refundAmount,
-			statusId,
-		});
+		};
+
+		const currentCode = app.status?.code;
+		if (!currentCode || currentCode === "PENDING") {
+			updatePayload.statusId = await lookupService.getDetailId(
+				"APPLICATION_STATUS",
+				"ALLOTMENT",
+			);
+		}
+
+		await app.update(updatePayload);
 	}
 }
 

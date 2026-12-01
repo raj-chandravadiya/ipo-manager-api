@@ -102,3 +102,18 @@ export const ipoIdParamValidator = celebrate({
     }),
   }),
 });
+
+export const batchCurrentPricesValidator = celebrate({
+  [Segments.BODY]: Joi.object({
+    ipoIds: Joi.array()
+      .items(Joi.number().integer().positive())
+      .min(1)
+      .max(100)
+      .required()
+      .messages({
+        'any.required': 'ipoIds array is required',
+        'array.min': 'At least one IPO ID must be provided',
+        'array.max': 'Cannot request more than 100 IPO IDs at once',
+      }),
+  }),
+});

@@ -89,18 +89,17 @@ export class ConfigurationService {
   }
 
   /**
-   * Resolves registrar portal name and portal link strictly from configurations table.
-   * Matches by registrar name, keyword, or reference code.
+   * Matches a registrar name/URL/code against an already-loaded portal list.
    */
-  async resolveRegistrarFromConfig(
-    registrarNameOrCode?: string | null,
-  ): Promise<{ name: string; url: string | null } | null> {
+  matchRegistrarFromPortals(
+    registrarNameOrCode: string | null | undefined,
+    portals: RegistrarPortalConfig[],
+  ): { name: string; url: string | null } | null {
     if (!registrarNameOrCode || !registrarNameOrCode.trim()) {
       return null;
     }
 
     const query = registrarNameOrCode.trim().toLowerCase();
-    const portals = await this.getRegistrarPortals();
 
     // 1. Exact match by reference code (e.g. REGISTRAR_KFINTECH or KFINTECH)
     const exactCode = portals.find(
@@ -190,6 +189,21 @@ export class ConfigurationService {
 
     // 5. Default fallback if not matched in configuration
     return { name: registrarNameOrCode.trim(), url: null };
+  }
+
+  /**
+   * Resolves registrar portal name and portal link strictly from configurations table.
+   * Matches by registrar name, keyword, or reference code.
+   */
+  async resolveRegistrarFromConfig(
+    registrarNameOrCode?: string | null,
+  ): Promise<{ name: string; url: string | null } | null> {
+    if (!registrarNameOrCode || !registrarNameOrCode.trim()) {
+      return null;
+    }
+
+    const portals = await this.getRegistrarPortals();
+    return this.matchRegistrarFromPortals(registrarNameOrCode, portals);
   }
 }
 

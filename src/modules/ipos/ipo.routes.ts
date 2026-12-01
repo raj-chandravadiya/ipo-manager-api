@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticateJwt, requireRole } from '../../common/middlewares/auth.middleware.js';
 import { ipoController } from './ipo.controller.js';
 import {
+  batchCurrentPricesValidator,
   createIpoValidator,
   ipoIdParamValidator,
   listIposQueryValidator,
@@ -15,8 +16,16 @@ publicRouter.get('/', listIposQueryValidator, (req, res, next) => {
   ipoController.getIpos(req, res, next);
 });
 
+publicRouter.post('/current-prices', batchCurrentPricesValidator, (req, res, next) => {
+  ipoController.getBatchIpoCurrentPrices(req, res, next);
+});
+
 publicRouter.get('/:id', ipoIdParamValidator, (req, res, next) => {
   ipoController.getIpoById(req, res, next);
+});
+
+publicRouter.get('/:id/current-price', ipoIdParamValidator, (req, res, next) => {
+  ipoController.getIpoCurrentPrice(req, res, next);
 });
 
 export const ipoRoutes = publicRouter;

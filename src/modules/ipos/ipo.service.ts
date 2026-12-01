@@ -13,10 +13,169 @@ export class IpoService {
     this.ipoRepo = ipoRepo;
   }
 
+  /**
+   * Computes current market return metrics from an IPO's prices and lot size.
+   */
+  private computeCurrentPriceMetrics(params: {
+    currentPrice: number | null;
+    maxPrice: number;
+    lotSize: number;
+    listingPrice: number | null;
+    listingGainPrice: number | null;
+  }) {
+    const { currentPrice, maxPrice, lotSize, listingPrice, listingGainPrice } = params;
+
+    const currentGainFromIssuePrice =
+      currentPrice !== null ? Number((currentPrice - maxPrice).toFixed(2)) : null;
+
+    const currentGainFromIssuePercentage =
+      currentPrice !== null && maxPrice > 0
+        ? Number((((currentPrice - maxPrice) / maxPrice) * 100).toFixed(2))
+        : null;
+
+    const netReturnPerLot =
+      currentPrice !== null
+        ? Number(((currentPrice - maxPrice) * lotSize).toFixed(2))
+        : listingGainPrice !== null
+          ? Number((listingGainPrice * lotSize).toFixed(2))
+          : null;
+
+    const isProfit =
+      currentPrice !== null
+        ? currentPrice >= maxPrice
+        : listingPrice !== null
+          ? listingPrice >= maxPrice
+          : true;
+
+    return {
+      currentGainFromIssuePrice,
+      currentGainFromIssuePercentage,
+      netReturnPerLot,
+      isProfit,
+    };
+  }
+
   async getIpos(options: IpoFilterOptions = {}) {
     const result = await this.ipoRepo.findAll(options);
-    await refreshIpoCurrentPricesIfStale(result.ipos);
+    if (result.ipos.length > 0) {
+      const portals = await configurationService.getRegistrarPortals();
+      for (const ipo of result.ipos) {
+        if (ipo.registrar || ipo.registrarUrl) {
+          const matched = configurationService.matchRegistrarFromPortals(
+            ipo.registrar || ipo.registrarUrl,
+            portals,
+          );
+          if (matched) {
+            ipo.setDataValue('registrar', matched.name);
+            ipo.setDataValue('registrarUrl', matched.url || ipo.registrarUrl || null);
+          }
+        }
+      }
+    }
     return result;
+  }
+
+  /**
+   * Builds normalized CMP & return metrics snapshot for an IPO model/plain object.
+   */
+  private buildCurrentPriceSnapshot(ipo: Ipo): {
+    id: number;
+    currentPrice: number | null;
+    currentPercentage: number | null;
+    currentPriceFetchedAt: Date | string | null;
+    currentGainFromIssuePrice: number | null;
+    currentGainFromIssuePercentage: number | null;
+    netReturnPerLot: number | null;
+    isProfit: boolean;
+  } {
+    const plain =
+      typeof (ipo as any).get === 'function' ? (ipo as any).get({ plain: true }) : (ipo as any);
+
+    const maxPrice = Number(plain.maxPrice || 0);
+    const lotSize = Number(plain.lotSize || 1);
+    const listingPrice =
+      plain.listingPrice !== null && plain.listingPrice !== undefined
+        ? Number(plain.listingPrice)
+        : null;
+    const currentPrice =
+      plain.currentPrice !== null && plain.currentPrice !== undefined
+        ? Number(plain.currentPrice)
+        : null;
+    const currentPercentage =
+      plain.currentPercentage !== null && plain.currentPercentage !== undefined
+        ? Number(plain.currentPercentage)
+        : null;
+    const listingGainPrice =
+      listingPrice !== null ? Number((listingPrice - maxPrice).toFixed(2)) : null;
+
+    const metrics = this.computeCurrentPriceMetrics({
+      currentPrice,
+      maxPrice,
+      lotSize,
+      listingPrice,
+      listingGainPrice,
+    });
+
+    return {
+      id: Number(ipo.id),
+      currentPrice,
+      currentPercentage,
+      currentPriceFetchedAt: plain.currentPriceFetchedAt || null,
+      ...metrics,
+    };
+  }
+
+  async getIpoCurrentPrice(id: number): Promise<{
+    id: number;
+    currentPrice: number | null;
+    currentPercentage: number | null;
+    currentPriceFetchedAt: Date | string | null;
+    currentGainFromIssuePrice: number | null;
+    currentGainFromIssuePercentage: number | null;
+    netReturnPerLot: number | null;
+    isProfit: boolean;
+  }> {
+    const ipo = await this.ipoRepo.findById(id);
+    if (!ipo) {
+      throw AppError.notFound(`IPO with ID '${id}' not found`);
+    }
+
+    await refreshIpoCurrentPricesIfStale([ipo]);
+    return this.buildCurrentPriceSnapshot(ipo);
+  }
+
+  async getBatchIpoCurrentPrices(ipoIds: number[]): Promise<{
+    items: Array<{
+      id: number;
+      currentPrice: number | null;
+      currentPercentage: number | null;
+      currentPriceFetchedAt: Date | string | null;
+      currentGainFromIssuePrice: number | null;
+      currentGainFromIssuePercentage: number | null;
+      netReturnPerLot: number | null;
+      isProfit: boolean;
+    }>;
+  }> {
+    const uniqueIds = Array.from(
+      new Set(ipoIds.map(Number).filter((id) => Number.isInteger(id) && id > 0)),
+    );
+    if (uniqueIds.length === 0) {
+      return { items: [] };
+    }
+
+    const ipos = await this.ipoRepo.findByIds(uniqueIds);
+    await refreshIpoCurrentPricesIfStale(ipos);
+
+    const byId = new Map<number, ReturnType<IpoService['buildCurrentPriceSnapshot']>>();
+    for (const ipo of ipos) {
+      byId.set(Number(ipo.id), this.buildCurrentPriceSnapshot(ipo));
+    }
+
+    const items = uniqueIds
+      .map((id) => byId.get(id))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+    return { items };
   }
 
   async getIpoById(id: number): Promise<any> {
@@ -24,8 +183,6 @@ export class IpoService {
     if (!ipo) {
       throw AppError.notFound(`IPO with ID '${id}' not found`);
     }
-
-    await refreshIpoCurrentPricesIfStale([ipo]);
 
     const plain =
       typeof (ipo as any).get === 'function'
@@ -77,27 +234,18 @@ export class IpoService {
         ? Number(plain.listingPercentage)
         : null;
 
-    const currentGainFromIssuePrice =
-      currentPrice !== null ? Number((currentPrice - maxPrice).toFixed(2)) : null;
-
-    const currentGainFromIssuePercentage =
-      currentPrice !== null && maxPrice > 0
-        ? Number((((currentPrice - maxPrice) / maxPrice) * 100).toFixed(2))
-        : null;
-
-    const netReturnPerLot =
-      currentPrice !== null
-        ? Number(((currentPrice - maxPrice) * lotSize).toFixed(2))
-        : listingGainPrice !== null
-        ? Number((listingGainPrice * lotSize).toFixed(2))
-        : null;
-
-    const isProfit =
-      currentPrice !== null
-        ? currentPrice >= maxPrice
-        : listingPrice !== null
-        ? listingPrice >= maxPrice
-        : true;
+    const {
+      currentGainFromIssuePrice,
+      currentGainFromIssuePercentage,
+      netReturnPerLot,
+      isProfit,
+    } = this.computeCurrentPriceMetrics({
+      currentPrice,
+      maxPrice,
+      lotSize,
+      listingPrice,
+      listingGainPrice,
+    });
 
     // Standardized Category Display Names per user requirement
     const formatCategoryName = (code?: string, originalName?: string): string => {
