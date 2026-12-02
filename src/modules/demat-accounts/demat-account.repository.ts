@@ -1,5 +1,6 @@
-import { QueryTypes, type Transaction } from 'sequelize';
+import { Op, QueryTypes, type Transaction } from 'sequelize';
 import { sequelize } from '../../config/database.js';
+import { AllotmentCheck } from '../allotment/allotment-check.model.js';
 import { IpoApplication } from '../applications/application.model.js';
 import { FundingSource } from '../funding-sources/funding-source.model.js';
 import { Ipo } from '../ipos/ipo.model.js';
@@ -247,13 +248,42 @@ export class DematAccountRepository {
         order: [['createdAt', 'DESC']],
       });
 
-      if (!apps || !Array.isArray(apps)) return [];
+      if (!apps || !Array.isArray(apps) || apps.length === 0) return [];
+
+      const appIds = [...new Set(apps.map((a: any) => Number(a.id)).filter(Boolean))];
+      const checks =
+        appIds.length > 0
+          ? await AllotmentCheck.findAll({
+              where: { applicationId: { [Op.in]: appIds } },
+            })
+          : [];
+      const checkMap = new Map<number, AllotmentCheck>();
+      for (const c of checks) {
+        checkMap.set(Number(c.applicationId), c);
+      }
 
       return apps.map((app: any) => {
         const plain = typeof app.get === 'function' ? app.get({ plain: true }) : app;
+        const matchedCheck = checkMap.get(Number(plain.id));
+
         const statusCode = plain.status?.code || 'PENDING';
         let allotmentStatus = plain.status?.displayName || 'Pending';
-        if (statusCode === 'ALLOTMENT') {
+        let allotmentStatusCode = statusCode;
+        if (matchedCheck) {
+          if (matchedCheck.status === 'ALLOTTED') {
+            allotmentStatus = `Allotted (${matchedCheck.sharesAllotted || plain.sharesAllotted || 0} sh)`;
+            allotmentStatusCode = 'ALLOTTED';
+          } else if (matchedCheck.status === 'NOT_ALLOTTED') {
+            allotmentStatus = 'Not allotted';
+            allotmentStatusCode = 'NOT_ALLOTTED';
+          } else if (matchedCheck.status === 'NOT_FOUND') {
+            allotmentStatus = 'Not found';
+            allotmentStatusCode = 'NOT_FOUND';
+          } else if (matchedCheck.status === 'NOT_AVAILABLE') {
+            allotmentStatus = 'Not available';
+            allotmentStatusCode = 'NOT_AVAILABLE';
+          }
+        } else if (statusCode === 'ALLOTMENT') {
           allotmentStatus =
             (plain.sharesAllotted || 0) > 0
               ? `Allotted (${plain.sharesAllotted} sh)`
@@ -277,7 +307,23 @@ export class DematAccountRepository {
           sharesApplied: Number(plain.sharesApplied || 0),
           sharesAllotted: Number(plain.sharesAllotted || 0),
           allotmentStatus,
-          allotmentStatusCode: statusCode,
+          allotmentStatusCode,
+          allotmentCheck: matchedCheck
+            ? {
+                id: Number(matchedCheck.id),
+                applicationId: Number(matchedCheck.applicationId),
+                panNumber: matchedCheck.panNumber,
+                applicantName: matchedCheck.applicantName ?? null,
+                applicationNumber: matchedCheck.applicationNumber ?? null,
+                sharesApplied: Number(matchedCheck.sharesApplied ?? 0),
+                sharesAllotted: Number(matchedCheck.sharesAllotted ?? 0),
+                status: matchedCheck.status,
+                source: matchedCheck.source,
+                checkedAt: matchedCheck.checkedAt
+                  ? new Date(matchedCheck.checkedAt).toISOString()
+                  : null,
+              }
+            : null,
           ipoStatus: plain.ipo?.status?.displayName || plain.ipo?.status?.code || 'Active',
           ipoStatusCode: plain.ipo?.status?.code || 'OPEN',
           createdAt: plain.createdAt,

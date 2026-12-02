@@ -8,26 +8,26 @@ import {
   type NonAttribute,
 } from 'sequelize';
 import { sequelize } from '../../config/database.js';
-import { Ipo } from '../ipos/ipo.model.js';
+import { IpoApplication } from '../applications/application.model.js';
 
 export class AllotmentCheck extends Model<
   InferAttributes<AllotmentCheck>,
   InferCreationAttributes<AllotmentCheck>
 > {
   declare id: CreationOptional<number>;
-  declare ipoId: ForeignKey<number>;
+  declare applicationId: ForeignKey<number>;
   declare panNumber: string;
   declare applicantName: CreationOptional<string | null>;
   declare applicationNumber: CreationOptional<string | null>;
   declare sharesApplied: CreationOptional<number>;
   declare sharesAllotted: CreationOptional<number>;
-  declare status: string; // 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_FOUND'
-  declare source: CreationOptional<string>; // 'REGISTRAR' | 'APPLICATION_DB'
+  declare status: string; // 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_FOUND' | 'NOT_AVAILABLE'
+  declare source: CreationOptional<string>;
   declare checkedAt: CreationOptional<Date>;
   declare createdAt: CreationOptional<Date>;
   declare updatedAt: CreationOptional<Date>;
 
-  declare ipo?: NonAttribute<Ipo>;
+  declare application?: NonAttribute<IpoApplication>;
 }
 
 AllotmentCheck.init(
@@ -38,12 +38,13 @@ AllotmentCheck.init(
       autoIncrementIdentity: true,
       primaryKey: true,
     },
-    ipoId: {
+    applicationId: {
       type: DataTypes.BIGINT,
       allowNull: false,
-      field: 'ipo_id',
+      unique: true,
+      field: 'application_id',
       references: {
-        model: 'ipos',
+        model: 'ipo_applications',
         key: 'id',
       },
       onDelete: 'CASCADE',
@@ -107,12 +108,12 @@ AllotmentCheck.init(
   },
 );
 
-AllotmentCheck.belongsTo(Ipo, {
-  as: 'ipo',
-  foreignKey: 'ipo_id',
+AllotmentCheck.belongsTo(IpoApplication, {
+  as: 'application',
+  foreignKey: 'application_id',
 });
 
-Ipo.hasMany(AllotmentCheck, {
-  as: 'allotmentChecks',
-  foreignKey: 'ipo_id',
+IpoApplication.hasOne(AllotmentCheck, {
+  as: 'allotmentCheck',
+  foreignKey: 'application_id',
 });

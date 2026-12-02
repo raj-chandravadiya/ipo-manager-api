@@ -1,6 +1,7 @@
-import type { Transaction } from 'sequelize';
+import { Op, type Transaction } from 'sequelize';
 import { AppError } from '../../common/errors/app-error.js';
 import { sequelize } from '../../config/database.js';
+import { AllotmentCheck } from '../allotment/allotment-check.model.js';
 import { DematAccountRepository } from '../demat-accounts/demat-account.repository.js';
 import { FundingSourceRepository } from '../funding-sources/funding-source.repository.js';
 import { IpoRepository } from '../ipos/ipo.repository.js';
@@ -281,6 +282,45 @@ export class ApplicationService {
     }
   }
 
+  private async attachAllotmentChecks(apps: any[]): Promise<any[]> {
+    if (apps.length === 0) return apps;
+
+    const appIds = [...new Set(apps.map((app) => Number(app.id)).filter(Boolean))];
+    if (appIds.length === 0) {
+      return apps.map((app) => ({ ...app, allotmentCheck: null }));
+    }
+
+    const checks = await AllotmentCheck.findAll({
+      where: { applicationId: { [Op.in]: appIds } },
+    });
+
+    const checkMap = new Map<number, AllotmentCheck>();
+    for (const check of checks) {
+      checkMap.set(Number(check.applicationId), check);
+    }
+
+    return apps.map((app) => {
+      const matched = checkMap.get(Number(app.id));
+      return {
+        ...app,
+        allotmentCheck: matched
+          ? {
+              id: Number(matched.id),
+              applicationId: Number(matched.applicationId),
+              panNumber: matched.panNumber,
+              applicantName: matched.applicantName ?? null,
+              applicationNumber: matched.applicationNumber ?? null,
+              sharesApplied: Number(matched.sharesApplied ?? 0),
+              sharesAllotted: Number(matched.sharesAllotted ?? 0),
+              status: matched.status,
+              source: matched.source,
+              checkedAt: matched.checkedAt ? new Date(matched.checkedAt).toISOString() : null,
+            }
+          : null,
+      };
+    });
+  }
+
   async getApplications(
     userId: number,
     options: ApplicationFilterOptions = {},
@@ -304,7 +344,7 @@ export class ApplicationService {
       };
     });
     return {
-      applications: enriched,
+      applications: await this.attachAllotmentChecks(enriched),
       total: count,
       page,
       totalPages: Math.ceil(count / limit),
@@ -324,11 +364,13 @@ export class ApplicationService {
           ? Number(appJson.ipo.lotSize * appJson.ipo.maxPrice)
           : 0;
     }
-    return {
+    const enriched = {
       ...appJson,
       referenceNumber: `APP-${String(app.id).padStart(4, '0')}`,
       ...financials,
     };
+    const [withCheck] = await this.attachAllotmentChecks([enriched]);
+    return withCheck;
   }
 
   async createApplication(userId: number, dto: CreateApplicationDto): Promise<IpoApplication> {

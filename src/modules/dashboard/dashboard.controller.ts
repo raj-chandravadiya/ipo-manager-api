@@ -4,6 +4,64 @@ import { sendSuccess } from '../../common/utils/api-response.js';
 import { dashboardService } from './dashboard.service.js';
 
 export class DashboardController {
+  async getNetRealizedProfit(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      if (!req.user) throw AppError.unauthorized();
+      const data = await dashboardService.getNetRealizedProfit(req.user.id);
+      sendSuccess(res, data, 'Net realized profit retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getCapitalAllocation(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      if (!req.user) throw AppError.unauthorized();
+      const data = await dashboardService.getCapitalAllocation(req.user.id);
+      sendSuccess(res, data, 'Capital allocation retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getReturnWaterfall(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      if (!req.user) throw AppError.unauthorized();
+      const data = await dashboardService.getReturnWaterfall(req.user.id);
+      sendSuccess(res, data, 'Return waterfall retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getApplicationStatusBreakdown(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    try {
+      if (!req.user) throw AppError.unauthorized();
+      const data = await dashboardService.getApplicationStatusBreakdown(req.user.id);
+      sendSuccess(res, data, 'Application status breakdown retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getRecentApplications(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      if (!req.user) throw AppError.unauthorized();
+      const limitParam = req.query.limit ? Number(req.query.limit) : 5;
+      const data = await dashboardService.getRecentApplications(
+        req.user.id,
+        Number.isFinite(limitParam) ? limitParam : 5,
+      );
+      sendSuccess(res, data, 'Recent applications retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async getPortfolioSummary(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       if (!req.user) throw AppError.unauthorized();

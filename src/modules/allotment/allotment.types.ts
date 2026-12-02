@@ -1,21 +1,36 @@
 export interface CheckPanAllotmentDto {
   ipoId: number;
   pan: string;
+  force?: boolean;
 }
 
+export interface CheckApplicationAllotmentDto {
+  applicationNumber: string | number;
+  force?: boolean;
+}
+
+export type AllotmentCheckResultStatus =
+  | 'ALLOTTED'
+  | 'NOT_ALLOTTED'
+  | 'NOT_AVAILABLE'
+  | 'NOT_FOUND'
+  | 'NOT_DECLARED';
+
 export interface AllotmentCheckResponse {
+  applicationId?: number | null;
   ipoId: number;
   ipoName: string;
   pan: string;
   registrar: string | null;
+  registrarUrl?: string | null;
   isAllotmentDeclared: boolean;
-  status: 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_FOUND' | 'NOT_DECLARED';
+  status: AllotmentCheckResultStatus;
   sharesApplied: number;
   sharesAllotted: number;
   applicantName?: string | null;
   applicationNumber?: string | null;
   dpidClientId?: string | null;
-  source: 'DATABASE_CACHE' | 'DATABASE_APPLICATION' | 'REGISTRAR';
+  source: string;
   checkedAt: string;
   message?: string;
 }

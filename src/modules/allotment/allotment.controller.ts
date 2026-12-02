@@ -17,18 +17,45 @@ export class AllotmentController {
    * Checks the database first; fetches from registrar if not resolved yet.
    */
   async checkPanAllotment(req: Request, res: Response): Promise<void> {
-    const { ipoId, pan } = req.body as { ipoId: number; pan: string };
-    const result = await allotmentService.checkPanAllotment(Number(ipoId), pan);
+    const { ipoId, pan, force } = req.body as { ipoId: number; pan: string; force?: boolean };
+    const result = await allotmentService.checkPanAllotment(Number(ipoId), pan, { force });
     sendSuccess(res, result, result.message || 'Allotment status retrieved successfully');
   }
 
   /**
-   * Checks allotment for an authenticated user's specific application.
+   * Checks allotment for an authenticated user's specific application by ID or reference number.
    */
   async checkApplicationAllotment(req: Request, res: Response): Promise<void> {
-    const applicationId = Number(req.params.id);
+    const applicationNumber = String(req.params.id);
+    const force =
+      req.body?.force === true || req.query?.force === 'true' || req.query?.force === '1';
     const userId = req.user?.role === 'ADMIN' ? undefined : req.user?.id;
-    const result = await allotmentService.checkApplicationAllotment(applicationId, userId);
+    const result = await allotmentService.checkAllotmentByApplicationNumber(
+      applicationNumber,
+      userId,
+      { force },
+    );
+    sendSuccess(
+      res,
+      result,
+      result.message || 'Application allotment status retrieved successfully',
+    );
+  }
+
+  /**
+   * Checks allotment status by application number passed in request body.
+   */
+  async checkByApplicationNumber(req: Request, res: Response): Promise<void> {
+    const { applicationNumber, force } = req.body as {
+      applicationNumber: string | number;
+      force?: boolean;
+    };
+    const userId = req.user?.role === 'ADMIN' ? undefined : req.user?.id;
+    const result = await allotmentService.checkAllotmentByApplicationNumber(
+      applicationNumber,
+      userId,
+      { force },
+    );
     sendSuccess(
       res,
       result,

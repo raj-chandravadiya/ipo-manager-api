@@ -3,6 +3,7 @@ import { authenticateJwt, requireRole } from '../../common/middlewares/auth.midd
 import { allotmentController } from './allotment.controller.js';
 import {
   checkApplicationAllotmentValidator,
+  checkByApplicationNumberValidator,
   checkIpoDeclarationValidator,
   checkPanAllotmentValidator,
 } from './allotment.validator.js';
@@ -17,6 +18,20 @@ export const allotmentRoutes = Router();
 allotmentRoutes.post('/check', authenticateJwt, checkPanAllotmentValidator, (req, res, next) => {
   allotmentController.checkPanAllotment(req, res).catch(next);
 });
+
+/**
+ * @route   POST /api/v1/allotment/check-application
+ * @desc    Checks allotment status by application number/ID (DB first, then linked registrar URL)
+ * @access  Authenticated (Application owner or Admin)
+ */
+allotmentRoutes.post(
+  '/check-application',
+  authenticateJwt,
+  checkByApplicationNumberValidator,
+  (req, res, next) => {
+    allotmentController.checkByApplicationNumber(req, res).catch(next);
+  },
+);
 
 /**
  * @route   POST /api/v1/allotment/ipos/:id/check-declared
@@ -35,7 +50,7 @@ allotmentRoutes.post(
 
 /**
  * @route   POST /api/v1/allotment/applications/:id/check
- * @desc    Checks allotment for a specific user application by ID
+ * @desc    Checks allotment for a specific user application by ID or application number (e.g. APP-0014)
  * @access  Authenticated (Application owner or Admin)
  */
 allotmentRoutes.post(

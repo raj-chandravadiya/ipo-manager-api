@@ -181,7 +181,7 @@ COMMENT ON COLUMN ipo_applications.commission_rate IS 'Application-specific comm
 
 CREATE TABLE IF NOT EXISTS allotment_checks (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    ipo_id BIGINT NOT NULL REFERENCES ipos(id) ON DELETE CASCADE,
+    application_id BIGINT NOT NULL REFERENCES ipo_applications(id) ON DELETE CASCADE,
     pan_number VARCHAR(10) NOT NULL,
     applicant_name VARCHAR(150),
     application_number VARCHAR(50),
@@ -192,10 +192,10 @@ CREATE TABLE IF NOT EXISTS allotment_checks (
     checked_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT uq_allotment_check_ipo_pan UNIQUE(ipo_id, pan_number)
+    CONSTRAINT uq_allotment_check_application UNIQUE(application_id)
 );
 
-COMMENT ON TABLE allotment_checks IS 'Cache of PAN-level IPO allotment verification lookups from registrars or internal applications.';
+COMMENT ON TABLE allotment_checks IS 'Cache of application-level IPO allotment verification lookups from registrars.';
 
 CREATE TABLE IF NOT EXISTS configurations (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -276,7 +276,7 @@ CREATE INDEX IF NOT EXISTS idx_ipo_applications_user_funding ON ipo_applications
 CREATE INDEX IF NOT EXISTS idx_ipo_applications_user_created ON ipo_applications (user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_ipos_status_dates ON ipos (status_id, open_date DESC);
 CREATE INDEX IF NOT EXISTS idx_ipos_allotment_date_declared ON ipos (allotment_date, is_allotment_declared);
-CREATE INDEX IF NOT EXISTS idx_allotment_checks_ipo_pan ON allotment_checks (ipo_id, pan_number);
+CREATE INDEX IF NOT EXISTS idx_allotment_checks_application_id ON allotment_checks (application_id);
 CREATE INDEX IF NOT EXISTS idx_demat_accounts_user ON demat_accounts (user_id);
 CREATE INDEX IF NOT EXISTS idx_funding_sources_user ON funding_sources (user_id);
 CREATE INDEX IF NOT EXISTS idx_schedulers_is_active ON schedulers (is_active);

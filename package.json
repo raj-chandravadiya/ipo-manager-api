@@ -11,7 +11,8 @@
     "lint:fix": "biome check --write src",
     "format": "biome format --write src",
     "fetch:all-ipos": "tsx src/scripts/fetch-all-ipos.ts",
-    "correct:ipo-dates": "tsx src/scripts/correct-ipo-dates.ts"
+    "correct:ipo-dates": "tsx src/scripts/correct-ipo-dates.ts",
+    "test:allotment": "tsx src/scripts/test-allotment.ts"
   },
   "keywords": [
     "ipo",
