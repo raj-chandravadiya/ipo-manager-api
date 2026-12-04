@@ -20,6 +20,7 @@ import {
 	assertSupportedSiteVersion,
 	curlExecSimple,
 	curlGet,
+	curlGetWithStatus,
 	PORTAL_FEED_COLUMNS,
 	safeCurlGet,
 	safeFetchHtmlWithRetry,
@@ -672,7 +673,12 @@ async function run() {
 		const baseUrl = SITE_URL.replace(/\/+$/, "");
 		console.log(`\n[3/4] Connecting to portal at ${baseUrl}...`);
 
-		let homeHtml = curlGet(baseUrl, cookieFile);
+		const { statusCode, body: homeHtml } = curlGetWithStatus(baseUrl, cookieFile);
+		if (statusCode === 0 || statusCode >= 400) {
+			console.warn(
+				`[Portal HTTP] Received HTTP ${statusCode} from ${baseUrl} (${homeHtml.length} bytes)`,
+			);
+		}
 		const releaseInfo = assertSupportedSiteVersion(homeHtml, console.log, {
 			force: forceVersion,
 		});

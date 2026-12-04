@@ -225,10 +225,37 @@ export function assertSupportedSiteVersion(
 	options?: { force?: boolean; expectedVersion?: string },
 ): SiteReleaseInfo {
 	const expected = options?.expectedVersion || SUPPORTED_SITE_RELEASE_VERSION;
-	const releaseInfo = detectSiteReleaseInfo(homeHtml);
+	const trimmedHtml = (homeHtml || "").trim();
+
+	if (!trimmedHtml) {
+		throw new Error(
+			"Empty response received from IPO Premium portal. Check server outbound connectivity or portal availability.",
+		);
+	}
+
+	const titleMatch = trimmedHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+	const pageTitle = titleMatch?.[1]?.replace(/\s+/g, " ").trim() || "";
+
+	if (
+		/Just a moment|Attention Required|cf-challenge|challenge-platform/i.test(
+			trimmedHtml,
+		)
+	) {
+		throw new Error(
+			`Portal access blocked by anti-bot challenge (title: "${pageTitle || "Cloudflare challenge"}"). Run from an allowed network/IP or wait before retrying.`,
+		);
+	}
+
+	if (/Too Many Requests/i.test(pageTitle)) {
+		throw new Error(
+			`Portal rate-limited this IP (HTTP 429: "${pageTitle}"). Wait before retrying.`,
+		);
+	}
+
+	const releaseInfo = detectSiteReleaseInfo(trimmedHtml);
 
 	log(
-		`[Portal Version] Detected: ${releaseInfo.releaseVersion || "UNKNOWN"} (Expected: ${expected}, Mode: ${releaseInfo.isUnlistedPriceMode ? "Unlisted Price" : "Legacy GMP"})`,
+		`[Portal Version] Detected: ${releaseInfo.releaseVersion || "UNKNOWN"} (Expected: ${expected}, Mode: ${releaseInfo.isUnlistedPriceMode ? "Unlisted Price" : "Legacy GMP"}${pageTitle && !releaseInfo.releaseVersion ? `, Title: "${pageTitle}"` : ""})`,
 	);
 
 	if (releaseInfo.releaseVersion !== expected) {
