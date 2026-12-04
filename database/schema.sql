@@ -1,8 +1,4 @@
--- ====================================================================
--- Database Schema Definitions
--- File: database/schema.sql
--- ====================================================================
-
+-- Table: lookups
 CREATE TABLE IF NOT EXISTS lookups (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     code VARCHAR(50) UNIQUE NOT NULL,
@@ -16,6 +12,46 @@ CREATE TABLE IF NOT EXISTS lookups (
 COMMENT ON TABLE lookups IS 'Master registry for controlled enum categories and classifications.';
 COMMENT ON COLUMN lookups.code IS 'Unique programmatic identifier for the lookup category (e.g. USER_ROLES, IPO_STATUS).';
 
+-- Table: configurations
+CREATE TABLE IF NOT EXISTS configurations (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    reference_code VARCHAR(100) UNIQUE NOT NULL,
+    value TEXT NOT NULL,
+    description TEXT,
+    is_active BOOLEAN NOT NULL DEFAULT true,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+COMMENT ON TABLE configurations IS 'System configuration key-values, external registrar portal registries, and metadata.';
+COMMENT ON COLUMN configurations.reference_code IS 'Unique configuration reference code identifier (e.g. REGISTRAR_KFINTECH, REGISTRAR_PORTALS).';
+COMMENT ON COLUMN configurations.value IS 'Configuration payload, portal URL or serialized JSON.';
+
+-- Table: schedulers
+CREATE TABLE IF NOT EXISTS schedulers (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(100) UNIQUE NOT NULL,
+    description TEXT,
+    task_handler VARCHAR(150) NOT NULL,
+    cron_expression VARCHAR(50) NOT NULL,
+    timezone VARCHAR(50) NOT NULL DEFAULT 'Asia/Kolkata',
+    payload JSONB,
+    is_active BOOLEAN NOT NULL DEFAULT true,
+    is_running BOOLEAN NOT NULL DEFAULT false,
+    max_retries INT NOT NULL DEFAULT 0,
+    last_run_at TIMESTAMPTZ,
+    next_run_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+COMMENT ON TABLE schedulers IS 'Job configuration and operational state for periodic and on-demand background tasks.';
+COMMENT ON COLUMN schedulers.name IS 'Human-readable unique identifier for the job.';
+COMMENT ON COLUMN schedulers.task_handler IS 'Identifier mapping to registered task handler in Node.js handlers registry.';
+COMMENT ON COLUMN schedulers.cron_expression IS 'Standard 5-part cron syntax expression (e.g. 0 9 * * 1-5).';
+COMMENT ON COLUMN schedulers.is_running IS 'Distributed execution lock flag to prevent overlapping runs.';
+
+-- Table: lookup_details
 CREATE TABLE IF NOT EXISTS lookup_details (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     lookup_id BIGINT NOT NULL REFERENCES lookups(id) ON DELETE CASCADE,
@@ -32,6 +68,29 @@ CREATE TABLE IF NOT EXISTS lookup_details (
 COMMENT ON TABLE lookup_details IS 'Specific master options mapped to a lookup category.';
 COMMENT ON COLUMN lookup_details.code IS 'Programmatic code for the specific option (e.g. USER, ADMIN, OPEN).';
 
+-- Table: scheduler_logs
+CREATE TABLE IF NOT EXISTS scheduler_logs (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    scheduler_id BIGINT NOT NULL REFERENCES schedulers(id) ON DELETE CASCADE,
+    status VARCHAR(20) NOT NULL,
+    trigger_type VARCHAR(20) NOT NULL DEFAULT 'CRON',
+    started_at TIMESTAMPTZ NOT NULL,
+    finished_at TIMESTAMPTZ,
+    duration_ms INT,
+    attempt_number INT NOT NULL DEFAULT 1,
+    output_summary JSONB,
+    error_message TEXT,
+    error_stack TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+COMMENT ON TABLE scheduler_logs IS 'Immutable execution history and audit trail for scheduler job runs.';
+COMMENT ON COLUMN scheduler_logs.status IS 'Execution outcome status: RUNNING, SUCCESS, FAILED, or SKIPPED.';
+COMMENT ON COLUMN scheduler_logs.trigger_type IS 'Trigger origin: CRON or MANUAL.';
+COMMENT ON COLUMN scheduler_logs.output_summary IS 'JSON result payload or summary metrics returned by handler.';
+
+-- Table: users
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -49,6 +108,7 @@ COMMENT ON TABLE users IS 'Registered application users and administrators.';
 COMMENT ON COLUMN users.pan_number IS 'PAN number of the registered application user. Unique identifier.';
 COMMENT ON COLUMN users.mobile_number IS 'Mobile number for authentication and messaging notifications.';
 
+-- Table: ipos
 CREATE TABLE IF NOT EXISTS ipos (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     company_name VARCHAR(255) NOT NULL,
@@ -96,6 +156,7 @@ COMMENT ON COLUMN ipos.registrar_url IS 'Official allotment status verification 
 COMMENT ON COLUMN ipos.is_allotment_declared IS 'True when registrar officially announces basis of allotment on portal.';
 COMMENT ON COLUMN ipos.allotment_declared_at IS 'Timestamp when allotment declaration was detected.';
 
+-- Table: ipo_subscription_details
 CREATE TABLE IF NOT EXISTS ipo_subscription_details (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     ipo_id BIGINT NOT NULL REFERENCES ipos(id) ON DELETE CASCADE,
@@ -112,6 +173,7 @@ CREATE TABLE IF NOT EXISTS ipo_subscription_details (
 COMMENT ON TABLE ipo_subscription_details IS 'Subscription and application breakup details for an IPO.';
 COMMENT ON COLUMN ipo_subscription_details.subscription_type_id IS 'Type of metric: BY_SHARE (offered/applied shares) or BY_APPLICATION (reserved/applied apps).';
 
+-- Table: demat_accounts
 CREATE TABLE IF NOT EXISTS demat_accounts (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -127,10 +189,7 @@ CREATE TABLE IF NOT EXISTS demat_accounts (
 COMMENT ON TABLE demat_accounts IS 'Demat account profiles managed by the authenticated user.';
 COMMENT ON COLUMN demat_accounts.pan_number IS 'PAN number of the account holder. Required for OWN and FAMILY_FRIEND; null for THIRD_PARTY.';
 
-CREATE UNIQUE INDEX IF NOT EXISTS uq_demat_user_pan 
-ON demat_accounts (user_id, pan_number) 
-WHERE pan_number IS NOT NULL;
-
+-- Table: funding_sources
 CREATE TABLE IF NOT EXISTS funding_sources (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -151,6 +210,7 @@ CREATE TABLE IF NOT EXISTS funding_sources (
 COMMENT ON TABLE funding_sources IS 'Payment methods and accounts used to fund IPO bids.';
 COMMENT ON COLUMN funding_sources.display_label IS 'Formatted label (e.g. RAJ-HDFC-raj@upi or BANTY-SBI-NETBANKING).';
 
+-- Table: ipo_applications
 CREATE TABLE IF NOT EXISTS ipo_applications (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -179,6 +239,7 @@ CREATE TABLE IF NOT EXISTS ipo_applications (
 COMMENT ON TABLE ipo_applications IS 'Applications/bids submitted for an IPO, tracking allotment, refunds, and sales.';
 COMMENT ON COLUMN ipo_applications.commission_rate IS 'Application-specific commission percentage snapshot captured at creation.';
 
+-- Table: allotment_checks
 CREATE TABLE IF NOT EXISTS allotment_checks (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     application_id BIGINT NOT NULL REFERENCES ipo_applications(id) ON DELETE CASCADE,
@@ -197,64 +258,7 @@ CREATE TABLE IF NOT EXISTS allotment_checks (
 
 COMMENT ON TABLE allotment_checks IS 'Cache of application-level IPO allotment verification lookups from registrars.';
 
-CREATE TABLE IF NOT EXISTS configurations (
-    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    reference_code VARCHAR(100) UNIQUE NOT NULL,
-    value TEXT NOT NULL,
-    description TEXT,
-    is_active BOOLEAN NOT NULL DEFAULT true,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-COMMENT ON TABLE configurations IS 'System configuration key-values, external registrar portal registries, and metadata.';
-COMMENT ON COLUMN configurations.reference_code IS 'Unique configuration reference code identifier (e.g. REGISTRAR_KFINTECH, REGISTRAR_PORTALS).';
-COMMENT ON COLUMN configurations.value IS 'Configuration payload, portal URL or serialized JSON.';
-
-CREATE TABLE IF NOT EXISTS schedulers (
-    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name VARCHAR(100) UNIQUE NOT NULL,
-    description TEXT,
-    task_handler VARCHAR(150) NOT NULL,
-    cron_expression VARCHAR(50) NOT NULL,
-    timezone VARCHAR(50) NOT NULL DEFAULT 'Asia/Kolkata',
-    payload JSONB,
-    is_active BOOLEAN NOT NULL DEFAULT true,
-    is_running BOOLEAN NOT NULL DEFAULT false,
-    max_retries INT NOT NULL DEFAULT 0,
-    last_run_at TIMESTAMPTZ,
-    next_run_at TIMESTAMPTZ,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-COMMENT ON TABLE schedulers IS 'Job configuration and operational state for periodic and on-demand background tasks.';
-COMMENT ON COLUMN schedulers.name IS 'Human-readable unique identifier for the job.';
-COMMENT ON COLUMN schedulers.task_handler IS 'Identifier mapping to registered task handler in Node.js handlers registry.';
-COMMENT ON COLUMN schedulers.cron_expression IS 'Standard 5-part cron syntax expression (e.g. 0 9 * * 1-5).';
-COMMENT ON COLUMN schedulers.is_running IS 'Distributed execution lock flag to prevent overlapping runs.';
-
-CREATE TABLE IF NOT EXISTS scheduler_logs (
-    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    scheduler_id BIGINT NOT NULL REFERENCES schedulers(id) ON DELETE CASCADE,
-    status VARCHAR(20) NOT NULL,
-    trigger_type VARCHAR(20) NOT NULL DEFAULT 'CRON',
-    started_at TIMESTAMPTZ NOT NULL,
-    finished_at TIMESTAMPTZ,
-    duration_ms INT,
-    attempt_number INT NOT NULL DEFAULT 1,
-    output_summary JSONB,
-    error_message TEXT,
-    error_stack TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-COMMENT ON TABLE scheduler_logs IS 'Immutable execution history and audit trail for scheduler job runs.';
-COMMENT ON COLUMN scheduler_logs.status IS 'Execution outcome status: RUNNING, SUCCESS, FAILED, or SKIPPED.';
-COMMENT ON COLUMN scheduler_logs.trigger_type IS 'Trigger origin: CRON or MANUAL.';
-COMMENT ON COLUMN scheduler_logs.output_summary IS 'JSON result payload or summary metrics returned by handler.';
-
+-- Triggers
 CREATE TRIGGER trg_configurations_updated_at BEFORE UPDATE ON configurations FOR EACH ROW EXECUTE FUNCTION update_timestamp_column();
 CREATE TRIGGER trg_schedulers_updated_at BEFORE UPDATE ON schedulers FOR EACH ROW EXECUTE FUNCTION update_timestamp_column();
 CREATE TRIGGER trg_scheduler_logs_updated_at BEFORE UPDATE ON scheduler_logs FOR EACH ROW EXECUTE FUNCTION update_timestamp_column();
@@ -268,7 +272,8 @@ CREATE TRIGGER trg_funding_sources_updated_at BEFORE UPDATE ON funding_sources F
 CREATE TRIGGER trg_ipo_applications_updated_at BEFORE UPDATE ON ipo_applications FOR EACH ROW EXECUTE FUNCTION update_timestamp_column();
 CREATE TRIGGER trg_allotment_checks_updated_at BEFORE UPDATE ON allotment_checks FOR EACH ROW EXECUTE FUNCTION update_timestamp_column();
 
--- Indexes for performance and dashboard analytics aggregation
+-- Indexes
+CREATE UNIQUE INDEX IF NOT EXISTS uq_demat_user_pan ON demat_accounts (user_id, pan_number) WHERE pan_number IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_ipo_applications_user_status ON ipo_applications (user_id, status_id);
 CREATE INDEX IF NOT EXISTS idx_ipo_applications_user_ipo ON ipo_applications (user_id, ipo_id);
 CREATE INDEX IF NOT EXISTS idx_ipo_applications_user_demat ON ipo_applications (user_id, demat_account_id);
@@ -284,4 +289,3 @@ CREATE INDEX IF NOT EXISTS idx_schedulers_task_handler ON schedulers (task_handl
 CREATE INDEX IF NOT EXISTS idx_scheduler_logs_scheduler_id ON scheduler_logs (scheduler_id);
 CREATE INDEX IF NOT EXISTS idx_scheduler_logs_status ON scheduler_logs (status);
 CREATE INDEX IF NOT EXISTS idx_scheduler_logs_started_at ON scheduler_logs (started_at DESC);
-
