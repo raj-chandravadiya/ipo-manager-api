@@ -1,5 +1,6 @@
 import { AppError } from '../../common/errors/app-error.js';
 import { refreshIpoCurrentPricesIfStale } from '../../common/utils/current-price.util.js';
+import { ENABLE_IPO_PREMIUM_FEATURES } from '../../config/features.js';
 import { configurationService } from '../configurations/configuration.service.js';
 import { lookupService } from '../lookups/lookup.service.js';
 import type { Ipo } from './ipo.model.js';
@@ -115,6 +116,19 @@ export class IpoService {
       listingPrice,
       listingGainPrice,
     });
+
+    if (!ENABLE_IPO_PREMIUM_FEATURES) {
+      return {
+        id: Number(ipo.id),
+        currentPrice: null,
+        currentPercentage: null,
+        currentPriceFetchedAt: null,
+        currentGainFromIssuePrice: null,
+        currentGainFromIssuePercentage: null,
+        netReturnPerLot: null,
+        isProfit: false,
+      };
+    }
 
     return {
       id: Number(ipo.id),
@@ -283,6 +297,34 @@ export class IpoService {
           }
         : s.category,
     }));
+
+    if (!ENABLE_IPO_PREMIUM_FEATURES) {
+      return {
+        ...plain,
+        registrar: resolvedRegistrar,
+        registrarUrl: resolvedRegistrarUrl,
+        minPrice,
+        maxPrice,
+        lotSize,
+        minInvestment,
+        gmpPrice: null,
+        gmpPercentage: null,
+        estimatedListingPrice: null,
+        listingPrice: null,
+        listingPercentage: null,
+        listingGainPrice: null,
+        listingGainPercentage: null,
+        currentPrice: null,
+        currentPercentage: null,
+        currentPriceFetchedAt: null,
+        currentGainFromIssuePrice: null,
+        currentGainFromIssuePercentage: null,
+        netReturnPerLot: null,
+        isProfit: true,
+        subscriptionDetails: [],
+        subscriptions: [],
+      };
+    }
 
     return {
       ...plain,

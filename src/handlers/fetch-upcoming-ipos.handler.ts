@@ -9,6 +9,7 @@ import {
 	safeFetchHtmlWithRetry,
 } from "../common/utils/portal-scraper.util.js";
 import { Configuration } from "../modules/configurations/configuration.model.js";
+import { ENABLE_IPO_PREMIUM_FEATURES } from "../config/features.js";
 import { Ipo } from "../modules/ipos/ipo.model.js";
 import { LookupDetail } from "../modules/lookups/lookup-detail.model.js";
 import { Lookup } from "../modules/lookups/lookup.model.js";
@@ -796,6 +797,14 @@ export async function saveUpcomingIposToDb(
 // 4. Main Scheduler Handler: fetchUpcomingIpos
 // ============================================================================
 export async function fetchUpcomingIposHandler(context: TaskContext) {
+	if (!ENABLE_IPO_PREMIUM_FEATURES && !context?.payload?.force) {
+		context.log("Skipping fetchUpcomingIpos: ipopremium features are temporarily disabled.");
+		return {
+			success: true,
+			skipped: true,
+			reason: "IPO_PREMIUM_DISABLED",
+		};
+	}
 	context.log("Starting fetchUpcomingIpos scheduler execution...");
 
 	// 1. Fetch provider site URL from configurations table

@@ -203,11 +203,11 @@ BEGIN
 
     INSERT INTO schedulers (name, description, function_name, cron_expression, timezone, is_active, is_running, retry_count)
     VALUES
-    ('fetch_listing_gain', 'Mon-to-Fri 9:20 to 10:00 AM every 5 min check for IPO listing price and percentage', 'fetchListingGain', '20-59/5 9 * * 1-5', 'Asia/Kolkata', TRUE, FALSE, 0),
-    ('update_ipo_gmp', 'Runs at 8th minute of every Hour and updates Grey Market Premium (GMP) prices and percentages for non-LISTED IPOs', 'updateIpoGmp', '8 * * * *', 'Asia/Kolkata', TRUE, FALSE, 0),
-    ('fetch_upcoming_ipos', 'Fetches upcoming IPOs from configured details provider (IPO Premium) at 01:04 AM daily', 'fetchUpcomingIpos', '4 1 * * *', 'Asia/Kolkata', TRUE, FALSE, 2),
+    ('fetch_listing_gain', 'Mon-to-Fri 9:20 to 10:00 AM every 5 min check for IPO listing price and percentage', 'fetchListingGain', '20-59/5 9 * * 1-5', 'Asia/Kolkata', FALSE, FALSE, 0),
+    ('update_ipo_gmp', 'Runs at 8th minute of every Hour and updates Grey Market Premium (GMP) prices and percentages for non-LISTED IPOs', 'updateIpoGmp', '8 * * * *', 'Asia/Kolkata', FALSE, FALSE, 0),
+    ('fetch_upcoming_ipos', 'Fetches upcoming IPOs from configured details provider (IPO Premium) at 01:04 AM daily', 'fetchUpcomingIpos', '4 1 * * *', 'Asia/Kolkata', FALSE, FALSE, 2),
     ('daily_ipo_status_update', 'Daily update of IPO status (OPEN, CLOSED, LISTED) based on issue dates at 00:02 AM', 'updateIpoStatus', '2 0 * * *', 'Asia/Kolkata', TRUE, FALSE, 2),
-    ('update_subscription_details', 'Fetch and update IPO subscription breakup details every 30 minutes at 12th and 42th minute for OPEN IPOs', 'updateSubscriptionDetails', '12,42 * * * *', 'Asia/Kolkata', TRUE, FALSE, 0),
+    ('update_subscription_details', 'Fetch and update IPO subscription breakup details every 30 minutes at 12th and 42th minute for OPEN IPOs', 'updateSubscriptionDetails', '12,42 * * * *', 'Asia/Kolkata', FALSE, FALSE, 0),
     ('check_allotment_out_status', 'Checks if IPO allotment has been declared on registrar portal every 10 min between 8 PM and 12 AM', 'checkAllotmentOutStatus', '*/10 20-23 * * *', 'Asia/Kolkata', TRUE, FALSE, 2);
 
 END $$;

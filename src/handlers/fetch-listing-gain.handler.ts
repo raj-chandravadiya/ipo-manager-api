@@ -10,6 +10,7 @@ import {
 	searchPortalForIpos,
 } from "../common/utils/portal-scraper.util.js";
 import { Configuration } from "../modules/configurations/configuration.model.js";
+import { ENABLE_IPO_PREMIUM_FEATURES } from "../config/features.js";
 import { IpoApplication } from "../modules/applications/application.model.js";
 import { Ipo } from "../modules/ipos/ipo.model.js";
 import { LookupDetail } from "../modules/lookups/lookup-detail.model.js";
@@ -496,6 +497,14 @@ export async function saveListingGainToDb(
 // Mon-to-Fri 9:20 AM to 10:00 AM every 5 mins (cron: 20-59/5 9 * * 1-5)
 // ============================================================================
 export async function fetchListingGainHandler(context: TaskContext) {
+	if (!ENABLE_IPO_PREMIUM_FEATURES && !context?.payload?.force) {
+		context.log("Skipping fetchListingGain: ipopremium features are temporarily disabled.");
+		return {
+			success: true,
+			skipped: true,
+			reason: "IPO_PREMIUM_DISABLED",
+		};
+	}
 	context.log("Starting fetchListingGain scheduler execution...");
 
 	// 1. Resolve Listing Gain provider from configurations table

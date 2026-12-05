@@ -4,6 +4,7 @@ import * as path from 'path';
 import * as cheerio from 'cheerio';
 import { Op } from 'sequelize';
 import { Configuration } from '../../modules/configurations/configuration.model.js';
+import { ENABLE_IPO_PREMIUM_FEATURES } from '../../config/features.js';
 import { Ipo } from '../../modules/ipos/ipo.model.js';
 import { lookupService } from '../../modules/lookups/lookup.service.js';
 import {
@@ -347,6 +348,7 @@ export async function refreshIpoCurrentPricesIfStale<T extends CurrentPriceTarge
   targets: T[],
   options: RefreshCurrentPriceOptions = {},
 ): Promise<void> {
+  if (!ENABLE_IPO_PREMIUM_FEATURES) return;
   if (!targets || targets.length === 0) return;
 
   let listedStatusId: number | null = null;

@@ -1,6 +1,7 @@
 import { Op, type Transaction } from 'sequelize';
 import { AppError } from '../../common/errors/app-error.js';
 import { sequelize } from '../../config/database.js';
+import { ENABLE_IPO_PREMIUM_FEATURES } from '../../config/features.js';
 import { AllotmentCheck } from '../allotment/allotment-check.model.js';
 import { DematAccountRepository } from '../demat-accounts/demat-account.repository.js';
 import { FundingSourceRepository } from '../funding-sources/funding-source.repository.js';
@@ -331,11 +332,23 @@ export class ApplicationService {
     const enriched = rows.map((app) => {
       const appJson: any = typeof app.toJSON === 'function' ? app.toJSON() : app;
       const financials = calculateFinancials(app);
-      if (appJson.ipo && !appJson.ipo.minInvestment) {
-        appJson.ipo.minInvestment =
-          appJson.ipo.lotSize && appJson.ipo.maxPrice
-            ? Number(appJson.ipo.lotSize * appJson.ipo.maxPrice)
-            : 0;
+      if (appJson.ipo) {
+        if (!appJson.ipo.minInvestment) {
+          appJson.ipo.minInvestment =
+            appJson.ipo.lotSize && appJson.ipo.maxPrice
+              ? Number(appJson.ipo.lotSize * appJson.ipo.maxPrice)
+              : 0;
+        }
+        if (!ENABLE_IPO_PREMIUM_FEATURES) {
+          appJson.ipo = {
+            ...appJson.ipo,
+            listingPrice: null,
+            listingPercentage: null,
+            currentPrice: null,
+            currentPercentage: null,
+            currentPriceFetchedAt: null,
+          };
+        }
       }
       return {
         ...appJson,
@@ -358,11 +371,23 @@ export class ApplicationService {
     }
     const appJson: any = typeof app.toJSON === 'function' ? app.toJSON() : app;
     const financials = calculateFinancials(app);
-    if (appJson.ipo && !appJson.ipo.minInvestment) {
-      appJson.ipo.minInvestment =
-        appJson.ipo.lotSize && appJson.ipo.maxPrice
-          ? Number(appJson.ipo.lotSize * appJson.ipo.maxPrice)
-          : 0;
+    if (appJson.ipo) {
+      if (!appJson.ipo.minInvestment) {
+        appJson.ipo.minInvestment =
+          appJson.ipo.lotSize && appJson.ipo.maxPrice
+            ? Number(appJson.ipo.lotSize * appJson.ipo.maxPrice)
+            : 0;
+      }
+      if (!ENABLE_IPO_PREMIUM_FEATURES) {
+        appJson.ipo = {
+          ...appJson.ipo,
+          listingPrice: null,
+          listingPercentage: null,
+          currentPrice: null,
+          currentPercentage: null,
+          currentPriceFetchedAt: null,
+        };
+      }
     }
     const enriched = {
       ...appJson,

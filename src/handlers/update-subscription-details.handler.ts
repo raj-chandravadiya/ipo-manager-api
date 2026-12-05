@@ -9,6 +9,7 @@ import {
 	searchPortalForIpos,
 } from "../common/utils/portal-scraper.util.js";
 import { Configuration } from "../modules/configurations/configuration.model.js";
+import { ENABLE_IPO_PREMIUM_FEATURES } from "../config/features.js";
 import { IpoSubscriptionDetail } from "../modules/ipos/ipo-subscription-detail.model.js";
 import { Ipo } from "../modules/ipos/ipo.model.js";
 import { LookupDetail } from "../modules/lookups/lookup-detail.model.js";
@@ -500,6 +501,14 @@ export async function saveSubscriptionDetailsToDb(
 // Runs every 30 minutes to fetch and store subscription details for OPEN IPOs.
 // ============================================================================
 export async function updateSubscriptionDetailsHandler(context: TaskContext) {
+	if (!ENABLE_IPO_PREMIUM_FEATURES && !context?.payload?.force) {
+		context.log("Skipping updateSubscriptionDetails: ipopremium features are temporarily disabled.");
+		return {
+			success: true,
+			skipped: true,
+			reason: "IPO_PREMIUM_DISABLED",
+		};
+	}
 	context.log("Starting updateSubscriptionDetails scheduler execution...");
 
 	// 1. Resolve Subscription details provider from configurations table
