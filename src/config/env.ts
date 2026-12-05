@@ -35,6 +35,10 @@ const envSchema = Joi.object({
 		.default("super_secret_jwt_key_replace_in_production_min_32_characters"),
 	JWT_EXPIRES_IN: Joi.string().default("1h"),
 	CORS_ORIGIN: Joi.string().default("*"),
+	ENABLE_IPO_PREMIUM_FEATURES: Joi.boolean()
+		.truthy("true", "1")
+		.falsy("false", "0")
+		.default(false),
 }).unknown(true);
 
 const { error, value: envVars } = envSchema.validate(process.env);
@@ -66,5 +70,8 @@ export const env = {
 	},
 	cors: {
 		origin: envVars.CORS_ORIGIN as string,
+	},
+	features: {
+		enableIpoPremiumFeatures: Boolean(envVars.ENABLE_IPO_PREMIUM_FEATURES),
 	},
 };

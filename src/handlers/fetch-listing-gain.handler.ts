@@ -11,10 +11,7 @@ import {
 } from "../common/utils/portal-scraper.util.js";
 import { Configuration } from "../modules/configurations/configuration.model.js";
 import { ENABLE_IPO_PREMIUM_FEATURES } from "../config/features.js";
-import { IpoApplication } from "../modules/applications/application.model.js";
 import { Ipo } from "../modules/ipos/ipo.model.js";
-import { LookupDetail } from "../modules/lookups/lookup-detail.model.js";
-import { Lookup } from "../modules/lookups/lookup.model.js";
 import type { TaskContext } from "./types.js";
 
 // ============================================================================
@@ -391,35 +388,9 @@ export async function saveListingGainToDb(
 	updatedCount: number;
 	skippedCount: number;
 	iposUpdated: number;
-	applicationsUpdated: number;
 }> {
 	let updatedCount = 0;
 	let skippedCount = 0;
-	let applicationsUpdated = 0;
-
-	// Resolve IPO LISTED status ID and Application ALLOTMENT -> LISTED status IDs from lookup_details
-	const listedStatus = await LookupDetail.findOne({
-		include: [{ model: Lookup, as: "lookup", where: { code: "IPO_STATUS" } }],
-		where: { code: "LISTED" },
-	});
-	const listedStatusId = listedStatus ? Number(listedStatus.id) : 9;
-
-	const appAllotmentStatus = await LookupDetail.findOne({
-		include: [
-			{ model: Lookup, as: "lookup", where: { code: "APPLICATION_STATUS" } },
-		],
-		where: { code: "ALLOTMENT" },
-	});
-	const appListedStatus = await LookupDetail.findOne({
-		include: [
-			{ model: Lookup, as: "lookup", where: { code: "APPLICATION_STATUS" } },
-		],
-		where: { code: "LISTED" },
-	});
-	const appAllotmentStatusId = appAllotmentStatus
-		? Number(appAllotmentStatus.id)
-		: 51;
-	const appListedStatusId = appListedStatus ? Number(appListedStatus.id) : 52;
 
 	for (const item of gainData) {
 		if (!item.found || item.listingPrice === null || item.listingPrice <= 0) {
@@ -444,51 +415,22 @@ export async function saveListingGainToDb(
 			continue;
 		}
 
-		const updates: Partial<Ipo> = {
+		// Only persist listing gain metrics; IPO and application statuses are managed by daily_ipo_status_update
+		await ipo.update({
 			listingPrice: item.listingPrice,
 			listingPercentage:
 				item.listingPercentage !== null ? item.listingPercentage : 0,
-		};
-
-		// Transition IPO status from ALLOTTED (or any non-LISTED status) to LISTED when listing gain is confirmed
-		if (Number(ipo.statusId) !== listedStatusId) {
-			updates.statusId = listedStatusId;
-		}
-
-		await ipo.update(updates);
+		});
 		updatedCount++;
 		log(
-			`[SaveListingGain] ✓ Updated DB IPO [${ipo.id}] "${ipo.companyName}": listing_price = ₹${item.listingPrice}, listing_percentage = ${item.listingPercentage}%, status = LISTED (${listedStatusId})`,
+			`[SaveListingGain] ✓ Updated DB IPO [${ipo.id}] "${ipo.companyName}": listing_price = ₹${item.listingPrice}, listing_percentage = ${item.listingPercentage}%`,
 		);
-
-		// Transition all users' applications for this IPO from ALLOTMENT (Alloted/Not Alloted) to LISTED
-		const [affectedAppsCount] = await IpoApplication.update(
-			{ statusId: appListedStatusId },
-			{
-				where: {
-					ipoId: ipo.id,
-					statusId: appAllotmentStatusId,
-				},
-			},
-		);
-
-		if (affectedAppsCount > 0) {
-			applicationsUpdated += affectedAppsCount;
-			log(
-				`[SaveListingGain] ✓ Transitioned ${affectedAppsCount} application(s) for IPO [${ipo.id}] "${ipo.companyName}" from ALLOTMENT (${appAllotmentStatusId}) to LISTED (${appListedStatusId}).`,
-			);
-		} else {
-			log(
-				`[SaveListingGain] - No ALLOTMENT applications pending LISTED transition for IPO [${ipo.id}] "${ipo.companyName}".`,
-			);
-		}
 	}
 
 	return {
 		updatedCount,
 		skippedCount,
 		iposUpdated: updatedCount,
-		applicationsUpdated,
 	};
 }
 
@@ -592,7 +534,7 @@ export async function fetchListingGainHandler(context: TaskContext) {
 	const dbResult = await saveListingGainToDb(gainData, context.log);
 
 	context.log(
-		`Completed fetchListingGain: ${dbResult.updatedCount} IPO(s) updated to LISTED, ${dbResult.applicationsUpdated} application(s) updated to LISTED, ${dbResult.skippedCount} skipped.`,
+		`Completed fetchListingGain: ${dbResult.updatedCount} IPO(s) listing price updated, ${dbResult.skippedCount} skipped.`,
 	);
 
 	return {
@@ -601,7 +543,6 @@ export async function fetchListingGainHandler(context: TaskContext) {
 		targetDate,
 		totalTargets: targetIpos.length,
 		updatedCount: dbResult.updatedCount,
-		applicationsUpdated: dbResult.applicationsUpdated,
 		skippedCount: dbResult.skippedCount,
 		summary: gainData
 			.filter((g) => g.found)

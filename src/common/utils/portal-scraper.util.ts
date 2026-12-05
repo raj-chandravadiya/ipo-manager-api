@@ -237,57 +237,63 @@ export function detectSiteReleaseInfo(homeHtml: string): SiteReleaseInfo {
  * Throws PortalVersionMismatchError if version changed and `force` is false.
  */
 export function assertSupportedSiteVersion(
-	homeHtml: string,
-	log: (msg: string) => void = console.log,
-	options?: { force?: boolean; expectedVersion?: string },
+    homeHtml: string,
+    log: (msg: string) => void = console.log,
+    options?: { force?: boolean; expectedVersion?: string },
 ): SiteReleaseInfo {
-	const expected = options?.expectedVersion || SUPPORTED_SITE_RELEASE_VERSION;
-	const trimmedHtml = (homeHtml || "").trim();
+    const expected = options?.expectedVersion || SUPPORTED_SITE_RELEASE_VERSION;
+    const trimmedHtml = (homeHtml || "").trim();
 
-	if (!trimmedHtml) {
-		throw new Error(
-			"Empty response received from IPO Premium portal. Check server outbound connectivity or portal availability.",
-		);
-	}
+    if (!trimmedHtml) {
+        throw new Error(
+            "Empty response received from IPO Premium portal. Check server outbound connectivity or portal availability.",
+        );
+    }
 
-	const titleMatch = trimmedHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-	const pageTitle = titleMatch?.[1]?.replace(/\s+/g, " ").trim() || "";
+    const titleMatch = trimmedHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const pageTitle = titleMatch?.[1]?.replace(/\s+/g, " ").trim() || "";
 
-	if (
-		/Just a moment|Attention Required|cf-challenge|challenge-platform/i.test(
-			trimmedHtml,
-		)
-	) {
-		throw new Error(
-			`Portal access blocked by anti-bot challenge (title: "${pageTitle || "Cloudflare challenge"}"). Run from an allowed network/IP or wait before retrying.`,
-		);
-	}
+    // Detect actual Cloudflare challenge pages, not ordinary JSD scripts.
+    const isCloudflareChallenge =
+        /<title[^>]*>\s*(?:Just a moment(?:\.\.\.)?|Attention Required!?)\s*<\/title>/i.test(
+            trimmedHtml,
+        ) ||
+        /id=["']challenge-form["']/i.test(trimmedHtml) ||
+        /id=["']cf-challenge-running["']/i.test(trimmedHtml) ||
+        /cf_chl_opt\s*=/.test(trimmedHtml);
 
-	if (/Too Many Requests/i.test(pageTitle)) {
-		throw new Error(
-			`Portal rate-limited this IP (HTTP 429: "${pageTitle}"). Wait before retrying.`,
-		);
-	}
+    if (isCloudflareChallenge) {
+        throw new Error(
+            `Portal access blocked by anti-bot challenge (title: "${pageTitle || "Cloudflare challenge"}"). Run from an allowed network/IP or wait before retrying.`,
+        );
+    }
 
-	const releaseInfo = detectSiteReleaseInfo(trimmedHtml);
+    if (/Too Many Requests/i.test(pageTitle)) {
+        throw new Error(
+            `Portal rate-limited this IP (HTTP 429: "${pageTitle}"). Wait before retrying.`,
+        );
+    }
 
-	log(
-		`[Portal Version] Detected: ${releaseInfo.releaseVersion || "UNKNOWN"} (Expected: ${expected}, Mode: ${releaseInfo.isUnlistedPriceMode ? "Unlisted Price" : "Legacy GMP"}${pageTitle && !releaseInfo.releaseVersion ? `, Title: "${pageTitle}"` : ""})`,
-	);
+    const releaseInfo = detectSiteReleaseInfo(trimmedHtml);
 
-	if (releaseInfo.releaseVersion !== expected) {
-		if (!options?.force) {
-			throw new PortalVersionMismatchError(
-				expected,
-				releaseInfo.releaseVersion,
-			);
-		}
-		log(
-			`[Portal Version] ! Warning: Version mismatch (expected ${expected}, got ${releaseInfo.releaseVersion || "UNKNOWN"}), continuing due to force override.`,
-		);
-	}
+    log(
+        `[Portal Version] Detected: ${releaseInfo.releaseVersion || "UNKNOWN"} (Expected: ${expected}, Mode: ${releaseInfo.isUnlistedPriceMode ? "Unlisted Price" : "Legacy GMP"}${pageTitle && !releaseInfo.releaseVersion ? `, Title: "${pageTitle}"` : ""})`,
+    );
 
-	return releaseInfo;
+    if (releaseInfo.releaseVersion !== expected) {
+        if (!options?.force) {
+            throw new PortalVersionMismatchError(
+                expected,
+                releaseInfo.releaseVersion,
+            );
+        }
+
+        log(
+            `[Portal Version] ! Warning: Version mismatch (expected ${expected}, got ${releaseInfo.releaseVersion || "UNKNOWN"}), continuing due to force override.`,
+        );
+    }
+
+    return releaseInfo;
 }
 
 /**

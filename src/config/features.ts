@@ -1,6 +1,7 @@
+import { env } from './env.js';
+
 /**
- * Feature flags for temporary / toggleable backend capabilities.
- * Set ENABLE_IPO_PREMIUM_FEATURES=true in environment when ipopremium.in access is restored.
+ * Feature flag controlling ipopremium.in scraping, schedulers, and market data responses.
+ * Controlled via ENABLE_IPO_PREMIUM_FEATURES=true|false in api/.env (defaults to false).
  */
-export const ENABLE_IPO_PREMIUM_FEATURES =
-  process.env.ENABLE_IPO_PREMIUM_FEATURES === 'true';
+export const ENABLE_IPO_PREMIUM_FEATURES = env.features.enableIpoPremiumFeatures;
