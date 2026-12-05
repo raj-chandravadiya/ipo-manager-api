@@ -1,10 +1,16 @@
 import type { IRegistrarProvider } from '../registrar.interface.js';
 import type { AllotmentQueryResult, DeclaredIpoOption, RegistrarType } from '../registrar.types.js';
+import {
+  DeclaredIposCache,
+  extractNetworkErrorMessage,
+  fetchWithRetry,
+} from './provider-http.util.js';
 
 export class KFintechProvider implements IRegistrarProvider {
   readonly registrarType: RegistrarType = 'KFINTECH';
   private readonly portalUrl: string;
   private readonly queryEndpoint: string;
+  private readonly declaredCache = new DeclaredIposCache();
 
   constructor(
     portalUrl = 'https://ipostatus.kfintech.com/',
@@ -15,45 +21,47 @@ export class KFintechProvider implements IRegistrarProvider {
   }
 
   async fetchDeclaredIpos(): Promise<DeclaredIpoOption[]> {
-    const homeRes = await fetch(this.portalUrl, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-      },
+    return this.declaredCache.getOrLoad(async () => {
+      const homeRes = await fetchWithRetry(this.portalUrl, {
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        },
+      });
+
+      if (!homeRes.ok) {
+        throw new Error(`Failed to fetch KFintech portal: HTTP ${homeRes.status}`);
+      }
+
+      const html = await homeRes.text();
+      const scriptMatch =
+        html.match(/src="(\.\/static\/js\/main\.[a-f0-9]+\.js)"/i) ||
+        html.match(/src="([^"]+main\.[a-f0-9]+\.js)"/i);
+
+      if (!scriptMatch || !scriptMatch[1]) {
+        throw new Error('Could not discover main React script bundle in KFintech portal');
+      }
+
+      const jsUrl = new URL(scriptMatch[1], this.portalUrl).toString();
+      const jsRes = await fetchWithRetry(jsUrl, {
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        },
+      });
+      const js = await jsRes.text();
+
+      const match = js.match(/JSON\.parse\('(\[\{.*?\}\])'\)/);
+      if (!match || !match[1]) {
+        throw new Error('Could not extract active IPO list from KFintech script bundle');
+      }
+
+      const rawList = JSON.parse(match[1]) as Array<{ clientId: string; name: string }>;
+      return rawList.map((item) => ({
+        identifier: item.clientId,
+        name: item.name,
+      }));
     });
-
-    if (!homeRes.ok) {
-      throw new Error(`Failed to fetch KFintech portal: HTTP ${homeRes.status}`);
-    }
-
-    const html = await homeRes.text();
-    const scriptMatch =
-      html.match(/src="(\.\/static\/js\/main\.[a-f0-9]+\.js)"/i) ||
-      html.match(/src="([^"]+main\.[a-f0-9]+\.js)"/i);
-
-    if (!scriptMatch || !scriptMatch[1]) {
-      throw new Error('Could not discover main React script bundle in KFintech portal');
-    }
-
-    const jsUrl = new URL(scriptMatch[1], this.portalUrl).toString();
-    const jsRes = await fetch(jsUrl, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-      },
-    });
-    const js = await jsRes.text();
-
-    const match = js.match(/JSON\.parse\('(\[\{.*?\}\])'\)/);
-    if (!match || !match[1]) {
-      throw new Error('Could not extract active IPO list from KFintech script bundle');
-    }
-
-    const rawList = JSON.parse(match[1]) as Array<{ clientId: string; name: string }>;
-    return rawList.map((item) => ({
-      identifier: item.clientId,
-      name: item.name,
-    }));
   }
 
   async isAllotmentDeclared(
@@ -75,22 +83,25 @@ export class KFintechProvider implements IRegistrarProvider {
 
   async checkAllotmentByPan(ipoNameSearch: string, pan: string): Promise<AllotmentQueryResult> {
     const cleanPan = pan.trim().toUpperCase();
-    const { isDeclared, matchedIpo } = await this.isAllotmentDeclared(ipoNameSearch);
-
-    if (!isDeclared || !matchedIpo) {
-      return {
-        pan: cleanPan,
-        ipoName: ipoNameSearch,
-        registrarType: this.registrarType,
-        status: 'NOT_DECLARED',
-        sharesApplied: 0,
-        sharesAllotted: 0,
-        rawMessage: `Allotment for "${ipoNameSearch}" has not been announced on KFintech portal yet.`,
-      };
-    }
+    let matchedIpo: DeclaredIpoOption | undefined;
 
     try {
-      const response = await fetch(this.queryEndpoint, {
+      const declaration = await this.isAllotmentDeclared(ipoNameSearch);
+      matchedIpo = declaration.matchedIpo;
+
+      if (!declaration.isDeclared || !matchedIpo) {
+        return {
+          pan: cleanPan,
+          ipoName: ipoNameSearch,
+          registrarType: this.registrarType,
+          status: 'NOT_DECLARED',
+          sharesApplied: 0,
+          sharesAllotted: 0,
+          rawMessage: `Allotment for "${ipoNameSearch}" has not been announced on KFintech portal yet.`,
+        };
+      }
+
+      const response = await fetchWithRetry(this.queryEndpoint, {
         method: 'GET',
         headers: {
           reqparam: cleanPan,
@@ -193,10 +204,10 @@ export class KFintechProvider implements IRegistrarProvider {
         dpidClientId,
       };
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
+      const msg = extractNetworkErrorMessage(err);
       return {
         pan: cleanPan,
-        ipoName: matchedIpo.name,
+        ipoName: matchedIpo?.name || ipoNameSearch,
         registrarType: this.registrarType,
         status: 'ERROR',
         sharesApplied: 0,

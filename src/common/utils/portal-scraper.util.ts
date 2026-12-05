@@ -51,6 +51,7 @@ export function curlGetWithStatus(
 	cookieFile: string,
 	referer?: string,
 	maxTimeSec = 25,
+	maxRetries = 2,
 ): { statusCode: number; body: string } {
 	const args = [
 		"-s",
@@ -74,21 +75,37 @@ export function curlGetWithStatus(
 	}
 	args.push(url);
 
-	const raw = execFileSync(curlCommand, args, {
-		encoding: "utf8",
-		maxBuffer: 25 * 1024 * 1024,
-		timeout: (maxTimeSec + 5) * 1000,
-		stdio: ["ignore", "pipe", "pipe"],
-	});
+	let lastError: unknown;
+	for (let attempt = 0; attempt <= maxRetries; attempt++) {
+		try {
+			const raw = execFileSync(curlCommand, args, {
+				encoding: "utf8",
+				maxBuffer: 25 * 1024 * 1024,
+				timeout: (maxTimeSec + 10) * 1000,
+				stdio: ["ignore", "pipe", "pipe"],
+			});
 
-	const marker = "\n__HTTP_STATUS__:";
-	const idx = raw.lastIndexOf(marker);
-	if (idx === -1) {
-		return { statusCode: 200, body: raw };
+			const marker = "\n__HTTP_STATUS__:";
+			const idx = raw.lastIndexOf(marker);
+			if (idx === -1) {
+				return { statusCode: 200, body: raw };
+			}
+			const body = raw.slice(0, idx);
+			const statusCode =
+				parseInt(raw.slice(idx + marker.length).trim(), 10) || 0;
+			if (statusCode === 0 && attempt < maxRetries) {
+				continue;
+			}
+			return { statusCode, body };
+		} catch (err) {
+			lastError = err;
+			if (attempt >= maxRetries) {
+				throw err;
+			}
+		}
 	}
-	const body = raw.slice(0, idx);
-	const statusCode = parseInt(raw.slice(idx + marker.length).trim(), 10) || 0;
-	return { statusCode, body };
+
+	throw lastError;
 }
 
 export function curlGet(

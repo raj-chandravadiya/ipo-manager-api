@@ -289,8 +289,10 @@ export class AllotmentService {
     const registrarResult = await provider.checkAllotmentByPan(ipo.companyName, pan);
 
     if (registrarResult.status === 'ERROR') {
-      throw AppError.internal(
+      throw new AppError(
         registrarResult.rawMessage || 'Failed to query registrar allotment portal',
+        502,
+        'REGISTRAR_UNREACHABLE',
       );
     }
 

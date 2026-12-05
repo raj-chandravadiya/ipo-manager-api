@@ -2,47 +2,55 @@ import * as crypto from 'node:crypto';
 import * as cheerio from 'cheerio';
 import type { IRegistrarProvider } from '../registrar.interface.js';
 import type { AllotmentQueryResult, DeclaredIpoOption, RegistrarType } from '../registrar.types.js';
+import {
+  DeclaredIposCache,
+  extractNetworkErrorMessage,
+  fetchWithRetry,
+} from './provider-http.util.js';
 
 export class MufgProvider implements IRegistrarProvider {
   readonly registrarType: RegistrarType = 'MUFG';
   private readonly portalBaseUrl: string;
+  private readonly declaredCache = new DeclaredIposCache();
 
   constructor(portalBaseUrl = 'https://in.mpms.mufg.com/Initial_Offer') {
     this.portalBaseUrl = portalBaseUrl;
   }
 
   async fetchDeclaredIpos(): Promise<DeclaredIpoOption[]> {
-    const res = await fetch(`${this.portalBaseUrl}/IPO.aspx/GetDetails`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-        Origin: 'https://in.mpms.mufg.com',
-        Referer: `${this.portalBaseUrl}/public-issues.html`,
-      },
-      body: '{}',
-    });
+    return this.declaredCache.getOrLoad(async () => {
+      const res = await fetchWithRetry(`${this.portalBaseUrl}/IPO.aspx/GetDetails`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+          Origin: 'https://in.mpms.mufg.com',
+          Referer: `${this.portalBaseUrl}/public-issues.html`,
+        },
+        body: '{}',
+      });
 
-    if (!res.ok) {
-      throw new Error(`Failed to fetch MUFG declared IPOs: HTTP ${res.status}`);
-    }
-
-    const json = (await res.json()) as { d?: string };
-    if (!json.d) return [];
-
-    const $ = cheerio.load(json.d, { xmlMode: true });
-    const options: DeclaredIpoOption[] = [];
-
-    $('Table').each((_, t) => {
-      const id = $(t).find('company_id').text().trim();
-      const name = $(t).find('companyname').text().trim();
-      if (id && name) {
-        options.push({ identifier: id, name });
+      if (!res.ok) {
+        throw new Error(`Failed to fetch MUFG declared IPOs: HTTP ${res.status}`);
       }
-    });
 
-    return options;
+      const json = (await res.json()) as { d?: string };
+      if (!json.d) return [];
+
+      const $ = cheerio.load(json.d, { xmlMode: true });
+      const options: DeclaredIpoOption[] = [];
+
+      $('Table').each((_, t) => {
+        const id = $(t).find('company_id').text().trim();
+        const name = $(t).find('companyname').text().trim();
+        if (id && name) {
+          options.push({ identifier: id, name });
+        }
+      });
+
+      return options;
+    });
   }
 
   async isAllotmentDeclared(
@@ -64,26 +72,29 @@ export class MufgProvider implements IRegistrarProvider {
 
   async checkAllotmentByPan(ipoNameSearch: string, pan: string): Promise<AllotmentQueryResult> {
     const cleanPan = pan.trim().toUpperCase();
-    const { isDeclared, matchedIpo } = await this.isAllotmentDeclared(ipoNameSearch);
-
-    if (!isDeclared || !matchedIpo) {
-      return {
-        pan: cleanPan,
-        ipoName: ipoNameSearch,
-        registrarType: this.registrarType,
-        status: 'NOT_DECLARED',
-        sharesApplied: 0,
-        sharesAllotted: 0,
-        rawMessage: `Allotment for "${ipoNameSearch}" has not been announced on MUFG / Link Intime portal yet.`,
-      };
-    }
+    let matchedIpo: DeclaredIpoOption | undefined;
 
     try {
+      const declaration = await this.isAllotmentDeclared(ipoNameSearch);
+      matchedIpo = declaration.matchedIpo;
+
+      if (!declaration.isDeclared || !matchedIpo) {
+        return {
+          pan: cleanPan,
+          ipoName: ipoNameSearch,
+          registrarType: this.registrarType,
+          status: 'NOT_DECLARED',
+          sharesApplied: 0,
+          sharesAllotted: 0,
+          rawMessage: `Allotment for "${ipoNameSearch}" has not been announced on MUFG / Link Intime portal yet.`,
+        };
+      }
+
       // 1. Generate & Encrypt token
       const token = await this.fetchEncryptedToken();
 
       // 2. Search on PAN
-      const searchRes = await fetch(`${this.portalBaseUrl}/IPO.aspx/SearchOnPan`, {
+      const searchRes = await fetchWithRetry(`${this.portalBaseUrl}/IPO.aspx/SearchOnPan`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
@@ -194,10 +205,10 @@ export class MufgProvider implements IRegistrarProvider {
         dpidClientId,
       };
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
+      const msg = extractNetworkErrorMessage(err);
       return {
         pan: cleanPan,
-        ipoName: matchedIpo.name,
+        ipoName: matchedIpo?.name || ipoNameSearch,
         registrarType: this.registrarType,
         status: 'ERROR',
         sharesApplied: 0,
@@ -208,7 +219,7 @@ export class MufgProvider implements IRegistrarProvider {
   }
 
   private async fetchEncryptedToken(): Promise<string> {
-    const res = await fetch(`${this.portalBaseUrl}/IPO.aspx/generateToken`, {
+    const res = await fetchWithRetry(`${this.portalBaseUrl}/IPO.aspx/generateToken`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json; charset=utf-8',

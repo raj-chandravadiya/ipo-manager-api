@@ -1,11 +1,17 @@
 import * as cheerio from 'cheerio';
 import type { IRegistrarProvider } from '../registrar.interface.js';
 import type { AllotmentQueryResult, DeclaredIpoOption, RegistrarType } from '../registrar.types.js';
+import {
+  DeclaredIposCache,
+  extractNetworkErrorMessage,
+  fetchWithRetry,
+} from './provider-http.util.js';
 
 export class BigshareProvider implements IRegistrarProvider {
   readonly registrarType: RegistrarType = 'BIGSHARE';
   private readonly portalUrl: string;
   private readonly queryEndpoint: string;
+  private readonly declaredCache = new DeclaredIposCache();
 
   constructor(
     portalUrl = 'https://ipo.bigshareonline.com/IPO_Status.html',
@@ -16,37 +22,39 @@ export class BigshareProvider implements IRegistrarProvider {
   }
 
   async fetchDeclaredIpos(): Promise<DeclaredIpoOption[]> {
-    const res = await fetch(this.portalUrl, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-      },
-    });
+    return this.declaredCache.getOrLoad(async () => {
+      const res = await fetchWithRetry(this.portalUrl, {
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        },
+      });
 
-    if (!res.ok) {
-      throw new Error(`Failed to fetch Bigshare portal: HTTP ${res.status}`);
-    }
-
-    const html = await res.text();
-    const $ = cheerio.load(html);
-    const options: DeclaredIpoOption[] = [];
-
-    $('#ddlCompany option').each((_, el) => {
-      const val = $(el).val()?.toString().trim();
-      const text = $(el).text().trim();
-      if (
-        val &&
-        val !== '0' &&
-        val !== '-1' &&
-        !val.includes('--Select') &&
-        text &&
-        !text.includes('--Select')
-      ) {
-        options.push({ identifier: val, name: text });
+      if (!res.ok) {
+        throw new Error(`Failed to fetch Bigshare portal: HTTP ${res.status}`);
       }
-    });
 
-    return options;
+      const html = await res.text();
+      const $ = cheerio.load(html);
+      const options: DeclaredIpoOption[] = [];
+
+      $('#ddlCompany option').each((_, el) => {
+        const val = $(el).val()?.toString().trim();
+        const text = $(el).text().trim();
+        if (
+          val &&
+          val !== '0' &&
+          val !== '-1' &&
+          !val.includes('--Select') &&
+          text &&
+          !text.includes('--Select')
+        ) {
+          options.push({ identifier: val, name: text });
+        }
+      });
+
+      return options;
+    });
   }
 
   async isAllotmentDeclared(
@@ -68,22 +76,25 @@ export class BigshareProvider implements IRegistrarProvider {
 
   async checkAllotmentByPan(ipoNameSearch: string, pan: string): Promise<AllotmentQueryResult> {
     const cleanPan = pan.trim().toUpperCase();
-    const { isDeclared, matchedIpo } = await this.isAllotmentDeclared(ipoNameSearch);
-
-    if (!isDeclared || !matchedIpo) {
-      return {
-        pan: cleanPan,
-        ipoName: ipoNameSearch,
-        registrarType: this.registrarType,
-        status: 'NOT_DECLARED',
-        sharesApplied: 0,
-        sharesAllotted: 0,
-        rawMessage: `Allotment for "${ipoNameSearch}" has not been announced on Bigshare portal yet.`,
-      };
-    }
+    let matchedIpo: DeclaredIpoOption | undefined;
 
     try {
-      const response = await fetch(this.queryEndpoint, {
+      const declaration = await this.isAllotmentDeclared(ipoNameSearch);
+      matchedIpo = declaration.matchedIpo;
+
+      if (!declaration.isDeclared || !matchedIpo) {
+        return {
+          pan: cleanPan,
+          ipoName: ipoNameSearch,
+          registrarType: this.registrarType,
+          status: 'NOT_DECLARED',
+          sharesApplied: 0,
+          sharesAllotted: 0,
+          rawMessage: `Allotment for "${ipoNameSearch}" has not been announced on Bigshare portal yet.`,
+        };
+      }
+
+      const response = await fetchWithRetry(this.queryEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
@@ -205,10 +216,10 @@ export class BigshareProvider implements IRegistrarProvider {
         dpidClientId,
       };
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : String(err);
+      const msg = extractNetworkErrorMessage(err);
       return {
         pan: cleanPan,
-        ipoName: matchedIpo.name,
+        ipoName: matchedIpo?.name || ipoNameSearch,
         registrarType: this.registrarType,
         status: 'ERROR',
         sharesApplied: 0,
