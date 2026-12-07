@@ -293,12 +293,32 @@ async function checkRegistrarDropdown(
 export async function checkAllotmentOutStatusHandler(context: TaskContext) {
 	context.log("Running checkAllotmentOutStatus scheduler...");
 
-	// Resolve ALLOTTED status ID from lookup_details
-	const allottedDetail = await LookupDetail.findOne({
-		include: [{ model: Lookup, as: "lookup", where: { code: "IPO_STATUS" } }],
-		where: { code: "ALLOTTED" },
-	});
-	const allottedStatusId = allottedDetail ? allottedDetail.id : 8;
+	// Resolve CLOSED and ALLOTTED status IDs from lookup_details for IPO_STATUS
+	let closedStatusId = 7;
+	let allottedStatusId = 8;
+
+	try {
+		closedStatusId = await lookupService.getDetailId("IPO_STATUS", "CLOSED");
+	} catch {
+		const closedDetail = await LookupDetail.findOne({
+			include: [{ model: Lookup, as: "lookup", where: { code: "IPO_STATUS" } }],
+			where: { code: "CLOSED" },
+		});
+		if (closedDetail) closedStatusId = Number(closedDetail.id);
+	}
+
+	try {
+		allottedStatusId = await lookupService.getDetailId(
+			"IPO_STATUS",
+			"ALLOTTED",
+		);
+	} catch {
+		const allottedDetail = await LookupDetail.findOne({
+			include: [{ model: Lookup, as: "lookup", where: { code: "IPO_STATUS" } }],
+			where: { code: "ALLOTTED" },
+		});
+		if (allottedDetail) allottedStatusId = Number(allottedDetail.id);
+	}
 
 	// Resolve PENDING and ALLOTMENT status IDs from lookup_details for APPLICATION_STATUS
 	let appPendingStatusId = 1;
@@ -334,33 +354,37 @@ export async function checkAllotmentOutStatusHandler(context: TaskContext) {
 		if (appAllotmentDetail) appAllotmentStatusId = appAllotmentDetail.id;
 	}
 
-	// Step 1: First Fetch all IPOs whose allotment date is current date
+	// Step 1: Fetch all CLOSED IPOs regardless of allotmentDate so late-night/delayed declarations are still caught
 	const currentDate = new Date().toLocaleDateString("en-CA", {
 		timeZone: "Asia/Kolkata",
 	}); // YYYY-MM-DD
-	context.log(`Fetching all IPOs with allotment date: ${currentDate}...`);
+	context.log("Fetching all CLOSED IPOs to check allotment declaration status...");
 
 	const ipos = await Ipo.findAll({
 		where: {
-			allotmentDate: currentDate,
+			statusId: closedStatusId,
 		},
 		include: [{ model: LookupDetail, as: "status" }],
+		order: [
+			["closeDate", "ASC"],
+			["id", "ASC"],
+		],
 	});
 
 	if (ipos.length === 0) {
-		context.log(
-			`No IPOs found with allotment date = ${currentDate}. Nothing to process.`,
-		);
+		context.log("No CLOSED IPOs found. Nothing to process.");
 		return {
 			success: true,
 			currentDate,
 			totalIpos: 0,
 			totalApplicationsUpdated: 0,
-			message: `No IPOs found with allotment date = ${currentDate}`,
+			message: "No CLOSED IPOs found to check for allotment declaration.",
 		};
 	}
 
-	context.log(`Found ${ipos.length} IPO(s) scheduled for allotment today.`);
+	context.log(
+		`Found ${ipos.length} CLOSED IPO(s) to check for allotment declaration.`,
+	);
 
 	let totalApplicationsUpdated = 0;
 	const results: Array<{
