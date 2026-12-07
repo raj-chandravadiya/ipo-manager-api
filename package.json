@@ -12,6 +12,14 @@
     "format": "biome format --write src",
     "fetch:all-ipos": "tsx src/scripts/fetch-all-ipos.ts",
     "correct:ipo-dates": "tsx src/scripts/correct-ipo-dates.ts",
+    "scheduler:run": "tsx src/scripts/run-scheduler.ts",
+    "scheduler:list": "tsx src/scripts/run-scheduler.ts --list",
+    "scheduler:upcoming-ipos": "tsx src/scripts/run-scheduler.ts fetch_upcoming_ipos",
+    "scheduler:gmp": "tsx src/scripts/run-scheduler.ts update_ipo_gmp",
+    "scheduler:subscriptions": "tsx src/scripts/run-scheduler.ts update_subscription_details",
+    "scheduler:listing-gain": "tsx src/scripts/run-scheduler.ts fetch_listing_gain",
+    "scheduler:status": "tsx src/scripts/run-scheduler.ts daily_ipo_status_update",
+    "scheduler:allotment": "tsx src/scripts/run-scheduler.ts check_allotment_out_status",
     "test:allotment": "tsx src/scripts/test-allotment.ts"
   },
   "keywords": [
