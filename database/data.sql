@@ -208,6 +208,6 @@ BEGIN
     ('fetch_upcoming_ipos', 'Fetches upcoming IPOs from configured details provider (IPO Premium) at 01:04 AM daily', 'fetchUpcomingIpos', '4 1 * * *', 'Asia/Kolkata', FALSE, FALSE, 2),
     ('daily_ipo_status_update', 'Daily update of IPO status (OPEN, CLOSED, LISTED) based on issue dates at 00:02 AM', 'updateIpoStatus', '2 0 * * *', 'Asia/Kolkata', TRUE, FALSE, 2),
     ('update_subscription_details', 'Fetch and update IPO subscription breakup details every 30 minutes at 12th and 42th minute for OPEN IPOs', 'updateSubscriptionDetails', '12,42 * * * *', 'Asia/Kolkata', FALSE, FALSE, 0),
-    ('check_allotment_out_status', 'Checks if IPO allotment has been declared on registrar portal every 10 min between 8 PM and 12 AM', 'checkAllotmentOutStatus', '*/10 0-2,20-23 * * *', 'Asia/Kolkata', TRUE, FALSE, 2);
+    ('check_allotment_out_status', 'Checks if IPO allotment has been declared on registrar portal every 10 min between 8 PM and next days 3AM.', 'checkAllotmentOutStatus', '*/10 0-2,20-23 * * *', 'Asia/Kolkata', TRUE, FALSE, 2);
 
 END $$;
