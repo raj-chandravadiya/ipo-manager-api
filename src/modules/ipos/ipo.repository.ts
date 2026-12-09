@@ -51,6 +51,9 @@ export class IpoRepository {
       },
     ];
 
+    const openDateSortOrder: 'ASC' | 'DESC' =
+      statusFilter === 'OPEN' || statusFilter === 'UPCOMING' ? 'ASC' : 'DESC';
+
     const { rows: ipos, count: total } = await Ipo.findAndCountAll({
       where: whereClause,
       attributes: [
@@ -78,7 +81,10 @@ export class IpoRepository {
       ],
       include: includeOptions,
       distinct: true,
-      order: [['openDate', 'DESC']],
+      order: [
+        ['openDate', openDateSortOrder],
+        ['id', openDateSortOrder],
+      ],
       limit,
       offset,
     });
