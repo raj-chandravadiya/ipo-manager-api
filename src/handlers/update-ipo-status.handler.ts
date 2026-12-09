@@ -1,6 +1,5 @@
 import { Op } from 'sequelize';
 import { AllotmentCheck } from '../modules/allotment/allotment-check.model.js';
-import { allotmentService } from '../modules/allotment/allotment.service.js';
 import { IpoApplication } from '../modules/applications/application.model.js';
 import { Ipo } from '../modules/ipos/ipo.model.js';
 import { LookupDetail } from '../modules/lookups/lookup-detail.model.js';
@@ -20,24 +19,35 @@ interface ApplicationTransitionUpdate {
   applicationId: number;
   ipoId: number;
   previousStatus: string;
-  newStatus: 'LISTED' | 'CLOSED';
+  newStatus: 'LISTED' | 'CLOSED' | 'ALLOTMENT';
   allotmentStatus: string;
 }
 
 /**
- * Ensures an application linked to a newly LISTED IPO has an allotment check,
- * then transitions ALLOTTED applications to LISTED and NOT_ALLOTTED applications to CLOSED.
+ * Transitions applications linked to a newly LISTED IPO ONLY if allotment has already
+ * been verified as ALLOTTED (-> LISTED) or NOT_ALLOTTED (-> CLOSED).
+ * Unchecked applications stay in ALLOTMENT so the user can trigger Check Allotment manually.
  */
 async function syncListedIpoApplicationStatus(
   app: IpoApplication,
   ids: {
+    appAllotmentStatusId: number;
+    appPendingStatusId: number;
     appListedStatusId: number;
     appClosedStatusId: number;
     appSettledStatusId: number;
+    settlementNotRequiredId: number;
   },
   log: TaskContext['log'],
 ): Promise<ApplicationTransitionUpdate | null> {
-  const { appListedStatusId, appClosedStatusId, appSettledStatusId } = ids;
+  const {
+    appAllotmentStatusId,
+    appPendingStatusId,
+    appListedStatusId,
+    appClosedStatusId,
+    appSettledStatusId,
+    settlementNotRequiredId,
+  } = ids;
 
   if (
     app.statusId === appSettledStatusId ||
@@ -48,36 +58,10 @@ async function syncListedIpoApplicationStatus(
   }
 
   const previousStatus = app.status?.code || 'UNKNOWN';
-  let existingCheck = await AllotmentCheck.findOne({
+  const existingCheck = await AllotmentCheck.findOne({
     where: { applicationId: app.id },
   });
-  let allotmentStatus: string | null = existingCheck?.status || null;
-
-  // If allotment status has not been resolved (missing or still pending/unavailable), check registrar first
-  if (
-    !existingCheck ||
-    (existingCheck.status !== 'ALLOTTED' && existingCheck.status !== 'NOT_ALLOTTED')
-  ) {
-    try {
-      log(
-        `  -> Allotment status not finalized for application #${app.id} (IPO #${app.ipoId}, current check: ${existingCheck?.status || 'NONE'}). Checking allotment first...`,
-      );
-      const checkResult = await allotmentService.checkApplicationAllotment(app.id, undefined, {
-        force: Boolean(existingCheck),
-      });
-      allotmentStatus = checkResult.status;
-      existingCheck = await AllotmentCheck.findOne({
-        where: { applicationId: app.id },
-      });
-      if (existingCheck?.status) {
-        allotmentStatus = existingCheck.status;
-      }
-    } catch (err) {
-      const errMsg = err instanceof Error ? err.message : String(err);
-      log(`  ! Allotment check failed for application #${app.id}: ${errMsg}`);
-      return null;
-    }
-  }
+  const allotmentStatus = existingCheck?.status || null;
 
   if (allotmentStatus === 'ALLOTTED') {
     await app.update({ statusId: appListedStatusId });
@@ -96,6 +80,7 @@ async function syncListedIpoApplicationStatus(
   if (allotmentStatus === 'NOT_ALLOTTED') {
     await app.update({
       statusId: appClosedStatusId,
+      settlementStatusId: settlementNotRequiredId,
       closedAt: app.closedAt ?? new Date(),
     });
     log(
@@ -110,8 +95,23 @@ async function syncListedIpoApplicationStatus(
     };
   }
 
+  // Allotment not finalized/checked by user -> keep in ALLOTMENT (move PENDING -> ALLOTMENT if needed)
+  if (app.statusId === appPendingStatusId) {
+    await app.update({ statusId: appAllotmentStatusId });
+    log(
+      `  - Application #${app.id} allotment not checked; moved PENDING -> ALLOTMENT for manual check.`,
+    );
+    return {
+      applicationId: app.id,
+      ipoId: app.ipoId,
+      previousStatus,
+      newStatus: 'ALLOTMENT',
+      allotmentStatus: allotmentStatus || 'UNCHECKED',
+    };
+  }
+
   log(
-    `  - Application #${app.id} allotment status is '${allotmentStatus || 'UNKNOWN'}'; keeping status ${previousStatus}.`,
+    `  - Application #${app.id} allotment not checked (${allotmentStatus || 'NONE'}); staying in ${previousStatus}.`,
   );
   return null;
 }
@@ -123,19 +123,22 @@ async function syncListedIpoApplicationStatus(
  * 1. If Current Date >= Open Date and <= Close Date -> OPEN
  * 2. If Current Date >= Close Date + 1 -> CLOSED
  * 3. For ALLOTTED IPOs where Listing Date matches/reached Current Date -> LISTED,
- *    and for all related applications: check allotment status if unchecked, then
- *    transition ALLOTTED -> LISTED and NOT_ALLOTTED -> CLOSED.
+ *    and for already allotment-checked applications: transition ALLOTTED -> LISTED
+ *    and NOT_ALLOTTED -> CLOSED. Unchecked applications remain in ALLOTMENT for manual check.
  */
 export async function updateIpoStatusHandler(context: TaskContext) {
   context.log('Starting daily IPO status update scheduler...');
 
-  // 1. Resolve lookup status IDs for IPO_STATUS and APPLICATION_STATUS
-  const [statusDetails, appStatusDetails] = await Promise.all([
+  // 1. Resolve lookup status IDs for IPO_STATUS, APPLICATION_STATUS, and SETTLEMENT_STATUS
+  const [statusDetails, appStatusDetails, settlementDetails] = await Promise.all([
     LookupDetail.findAll({
       include: [{ model: Lookup, as: 'lookup', where: { code: 'IPO_STATUS' } }],
     }),
     LookupDetail.findAll({
       include: [{ model: Lookup, as: 'lookup', where: { code: 'APPLICATION_STATUS' } }],
+    }),
+    LookupDetail.findAll({
+      include: [{ model: Lookup, as: 'lookup', where: { code: 'SETTLEMENT_STATUS' } }],
     }),
   ]);
 
@@ -149,14 +152,22 @@ export async function updateIpoStatusHandler(context: TaskContext) {
     appStatusMap[item.code] = Number(item.id);
   }
 
+  const settlementMap: Record<string, number> = {};
+  for (const item of settlementDetails) {
+    settlementMap[item.code] = Number(item.id);
+  }
+
   const OPEN_ID = statusMap.OPEN || 6;
   const CLOSED_ID = statusMap.CLOSED || 7;
   const ALLOTTED_ID = statusMap.ALLOTTED || 8;
   const LISTED_ID = statusMap.LISTED || 9;
 
+  const APP_PENDING_ID = appStatusMap.PENDING || 50;
+  const APP_ALLOTMENT_ID = appStatusMap.ALLOTMENT || 51;
   const APP_LISTED_ID = appStatusMap.LISTED || 52;
   const APP_SETTLED_ID = appStatusMap.SETTLED || 53;
   const APP_CLOSED_ID = appStatusMap.CLOSED || 54;
+  const SETTLEMENT_NOT_REQUIRED_ID = settlementMap.NOT_REQUIRED || 47;
 
   // 2. Current date in India timezone (YYYY-MM-DD)
   const currentDate = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
@@ -303,9 +314,12 @@ export async function updateIpoStatusHandler(context: TaskContext) {
       const appUpdate = await syncListedIpoApplicationStatus(
         app,
         {
+          appAllotmentStatusId: APP_ALLOTMENT_ID,
+          appPendingStatusId: APP_PENDING_ID,
           appListedStatusId: APP_LISTED_ID,
           appClosedStatusId: APP_CLOSED_ID,
           appSettledStatusId: APP_SETTLED_ID,
+          settlementNotRequiredId: SETTLEMENT_NOT_REQUIRED_ID,
         },
         context.log,
       );

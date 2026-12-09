@@ -3,6 +3,7 @@ import { AppError } from '../../common/errors/app-error.js';
 import { sequelize } from '../../config/database.js';
 import { ENABLE_IPO_PREMIUM_FEATURES } from '../../config/features.js';
 import { AllotmentCheck } from '../allotment/allotment-check.model.js';
+import { allotmentService } from '../allotment/allotment.service.js';
 import { DematAccountRepository } from '../demat-accounts/demat-account.repository.js';
 import { FundingSourceRepository } from '../funding-sources/funding-source.repository.js';
 import { IpoRepository } from '../ipos/ipo.repository.js';
@@ -469,7 +470,131 @@ export class ApplicationService {
       settlementStatusId,
     });
 
+    await this.syncPostCreateStatus(
+      created.id,
+      userId,
+      ipo.status?.code,
+      panNumberToSave,
+      sharesApplied,
+    );
+
     return this.getApplicationById(created.id, userId);
+  }
+
+  private async upsertAllotmentCheckRecord(
+    payload: {
+      applicationId: number;
+      panNumber: string;
+      sharesApplied: number;
+      sharesAllotted: number;
+      status: 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_AVAILABLE' | 'NOT_FOUND';
+      source: string;
+    },
+    transaction?: Transaction,
+  ): Promise<void> {
+    const existing = await AllotmentCheck.findOne({
+      where: { applicationId: payload.applicationId },
+      transaction,
+    });
+
+    if (existing) {
+      await existing.update(
+        {
+          ...payload,
+          checkedAt: new Date(),
+        },
+        { transaction },
+      );
+      return;
+    }
+
+    await AllotmentCheck.create(
+      {
+        ...payload,
+        applicantName: null,
+        applicationNumber: null,
+        checkedAt: new Date(),
+      },
+      { transaction },
+    );
+  }
+
+  /**
+   * Aligns newly created application status with the IPO's current lifecycle stage:
+   * - UPCOMING / OPEN / CLOSED: remains PENDING
+   * - ALLOTTED: checks registrar allotment -> stays ALLOTMENT (with check stored, or NOT_AVAILABLE for manual input)
+   * - LISTED: checks registrar allotment -> ALLOTTED becomes LISTED, NOT_ALLOTTED becomes CLOSED,
+   *   and missing/unavailable registrar entries are placed in ALLOTMENT for manual entry
+   */
+  private async syncPostCreateStatus(
+    applicationId: number,
+    userId: number,
+    ipoStatusCode: string | undefined,
+    panNumber: string | null,
+    sharesApplied: number,
+  ): Promise<void> {
+    if (ipoStatusCode !== 'ALLOTTED' && ipoStatusCode !== 'LISTED') {
+      return;
+    }
+
+    let checkStatus: string = 'NOT_AVAILABLE';
+    let checkSource = 'REGISTRAR';
+
+    try {
+      const checkRes = await allotmentService.checkApplicationAllotment(applicationId, userId, {
+        force: true,
+      });
+      checkStatus = checkRes.status;
+      checkSource = checkRes.source || 'REGISTRAR';
+    } catch (err) {
+      console.warn(
+        `[ApplicationService] Post-create allotment check failed for app #${applicationId}:`,
+        err instanceof Error ? err.message : String(err),
+      );
+      checkStatus = 'NOT_AVAILABLE';
+      checkSource = 'REGISTRAR_UNAVAILABLE';
+    }
+
+    if (checkStatus === 'ALLOTTED') {
+      if (ipoStatusCode === 'LISTED') {
+        const listedStatusId = await lookupService.getDetailId('APPLICATION_STATUS', 'LISTED');
+        await this.applicationRepo.update(applicationId, userId, { statusId: listedStatusId });
+      }
+      return;
+    }
+
+    if (checkStatus === 'NOT_ALLOTTED') {
+      const notRequiredSettlementId = await lookupService.getDetailId(
+        'SETTLEMENT_STATUS',
+        'NOT_REQUIRED',
+      );
+      if (ipoStatusCode === 'LISTED') {
+        const closedStatusId = await lookupService.getDetailId('APPLICATION_STATUS', 'CLOSED');
+        await this.applicationRepo.update(applicationId, userId, {
+          statusId: closedStatusId,
+          settlementStatusId: notRequiredSettlementId,
+          closedAt: new Date(),
+        });
+      } else {
+        await this.applicationRepo.update(applicationId, userId, {
+          settlementStatusId: notRequiredSettlementId,
+        });
+      }
+      return;
+    }
+
+    // Registrar did not have the IPO / PAN record available -> store check & keep in ALLOTMENT for manual entry
+    await this.upsertAllotmentCheckRecord({
+      applicationId,
+      panNumber: panNumber || 'PENDING',
+      sharesApplied,
+      sharesAllotted: 0,
+      status: checkStatus === 'NOT_FOUND' ? 'NOT_FOUND' : 'NOT_AVAILABLE',
+      source: checkSource.slice(0, 50),
+    });
+
+    const allotmentStatusId = await lookupService.getDetailId('APPLICATION_STATUS', 'ALLOTMENT');
+    await this.applicationRepo.update(applicationId, userId, { statusId: allotmentStatusId });
   }
 
   async bulkCreateApplications(
@@ -527,7 +652,7 @@ export class ApplicationService {
     }
 
     // 5. Execute atomically within a database transaction
-    return await sequelize.transaction(async (t) => {
+    const createdRecords = await sequelize.transaction(async (t) => {
       const recordsToInsert = [];
 
       for (const item of dto.applications) {
@@ -579,20 +704,27 @@ export class ApplicationService {
         });
       }
 
-      const createdList = await this.applicationRepo.bulkCreate(recordsToInsert, t);
-
-      // Reload created applications with their associations
-      const loadedApps: IpoApplication[] = [];
-      for (const created of createdList) {
-        const full = await this.applicationRepo.findByIdAndUserId(created.id, userId);
-        if (full) loadedApps.push(full);
-      }
-
-      return {
-        totalCreated: loadedApps.length,
-        applications: loadedApps,
-      };
+      return this.applicationRepo.bulkCreate(recordsToInsert, t);
     });
+
+    // Sync post-creation allotment/listing statuses after commit and return hydrated applications
+    const loadedApps: IpoApplication[] = [];
+    for (const created of createdRecords) {
+      await this.syncPostCreateStatus(
+        created.id,
+        userId,
+        ipo.status?.code,
+        created.panNumber ?? null,
+        created.sharesApplied,
+      );
+      const full = await this.getApplicationById(created.id, userId);
+      if (full) loadedApps.push(full);
+    }
+
+    return {
+      totalCreated: loadedApps.length,
+      applications: loadedApps,
+    };
   }
 
   async updateApplication(
@@ -680,16 +812,9 @@ export class ApplicationService {
 
     const maxPrice = Number(app.ipo?.maxPrice || 0);
     let sharesAllotted = 0;
-    let allottedAmount = 0;
-    let refundAmount = 0;
-    const statusId = await lookupService.getDetailId('APPLICATION_STATUS', 'ALLOTMENT');
-    let settlementStatusId = app.settlementStatusId;
 
     if (dto.statusCode === 'NOT_ALLOTTED') {
       sharesAllotted = 0;
-      allottedAmount = 0;
-      refundAmount = app.appliedAmount;
-      settlementStatusId = await lookupService.getDetailId('SETTLEMENT_STATUS', 'NOT_REQUIRED');
     } else {
       sharesAllotted = dto.sharesAllotted !== undefined ? dto.sharesAllotted : app.sharesApplied;
       if (sharesAllotted < 0) {
@@ -704,11 +829,35 @@ export class ApplicationService {
           'INVALID_ALLOTMENT_SHARES',
         );
       }
-      allottedAmount = Number((sharesAllotted * maxPrice).toFixed(2));
-      refundAmount = Number((app.appliedAmount - allottedAmount).toFixed(2));
-      if (sharesAllotted === 0) {
-        settlementStatusId = await lookupService.getDetailId('SETTLEMENT_STATUS', 'NOT_REQUIRED');
+    }
+
+    const isAllotted = sharesAllotted > 0;
+    const allottedAmount = isAllotted ? Number((sharesAllotted * maxPrice).toFixed(2)) : 0;
+    const refundAmount = isAllotted
+      ? Math.max(0, Number((app.appliedAmount - allottedAmount).toFixed(2)))
+      : app.appliedAmount;
+
+    let settlementStatusId = app.settlementStatusId;
+    if (!isAllotted) {
+      settlementStatusId = await lookupService.getDetailId('SETTLEMENT_STATUS', 'NOT_REQUIRED');
+    } else if (app.applicationType?.code === 'THIRD_PARTY' && app.settlementStatus?.code !== 'SETTLED') {
+      settlementStatusId = await lookupService.getDetailId('SETTLEMENT_STATUS', 'PENDING');
+    }
+
+    // If IPO is already LISTED, move directly to LISTED (allotted) or CLOSED (not allotted)
+    const ipoStatusCode = app.ipo?.status?.code;
+    let statusId: number;
+    let closedAt: Date | null = app.closedAt ?? null;
+    if (ipoStatusCode === 'LISTED') {
+      if (isAllotted) {
+        statusId = await lookupService.getDetailId('APPLICATION_STATUS', 'LISTED');
+        closedAt = null;
+      } else {
+        statusId = await lookupService.getDetailId('APPLICATION_STATUS', 'CLOSED');
+        closedAt = app.closedAt ?? new Date();
       }
+    } else {
+      statusId = await lookupService.getDetailId('APPLICATION_STATUS', 'ALLOTMENT');
     }
 
     await this.applicationRepo.update(
@@ -720,6 +869,22 @@ export class ApplicationService {
         allottedAmount,
         refundAmount,
         settlementStatusId,
+        closedAt,
+      },
+      transaction,
+    );
+
+    const panNumber =
+      (app.panNumber || app.dematAccount?.panNumber || '').trim().toUpperCase() || 'MANUAL';
+
+    await this.upsertAllotmentCheckRecord(
+      {
+        applicationId: id,
+        panNumber,
+        sharesApplied: app.sharesApplied,
+        sharesAllotted,
+        status: isAllotted ? 'ALLOTTED' : 'NOT_ALLOTTED',
+        source: 'MANUAL',
       },
       transaction,
     );

@@ -193,10 +193,18 @@ export class AllotmentService {
           cachedCheck.status === 'NOT_AVAILABLE' ||
           cachedCheck.status === 'NOT_FOUND')
       ) {
-        // Ensure linked application record mirrors cached allotted shares when applicable
+        const needsListedLifecycleSync =
+          ipo.status?.code === 'LISTED' &&
+          (cachedCheck.status === 'ALLOTTED' || cachedCheck.status === 'NOT_ALLOTTED') &&
+          existingApp.status?.code !== 'LISTED' &&
+          existingApp.status?.code !== 'CLOSED' &&
+          existingApp.status?.code !== 'SETTLED';
+
+        // Ensure linked application record mirrors cached allotted shares & LISTED IPO lifecycle
         if (
           (cachedCheck.status === 'ALLOTTED' || cachedCheck.status === 'NOT_ALLOTTED') &&
-          (existingApp.sharesAllotted !== cachedCheck.sharesAllotted ||
+          (needsListedLifecycleSync ||
+            existingApp.sharesAllotted !== cachedCheck.sharesAllotted ||
             (cachedCheck.status === 'NOT_ALLOTTED' && Number(existingApp.refundAmount || 0) === 0))
         ) {
           await this.updateApplicationWithAllotment(
@@ -350,14 +358,20 @@ export class AllotmentService {
       };
     }
 
-    // Mark IPO as declared if it wasn't already flagged
+    // Mark IPO as declared if it wasn't already flagged (never downgrade a LISTED IPO to ALLOTTED)
     if (!ipo.isAllotmentDeclared) {
-      const allottedStatusId = await lookupService.getDetailId('IPO_STATUS', 'ALLOTTED');
-      await ipo.update({
+      const updateIpoPayload: {
+        isAllotmentDeclared: boolean;
+        allotmentDeclaredAt: Date;
+        statusId?: number;
+      } = {
         isAllotmentDeclared: true,
         allotmentDeclaredAt: new Date(),
-        statusId: allottedStatusId,
-      });
+      };
+      if (ipoStatusCode !== 'LISTED') {
+        updateIpoPayload.statusId = await lookupService.getDetailId('IPO_STATUS', 'ALLOTTED');
+      }
+      await ipo.update(updateIpoPayload);
     }
 
     // 2B. Registrar did not return an allotment record for this PAN
@@ -541,6 +555,7 @@ export class AllotmentService {
 
   /**
    * Helper to update application record post-allotment discovery.
+   * When the IPO is already LISTED, ALLOTTED -> LISTED and NOT_ALLOTTED -> CLOSED.
    */
   private async updateApplicationWithAllotment(
     app: IpoApplication,
@@ -561,7 +576,28 @@ export class AllotmentService {
     };
 
     const currentCode = app.status?.code;
-    if (!currentCode || currentCode === 'PENDING') {
+    const isAllotted = sharesAllotted > 0;
+    const isIpoListed = ipo.status?.code === 'LISTED';
+
+    if (!isAllotted) {
+      updatePayload.settlementStatusId = await lookupService.getDetailId(
+        'SETTLEMENT_STATUS',
+        'NOT_REQUIRED',
+      );
+    }
+
+    if (isIpoListed && currentCode !== 'SETTLED') {
+      if (isAllotted) {
+        if (currentCode !== 'LISTED') {
+          updatePayload.statusId = await lookupService.getDetailId('APPLICATION_STATUS', 'LISTED');
+        }
+      } else {
+        if (currentCode !== 'CLOSED') {
+          updatePayload.statusId = await lookupService.getDetailId('APPLICATION_STATUS', 'CLOSED');
+        }
+        updatePayload.closedAt = app.closedAt ?? new Date();
+      }
+    } else if (!currentCode || currentCode === 'PENDING') {
       updatePayload.statusId = await lookupService.getDetailId(
         'APPLICATION_STATUS',
         'ALLOTMENT',

@@ -120,12 +120,11 @@ export const recordAllotmentValidator = celebrate({
   [Segments.BODY]: Joi.object({
     statusCode: Joi.string()
       .valid(...VALID_ALLOTMENT_STATUSES)
-      .required()
+      .optional()
       .messages({
         'any.only': `Allotment status must be one of: ${VALID_ALLOTMENT_STATUSES.join(', ')}`,
-        'any.required': 'Allotment status is required',
       }),
-    sharesAllotted: Joi.number().integer().min(1).optional(),
+    sharesAllotted: Joi.number().integer().min(0).optional(),
   }),
 });
 
@@ -144,12 +143,11 @@ export const batchAllotmentValidator = celebrate({
           }),
           statusCode: Joi.string()
             .valid(...VALID_ALLOTMENT_STATUSES)
-            .required()
+            .optional()
             .messages({
               'any.only': `Allotment status must be one of: ${VALID_ALLOTMENT_STATUSES.join(', ')}`,
-              'any.required': 'Allotment status is required',
             }),
-          sharesAllotted: Joi.number().integer().min(1).optional(),
+          sharesAllotted: Joi.number().integer().min(0).optional(),
         }),
       )
       .min(1)

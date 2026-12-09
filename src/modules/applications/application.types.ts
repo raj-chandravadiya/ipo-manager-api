@@ -86,13 +86,13 @@ export interface ApplicationFilterOptions {
 }
 
 export interface RecordAllotmentDto {
-  statusCode: AllotmentStatusCode;
+  statusCode?: AllotmentStatusCode;
   sharesAllotted?: number;
 }
 
 export interface BatchAllotmentItemDto {
   applicationId: number;
-  statusCode: AllotmentStatusCode;
+  statusCode?: AllotmentStatusCode;
   sharesAllotted?: number;
 }
 
