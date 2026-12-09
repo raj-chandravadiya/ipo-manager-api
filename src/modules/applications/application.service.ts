@@ -124,11 +124,11 @@ export class ApplicationService {
   }
 
   async getFormInitData(userId: number): Promise<FormInitData> {
-    const [dematAccounts, fundingSources, categories, ipos] = await Promise.all([
+    const [dematAccounts, fundingSources, categories, selectableIpos] = await Promise.all([
       this.dematRepo.findAllByUserId(userId),
       this.fundingRepo.findAllByUserId(userId),
       lookupService.getLookupDetailsByCategory('APPLICATION_CATEGORY'),
-      this.ipoRepo.findAll({ limit: 100 }),
+      this.ipoRepo.findAllExcludingStatus(['UPCOMING']),
     ]);
 
     return {
@@ -167,7 +167,7 @@ export class ApplicationService {
         code: c.code,
         displayName: c.displayName,
       })),
-      ipos: (ipos.ipos || []).map((i: any) => {
+      ipos: (selectableIpos || []).map((i: any) => {
         const iJson: any = typeof i.toJSON === 'function' ? i.toJSON() : i;
         return {
           id: iJson.id,
@@ -179,6 +179,8 @@ export class ApplicationService {
           minInvestment:
             iJson.minInvestment ||
             (iJson.lotSize && iJson.maxPrice ? Number(iJson.lotSize * iJson.maxPrice) : 0),
+          openDate: iJson.openDate ?? null,
+          closeDate: iJson.closeDate ?? null,
           status: iJson.status,
         };
       }),

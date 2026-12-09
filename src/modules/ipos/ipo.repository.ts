@@ -97,6 +97,43 @@ export class IpoRepository {
     };
   }
 
+  /**
+   * Returns all IPOs excluding specified status codes (e.g. UPCOMING),
+   * sorted strictly by openDate DESC, id DESC for selection dropdowns.
+   */
+  async findAllExcludingStatus(excludedStatusCodes: string[]): Promise<Ipo[]> {
+    const normalizedCodes = excludedStatusCodes.map((c) => c.toUpperCase());
+
+    return Ipo.findAll({
+      attributes: [
+        'id',
+        'companyName',
+        'symbol',
+        'statusId',
+        'minPrice',
+        'maxPrice',
+        'lotSize',
+        'openDate',
+        'closeDate',
+      ],
+      include: [
+        {
+          model: LookupDetail,
+          as: 'status',
+          attributes: ['id', 'code', 'displayName'],
+          where:
+            normalizedCodes.length > 0
+              ? { code: { [Op.notIn]: normalizedCodes } }
+              : undefined,
+        },
+      ],
+      order: [
+        ['openDate', 'DESC'],
+        ['id', 'DESC'],
+      ],
+    });
+  }
+
   async findById(id: number): Promise<Ipo | null> {
     return Ipo.findByPk(id, {
       include: [
