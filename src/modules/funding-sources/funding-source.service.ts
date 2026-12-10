@@ -82,17 +82,25 @@ export class FundingSourceService {
     }
 
     const plain = typeof (source as any).get === 'function' ? (source as any).get({ plain: true }) : source;
-    const hasApps = await this.fundingRepo.hasApplications(id);
-    const count = typeof this.fundingRepo.getApplicationCount === 'function'
-      ? await this.fundingRepo.getApplicationCount(id)
-      : (hasApps ? 1 : 0);
+    const stats = typeof (this.fundingRepo as any).getApplicationStats === 'function'
+      ? await (this.fundingRepo as any).getApplicationStats(id)
+      : {
+          totalLinked: await this.fundingRepo.getApplicationCount(id),
+          activeLinked: 0,
+        };
+    const linkedApplications = typeof (this.fundingRepo as any).findLinkedApplications === 'function'
+      ? await (this.fundingRepo as any).findLinkedApplications(id)
+      : [];
+    const hasApps = stats.totalLinked > 0 || (await this.fundingRepo.hasApplications(id));
 
     return {
       ...plain,
-      linkedApplicationsCount: count,
+      linkedApplicationsCount: stats.totalLinked,
+      activeApplicationsCount: stats.activeLinked,
+      linkedApplications,
       isDeletionBlocked: hasApps,
       deletionBlockedReason: hasApps
-        ? `This funding source has ${count} linked ${count === 1 ? 'application' : 'applications'} and cannot be deleted.`
+        ? `This funding source has ${stats.totalLinked} linked ${stats.totalLinked === 1 ? 'application' : 'applications'} and cannot be deleted.`
         : null,
     };
   }

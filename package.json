@@ -20,7 +20,8 @@
     "scheduler:listing-gain": "tsx src/scripts/run-scheduler.ts fetch_listing_gain",
     "scheduler:status": "tsx src/scripts/run-scheduler.ts daily_ipo_status_update",
     "scheduler:allotment": "tsx src/scripts/run-scheduler.ts check_allotment_out_status",
-    "test:allotment": "tsx src/scripts/test-allotment.ts"
+    "test:allotment": "tsx src/scripts/test-allotment.ts",
+    "scheduler:manual": "npm run scheduler:upcoming-ipos && npm run scheduler:gmp && npm run scheduler:subscriptions && npm run scheduler:listing-gain"
   },
   "keywords": [
     "ipo",

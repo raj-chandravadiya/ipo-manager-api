@@ -1,9 +1,8 @@
-import { Op, QueryTypes, type Transaction } from 'sequelize';
+import { QueryTypes, type Transaction } from 'sequelize';
 import { sequelize } from '../../config/database.js';
-import { AllotmentCheck } from '../allotment/allotment-check.model.js';
+import { findLinkedApplicationRecords } from '../../common/utils/linked-applications.util.js';
 import { IpoApplication } from '../applications/application.model.js';
 import { FundingSource } from '../funding-sources/funding-source.model.js';
-import { Ipo } from '../ipos/ipo.model.js';
 import { LookupDetail } from '../lookups/lookup-detail.model.js';
 import { DematAccount } from './demat-account.model.js';
 import type { DematFilterOptions } from './demat-account.types.js';
@@ -213,125 +212,6 @@ export class DematAccountRepository {
   }
 
   async findLinkedApplications(dematAccountId: number): Promise<any[]> {
-    try {
-      const apps = await IpoApplication.findAll({
-        where: { dematAccountId },
-        include: [
-          {
-            model: Ipo,
-            as: 'ipo',
-            attributes: ['id', 'companyName'],
-            include: [
-              {
-                model: LookupDetail,
-                as: 'status',
-                attributes: ['id', 'code', 'displayName'],
-              },
-            ],
-          },
-          {
-            model: FundingSource,
-            as: 'fundingSource',
-            attributes: ['id', 'displayLabel'],
-          },
-          {
-            model: LookupDetail,
-            as: 'category',
-            attributes: ['id', 'code', 'displayName'],
-          },
-          {
-            model: LookupDetail,
-            as: 'status',
-            attributes: ['id', 'code', 'displayName'],
-          },
-        ],
-        order: [['createdAt', 'DESC']],
-      });
-
-      if (!apps || !Array.isArray(apps) || apps.length === 0) return [];
-
-      const appIds = [...new Set(apps.map((a: any) => Number(a.id)).filter(Boolean))];
-      const checks =
-        appIds.length > 0
-          ? await AllotmentCheck.findAll({
-              where: { applicationId: { [Op.in]: appIds } },
-            })
-          : [];
-      const checkMap = new Map<number, AllotmentCheck>();
-      for (const c of checks) {
-        checkMap.set(Number(c.applicationId), c);
-      }
-
-      return apps.map((app: any) => {
-        const plain = typeof app.get === 'function' ? app.get({ plain: true }) : app;
-        const matchedCheck = checkMap.get(Number(plain.id));
-
-        const statusCode = plain.status?.code || 'PENDING';
-        let allotmentStatus = plain.status?.displayName || 'Pending';
-        let allotmentStatusCode = statusCode;
-        if (matchedCheck) {
-          if (matchedCheck.status === 'ALLOTTED') {
-            allotmentStatus = `Allotted (${matchedCheck.sharesAllotted || plain.sharesAllotted || 0} sh)`;
-            allotmentStatusCode = 'ALLOTTED';
-          } else if (matchedCheck.status === 'NOT_ALLOTTED') {
-            allotmentStatus = 'Not allotted';
-            allotmentStatusCode = 'NOT_ALLOTTED';
-          } else if (matchedCheck.status === 'NOT_FOUND') {
-            allotmentStatus = 'Not found';
-            allotmentStatusCode = 'NOT_FOUND';
-          } else if (matchedCheck.status === 'NOT_AVAILABLE') {
-            allotmentStatus = 'Not available';
-            allotmentStatusCode = 'NOT_AVAILABLE';
-          }
-        } else if (statusCode === 'ALLOTMENT') {
-          allotmentStatus =
-            (plain.sharesAllotted || 0) > 0
-              ? `Allotted (${plain.sharesAllotted} sh)`
-              : 'Not allotted';
-        } else if (statusCode === 'ALLOTTED') {
-          allotmentStatus = `Allotted (${plain.sharesAllotted || 0} sh)`;
-        } else if (statusCode === 'PARTIALLY_ALLOTTED') {
-          allotmentStatus = `Partially (${plain.sharesAllotted || 0} sh)`;
-        } else if (statusCode === 'NOT_ALLOTTED') {
-          allotmentStatus = 'Not allotted';
-        }
-
-        return {
-          id: Number(plain.id),
-          referenceNumber: `APP-${plain.id}`,
-          ipoId: Number(plain.ipoId),
-          ipoName: plain.ipo?.companyName || `IPO #${plain.ipoId}`,
-          fundingSource: plain.fundingSource?.displayLabel || '—',
-          category: plain.category?.displayName || plain.category?.code || 'Retail',
-          lots: Number(plain.lotsApplied || 1),
-          sharesApplied: Number(plain.sharesApplied || 0),
-          sharesAllotted: Number(plain.sharesAllotted || 0),
-          allotmentStatus,
-          allotmentStatusCode,
-          allotmentCheck: matchedCheck
-            ? {
-                id: Number(matchedCheck.id),
-                applicationId: Number(matchedCheck.applicationId),
-                panNumber: matchedCheck.panNumber,
-                applicantName: matchedCheck.applicantName ?? null,
-                applicationNumber: matchedCheck.applicationNumber ?? null,
-                sharesApplied: Number(matchedCheck.sharesApplied ?? 0),
-                sharesAllotted: Number(matchedCheck.sharesAllotted ?? 0),
-                status: matchedCheck.status,
-                source: matchedCheck.source,
-                checkedAt: matchedCheck.checkedAt
-                  ? new Date(matchedCheck.checkedAt).toISOString()
-                  : null,
-              }
-            : null,
-          ipoStatus: plain.ipo?.status?.displayName || plain.ipo?.status?.code || 'Active',
-          ipoStatusCode: plain.ipo?.status?.code || 'OPEN',
-          createdAt: plain.createdAt,
-        };
-      });
-    } catch (err) {
-      console.error('findLinkedApplications error:', err);
-      return [];
-    }
+    return findLinkedApplicationRecords({ dematAccountId });
   }
 }

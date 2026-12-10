@@ -1,5 +1,6 @@
 import { QueryTypes, type Transaction } from 'sequelize';
 import { sequelize } from '../../config/database.js';
+import { findLinkedApplicationRecords } from '../../common/utils/linked-applications.util.js';
 import { IpoApplication } from '../applications/application.model.js';
 import { DematAccount } from '../demat-accounts/demat-account.model.js';
 import { LookupDetail } from '../lookups/lookup-detail.model.js';
@@ -185,6 +186,35 @@ export class FundingSourceRepository {
       console.error('getApplicationCounts error:', err);
     }
     return map;
+  }
+
+  async getApplicationStats(fundingSourceId: number): Promise<{ totalLinked: number; activeLinked: number }> {
+    try {
+      const results = await sequelize.query<any>(
+        `SELECT 
+          COUNT(*)::int AS "totalLinked",
+          COUNT(CASE WHEN app_status.code IN ('PENDING', 'ALLOTMENT', 'ALLOTTED', 'PARTIALLY_ALLOTTED', 'LISTED') THEN 1 END)::int AS "activeLinked"
+        FROM ipo_applications app
+        LEFT JOIN lookup_details app_status ON app.status_id = app_status.id
+        WHERE app.funding_source_id = :id`,
+        {
+          replacements: { id: fundingSourceId },
+          type: QueryTypes.SELECT,
+        },
+      );
+      const row = results && results[0] ? results[0] : {};
+      return {
+        totalLinked: Number(row.totalLinked || 0),
+        activeLinked: Number(row.activeLinked || 0),
+      };
+    } catch (err) {
+      console.error('getApplicationStats error:', err);
+      return { totalLinked: 0, activeLinked: 0 };
+    }
+  }
+
+  async findLinkedApplications(fundingSourceId: number): Promise<any[]> {
+    return findLinkedApplicationRecords({ fundingSourceId });
   }
 }
 
