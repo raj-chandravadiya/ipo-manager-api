@@ -33,7 +33,7 @@ const envSchema = Joi.object({
 	JWT_SECRET: Joi.string()
 		.min(16)
 		.default("super_secret_jwt_key_replace_in_production_min_32_characters"),
-	JWT_EXPIRES_IN: Joi.string().default("1h"),
+	JWT_EXPIRES_IN: Joi.string().default("24h"),
 	CORS_ORIGIN: Joi.string().default("*"),
 	ENABLE_IPO_PREMIUM_FEATURES: Joi.boolean()
 		.truthy("true", "1")

@@ -144,7 +144,7 @@ export class AuthService {
       throw new Error('Malformed token payload');
     } catch (err: any) {
       if (err?.name === 'TokenExpiredError') {
-        throw AppError.unauthorized('Authentication token has expired. Please log in again.', 'TOKEN_EXPIRED');
+        throw AppError.unauthorized('Session expired. Please login again.', 'TOKEN_EXPIRED');
       }
       throw AppError.unauthorized('Invalid or expired authentication token', 'INVALID_TOKEN');
     }
