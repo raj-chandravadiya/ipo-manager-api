@@ -785,16 +785,19 @@ export class ApplicationService {
   }
 
   async deleteApplication(id: number, userId: number): Promise<void> {
-    const existing = await this.getApplicationById(id, userId);
+    await this.getApplicationById(id, userId);
 
-    if (existing.status?.code !== 'PENDING') {
-      throw AppError.badRequest(
-        `Cannot cancel an application that is already '${existing.status?.code}'`,
-        'CANNOT_CANCEL_PROCESSED_APPLICATION',
-      );
-    }
+    await sequelize.transaction(async (transaction) => {
+      await AllotmentCheck.destroy({
+        where: { applicationId: id },
+        transaction,
+      });
 
-    await this.applicationRepo.delete(id, userId);
+      const deleted = await this.applicationRepo.delete(id, userId, transaction);
+      if (!deleted) {
+        throw AppError.notFound('IPO application not found');
+      }
+    });
   }
 
   async recordAllotment(

@@ -86,7 +86,7 @@ export class ApplicationController {
       if (!req.user) throw AppError.unauthorized();
       const id = Number(req.params.id);
       await applicationService.deleteApplication(id, req.user.id);
-      sendSuccess(res, null, 'IPO application cancelled/deleted successfully');
+      sendSuccess(res, null, 'IPO application deleted successfully');
     } catch (error) {
       next(error);
     }
