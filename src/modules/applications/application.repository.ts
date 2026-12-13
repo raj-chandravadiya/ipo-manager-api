@@ -22,6 +22,7 @@ export class ApplicationRepository {
           'lotSize',
           'openDate',
           'closeDate',
+          'allotmentDate',
           'listingPrice',
           'listingPercentage',
           'listingDate',
