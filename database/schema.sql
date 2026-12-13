@@ -108,6 +108,23 @@ COMMENT ON TABLE users IS 'Registered application users and administrators.';
 COMMENT ON COLUMN users.pan_number IS 'PAN number of the registered application user. Unique identifier.';
 COMMENT ON COLUMN users.mobile_number IS 'Mobile number for authentication and messaging notifications.';
 
+-- Table: user_otps
+CREATE TABLE IF NOT EXISTS user_otps (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    purpose VARCHAR(50) NOT NULL DEFAULT 'EMAIL_VERIFICATION',
+    otp_code VARCHAR(10) NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    max_attempts INTEGER NOT NULL DEFAULT 5,
+    consumed_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_otps_user_purpose ON user_otps(user_id, purpose);
+COMMENT ON TABLE user_otps IS 'One-time passcodes stored for user email verification and password reset events.';
+
 -- Table: ipos
 CREATE TABLE IF NOT EXISTS ipos (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

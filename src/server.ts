@@ -1,6 +1,7 @@
 import { app } from "./app.js";
 import { connectDatabase, sequelize } from "./config/database.js";
 import { env } from "./config/env.js";
+import { UserOtp } from "./modules/auth/user-otp.model.js";
 import { schedulerRunner } from "./modules/schedulers/index.js";
 
 async function bootstrap(): Promise<void> {
@@ -8,6 +9,7 @@ async function bootstrap(): Promise<void> {
 		console.log(`Starting IPO Management System in [${env.nodeEnv}] mode...`);
 
 		await connectDatabase();
+		await UserOtp.sync();
 
 		// Start background automated cron schedulers from database
 		await schedulerRunner.start();

@@ -92,3 +92,65 @@ export const changePasswordValidator = celebrate({
       }),
   }),
 });
+
+export const verifyEmailOtpValidator = celebrate({
+  [Segments.BODY]: Joi.object({
+    email: Joi.string().trim().lowercase().email().max(255).required().messages({
+      'string.email': 'Valid email address is required',
+      'any.required': 'Email is required',
+    }),
+    otp: Joi.string()
+      .trim()
+      .pattern(/^\d{6}$/)
+      .required()
+      .messages({
+        'string.pattern.base': 'Verification code must be a valid 6-digit OTP',
+        'any.required': 'Verification code is required',
+      }),
+  }),
+});
+
+export const resendEmailOtpValidator = celebrate({
+  [Segments.BODY]: Joi.object({
+    email: Joi.string().trim().lowercase().email().max(255).required().messages({
+      'string.email': 'Valid email address is required',
+      'any.required': 'Email is required',
+    }),
+  }),
+});
+
+export const forgotPasswordValidator = celebrate({
+  [Segments.BODY]: Joi.object({
+    email: Joi.string().trim().lowercase().email().max(255).required().messages({
+      'string.email': 'Valid email address is required',
+      'any.required': 'Email is required',
+    }),
+  }),
+});
+
+export const resetPasswordValidator = celebrate({
+  [Segments.BODY]: Joi.object({
+    email: Joi.string().trim().lowercase().email().max(255).required().messages({
+      'string.email': 'Valid email address is required',
+      'any.required': 'Email is required',
+    }),
+    otp: Joi.string()
+      .trim()
+      .pattern(/^\d{6}$/)
+      .required()
+      .messages({
+        'string.pattern.base': 'Verification code must be a valid 6-digit OTP',
+        'any.required': 'Verification code is required',
+      }),
+    newPassword: Joi.string()
+      .min(8)
+      .max(64)
+      .pattern(/^(?=.*[A-Za-z])(?=.*\d)/)
+      .required()
+      .messages({
+        'string.min': 'New password must be at least 8 characters long',
+        'string.pattern.base': 'New password must contain at least one letter and one number',
+        'any.required': 'New password is required',
+      }),
+  }),
+});

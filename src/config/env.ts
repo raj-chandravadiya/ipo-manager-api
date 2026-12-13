@@ -39,6 +39,18 @@ const envSchema = Joi.object({
 		.truthy("true", "1")
 		.falsy("false", "0")
 		.default(false),
+	EMAIL_PROVIDER: Joi.string()
+		.uppercase()
+		.valid("SMTP", "CONSOLE")
+		.default("SMTP"),
+	EMAIL_FROM: Joi.string().allow("").default(""),
+	EMAIL_REPLY_TO: Joi.string().allow("").default(""),
+	SMTP_HOST: Joi.string().trim().default("smtp.gmail.com"),
+	SMTP_PORT: Joi.number().integer().min(1).max(65535).default(465),
+	SMTP_SECURE: Joi.boolean().truthy("true", "1").falsy("false", "0").optional(),
+	SMTP_USER: Joi.string().trim().allow("").default(""),
+	SMTP_PASS: Joi.string().allow("").default(""),
+	OTP_EXPIRY_MINUTES: Joi.number().integer().min(1).max(60).default(10),
 }).unknown(true);
 
 const { error, value: envVars } = envSchema.validate(process.env);
@@ -73,5 +85,27 @@ export const env = {
 	},
 	features: {
 		enableIpoPremiumFeatures: Boolean(envVars.ENABLE_IPO_PREMIUM_FEATURES),
+	},
+	email: {
+		provider: envVars.EMAIL_PROVIDER as "SMTP" | "CONSOLE",
+		from:
+			(envVars.EMAIL_FROM as string) ||
+			(envVars.SMTP_USER
+				? `IPO Manager <${envVars.SMTP_USER as string}>`
+				: "IPO Manager <no-reply@ipomanager.local>"),
+		replyTo: (envVars.EMAIL_REPLY_TO as string) || undefined,
+		smtp: {
+			host: envVars.SMTP_HOST as string,
+			port: Number(envVars.SMTP_PORT),
+			secure:
+				envVars.SMTP_SECURE !== undefined
+					? Boolean(envVars.SMTP_SECURE)
+					: Number(envVars.SMTP_PORT) === 465,
+			user: (envVars.SMTP_USER as string) || "",
+			pass: (envVars.SMTP_PASS as string) || "",
+		},
+	},
+	otp: {
+		expiryMinutes: Number(envVars.OTP_EXPIRY_MINUTES),
 	},
 };

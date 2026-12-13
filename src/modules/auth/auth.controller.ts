@@ -14,7 +14,48 @@ export class AuthController {
   async register(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const data = await authService.register(req.body);
-      sendSuccess(res, data, 'User registered successfully', 201);
+      sendSuccess(
+        res,
+        data,
+        'Account created. Please enter the 6-digit verification code sent to your email.',
+        201,
+      );
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async verifyEmailOtp(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const data = await authService.verifyEmailOtp(req.body);
+      sendSuccess(res, data, 'Email verified and account activated successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async resendEmailOtp(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const data = await authService.resendEmailOtp(req.body);
+      sendSuccess(res, data, 'A new verification code has been sent to your email');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async forgotPassword(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const data = await authService.forgotPassword(req.body);
+      sendSuccess(res, data, 'A 6-digit password reset code has been sent to your email');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async resetPassword(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const data = await authService.resetPassword(req.body);
+      sendSuccess(res, data, 'Password reset successfully. Please sign in with your new password.');
     } catch (error) {
       next(error);
     }

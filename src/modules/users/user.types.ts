@@ -41,6 +41,43 @@ export interface ChangePasswordDto {
   newPassword: string;
 }
 
+export interface VerifyEmailOtpDto {
+  email: string;
+  otp: string;
+}
+
+export interface ResendEmailOtpDto {
+  email: string;
+}
+
+export interface RegisterResponseData {
+  requiresVerification: boolean;
+  email: string;
+  expiresInMinutes: number;
+  user: SanitizedUser;
+  token?: string;
+}
+
+export interface ResendOtpResponseData {
+  email: string;
+  expiresInMinutes: number;
+}
+
+export interface ForgotPasswordDto {
+  email: string;
+}
+
+export interface ResetPasswordDto {
+  email: string;
+  otp: string;
+  newPassword: string;
+}
+
+export interface ForgotPasswordResponseData {
+  email: string;
+  expiresInMinutes: number;
+}
+
 export interface AuthResponseData {
   user: SanitizedUser;
   token: string;
