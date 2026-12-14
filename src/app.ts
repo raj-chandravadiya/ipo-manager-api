@@ -3,7 +3,7 @@ import express, { type Application } from "express";
 import helmet from "helmet";
 import { errorHandler } from "./common/middlewares/error-handler.js";
 import { notFoundHandler } from "./common/middlewares/not-found-handler.js";
-import { env } from "./config/env.js";
+import { env, normalizeCorsOrigin } from "./config/env.js";
 import { allotmentRoutes } from "./modules/allotment/allotment.routes.js";
 import { applicationRoutes } from "./modules/applications/application.routes.js";
 import { authRoutes } from "./modules/auth/auth.routes.js";
@@ -17,18 +17,16 @@ import { healthRoutes } from "./modules/health/health.routes.js";
 
 export const app: Application = express();
 
+const allowedCorsOrigins = new Set(env.cors.origins);
+
 app.use(helmet());
 app.use(
 	cors({
 		origin: (origin, callback) => {
-			if (!origin || env.cors.origin === "*" || !env.isProduction) {
+			if (!origin || !env.isProduction || allowedCorsOrigins.has("*")) {
 				return callback(null, true);
 			}
-			const allowedOrigins = env.cors.origin
-				.split(",")
-				.map((o) => o.trim())
-				.filter(Boolean);
-			if (allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
+			if (allowedCorsOrigins.has(normalizeCorsOrigin(origin))) {
 				return callback(null, true);
 			}
 			return callback(null, false);

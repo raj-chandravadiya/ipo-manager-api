@@ -59,6 +59,19 @@ if (error) {
 	throw new Error(`Config validation error: ${error.message}`);
 }
 
+export function normalizeCorsOrigin(origin: string): string {
+	return origin.trim().replace(/\/+$/, "").toLowerCase();
+}
+
+function parseCorsOrigins(raw: string): string[] {
+	return raw
+		.split(",")
+		.map((item) => normalizeCorsOrigin(item))
+		.filter(Boolean);
+}
+
+const rawCorsOrigin = envVars.CORS_ORIGIN as string;
+
 export const env = {
 	port: Number(envVars.PORT),
 	host: envVars.HOST as string,
@@ -81,7 +94,8 @@ export const env = {
 		expiresIn: envVars.JWT_EXPIRES_IN as string,
 	},
 	cors: {
-		origin: envVars.CORS_ORIGIN as string,
+		origin: rawCorsOrigin,
+		origins: parseCorsOrigins(rawCorsOrigin),
 	},
 	features: {
 		enableIpoPremiumFeatures: Boolean(envVars.ENABLE_IPO_PREMIUM_FEATURES),
