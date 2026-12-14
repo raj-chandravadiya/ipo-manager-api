@@ -325,6 +325,37 @@ export class ApplicationService {
     });
   }
 
+  private enrichApplicationRecord(app: IpoApplication): Record<string, unknown> {
+    const appJson = (
+      typeof app.toJSON === 'function' ? app.toJSON() : app
+    ) as Record<string, unknown> & { ipo?: Record<string, unknown> };
+    const financials = calculateFinancials(app);
+    if (appJson.ipo) {
+      const lotSize = Number(appJson.ipo.lotSize || 0);
+      const maxPrice = Number(appJson.ipo.maxPrice || 0);
+      if (!appJson.ipo.minInvestment) {
+        appJson.ipo.minInvestment = lotSize && maxPrice ? lotSize * maxPrice : 0;
+      }
+      if (!ENABLE_IPO_PREMIUM_FEATURES) {
+        appJson.ipo = {
+          ...appJson.ipo,
+          gmpPrice: null,
+          gmpPercentage: null,
+          listingPrice: null,
+          listingPercentage: null,
+          currentPrice: null,
+          currentPercentage: null,
+          currentPriceFetchedAt: null,
+        };
+      }
+    }
+    return {
+      ...appJson,
+      referenceNumber: `APP-${String(app.id).padStart(4, '0')}`,
+      ...financials,
+    };
+  }
+
   async getApplications(
     userId: number,
     options: ApplicationFilterOptions = {},
@@ -332,33 +363,7 @@ export class ApplicationService {
     const { rows, count } = await this.applicationRepo.findAllByUserId(userId, options);
     const page = Math.max(1, options.page || 1);
     const limit = Math.min(100, Math.max(1, options.limit || 50));
-    const enriched = rows.map((app) => {
-      const appJson: any = typeof app.toJSON === 'function' ? app.toJSON() : app;
-      const financials = calculateFinancials(app);
-      if (appJson.ipo) {
-        if (!appJson.ipo.minInvestment) {
-          appJson.ipo.minInvestment =
-            appJson.ipo.lotSize && appJson.ipo.maxPrice
-              ? Number(appJson.ipo.lotSize * appJson.ipo.maxPrice)
-              : 0;
-        }
-        if (!ENABLE_IPO_PREMIUM_FEATURES) {
-          appJson.ipo = {
-            ...appJson.ipo,
-            listingPrice: null,
-            listingPercentage: null,
-            currentPrice: null,
-            currentPercentage: null,
-            currentPriceFetchedAt: null,
-          };
-        }
-      }
-      return {
-        ...appJson,
-        referenceNumber: `APP-${String(app.id).padStart(4, '0')}`,
-        ...financials,
-      };
-    });
+    const enriched = rows.map((app) => this.enrichApplicationRecord(app));
     return {
       applications: await this.attachAllotmentChecks(enriched),
       total: count,
@@ -372,31 +377,7 @@ export class ApplicationService {
     if (!app) {
       throw AppError.notFound(`IPO application with ID '${id}' not found`);
     }
-    const appJson: any = typeof app.toJSON === 'function' ? app.toJSON() : app;
-    const financials = calculateFinancials(app);
-    if (appJson.ipo) {
-      if (!appJson.ipo.minInvestment) {
-        appJson.ipo.minInvestment =
-          appJson.ipo.lotSize && appJson.ipo.maxPrice
-            ? Number(appJson.ipo.lotSize * appJson.ipo.maxPrice)
-            : 0;
-      }
-      if (!ENABLE_IPO_PREMIUM_FEATURES) {
-        appJson.ipo = {
-          ...appJson.ipo,
-          listingPrice: null,
-          listingPercentage: null,
-          currentPrice: null,
-          currentPercentage: null,
-          currentPriceFetchedAt: null,
-        };
-      }
-    }
-    const enriched = {
-      ...appJson,
-      referenceNumber: `APP-${String(app.id).padStart(4, '0')}`,
-      ...financials,
-    };
+    const enriched = this.enrichApplicationRecord(app);
     const [withCheck] = await this.attachAllotmentChecks([enriched]);
     return withCheck;
   }

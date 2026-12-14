@@ -20,6 +20,8 @@ export class ApplicationRepository {
           'minPrice',
           'maxPrice',
           'lotSize',
+          'gmpPrice',
+          'gmpPercentage',
           'openDate',
           'closeDate',
           'allotmentDate',
