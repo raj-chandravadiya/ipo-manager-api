@@ -13,6 +13,7 @@ export type AllotmentCheckResultStatus =
   | 'ALLOTTED'
   | 'NOT_ALLOTTED'
   | 'NOT_AVAILABLE'
+  | 'NOT_APPLIED'
   | 'NOT_FOUND'
   | 'NOT_DECLARED';
 

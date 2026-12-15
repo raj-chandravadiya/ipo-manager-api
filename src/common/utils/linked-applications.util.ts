@@ -132,9 +132,9 @@ export async function findLinkedApplicationRecords(
         } else if (matchedCheck.status === 'NOT_ALLOTTED') {
           allotmentStatus = 'Not allotted';
           allotmentStatusCode = 'NOT_ALLOTTED';
-        } else if (matchedCheck.status === 'NOT_FOUND') {
-          allotmentStatus = 'Not found';
-          allotmentStatusCode = 'NOT_FOUND';
+        } else if (matchedCheck.status === 'NOT_APPLIED' || matchedCheck.status === 'NOT_FOUND') {
+          allotmentStatus = 'Not applied';
+          allotmentStatusCode = 'NOT_APPLIED';
         } else if (matchedCheck.status === 'NOT_AVAILABLE') {
           allotmentStatus = 'Not available';
           allotmentStatusCode = 'NOT_AVAILABLE';

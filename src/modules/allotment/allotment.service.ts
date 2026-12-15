@@ -191,6 +191,7 @@ export class AllotmentService {
         (cachedCheck.status === 'ALLOTTED' ||
           cachedCheck.status === 'NOT_ALLOTTED' ||
           cachedCheck.status === 'NOT_AVAILABLE' ||
+          cachedCheck.status === 'NOT_APPLIED' ||
           cachedCheck.status === 'NOT_FOUND')
       ) {
         const needsListedLifecycleSync =
@@ -215,7 +216,9 @@ export class AllotmentService {
           );
         }
 
-        const cachedStatus = cachedCheck.status as AllotmentCheckResultStatus;
+        const cachedStatus = (
+          cachedCheck.status === 'NOT_FOUND' ? 'NOT_APPLIED' : cachedCheck.status
+        ) as AllotmentCheckResultStatus;
 
         return {
           applicationId: existingApp.id,
@@ -239,7 +242,7 @@ export class AllotmentService {
                 ? 'No shares allotted for this application (Retrieved from Database).'
                 : cachedStatus === 'NOT_AVAILABLE'
                   ? `Allotment status for "${ipo.companyName}" is not available on the registrar portal (Retrieved from Database).`
-                  : 'Record not found for this PAN (Retrieved from Database).',
+                  : 'Not applied — no application record found for this PAN (Retrieved from Database).',
         };
       }
     }
@@ -411,7 +414,7 @@ export class AllotmentService {
       };
     }
 
-    // 2B. Registrar did not return an allotment record for this PAN
+    // 2B. Registrar did not return an allotment record for this PAN -> store as NOT_APPLIED
     if (registrarResult.status === 'NOT_FOUND') {
       if (existingApp) {
         await this.saveAllotmentCheck({
@@ -421,7 +424,7 @@ export class AllotmentService {
           applicationNumber: null,
           sharesApplied: 0,
           sharesAllotted: 0,
-          status: 'NOT_FOUND',
+          status: 'NOT_APPLIED',
           source: registrarSource,
         });
       }
@@ -434,7 +437,7 @@ export class AllotmentService {
         registrar: registrarName,
         registrarUrl,
         isAllotmentDeclared: true,
-        status: 'NOT_FOUND',
+        status: 'NOT_APPLIED',
         sharesApplied: 0,
         sharesAllotted: 0,
         applicantName: null,
@@ -444,7 +447,7 @@ export class AllotmentService {
         checkedAt: new Date().toISOString(),
         message:
           registrarResult.rawMessage ||
-          'No application record found for the provided PAN with the registrar.',
+          'No application record found for the provided PAN with the registrar (Not Applied).',
       };
     }
 
@@ -567,7 +570,7 @@ export class AllotmentService {
     applicationNumber: string | null;
     sharesApplied: number;
     sharesAllotted: number;
-    status: 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_AVAILABLE' | 'NOT_FOUND';
+    status: 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_AVAILABLE' | 'NOT_APPLIED' | 'NOT_FOUND';
     source: string;
   }): Promise<void> {
     const existing = await AllotmentCheck.findOne({

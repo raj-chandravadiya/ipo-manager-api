@@ -470,7 +470,7 @@ export class ApplicationService {
       panNumber: string;
       sharesApplied: number;
       sharesAllotted: number;
-      status: 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_AVAILABLE' | 'NOT_FOUND';
+      status: 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_AVAILABLE' | 'NOT_APPLIED' | 'NOT_FOUND';
       source: string;
     },
     transaction?: Transaction,
@@ -572,7 +572,10 @@ export class ApplicationService {
       panNumber: panNumber || 'PENDING',
       sharesApplied,
       sharesAllotted: 0,
-      status: checkStatus === 'NOT_FOUND' ? 'NOT_FOUND' : 'NOT_AVAILABLE',
+      status:
+        checkStatus === 'NOT_APPLIED' || checkStatus === 'NOT_FOUND'
+          ? 'NOT_APPLIED'
+          : 'NOT_AVAILABLE',
       source: checkSource.slice(0, 50),
     });
 

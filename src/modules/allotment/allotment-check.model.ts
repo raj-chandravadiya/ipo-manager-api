@@ -21,7 +21,7 @@ export class AllotmentCheck extends Model<
   declare applicationNumber: CreationOptional<string | null>;
   declare sharesApplied: CreationOptional<number>;
   declare sharesAllotted: CreationOptional<number>;
-  declare status: string; // 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_FOUND' | 'NOT_AVAILABLE'
+  declare status: string; // 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_APPLIED' | 'NOT_FOUND' | 'NOT_AVAILABLE'
   declare source: CreationOptional<string>;
   declare checkedAt: CreationOptional<Date>;
   declare createdAt: CreationOptional<Date>;
