@@ -1,232 +1,14 @@
-import * as cheerio from "cheerio";
 import { IpoApplication } from "../modules/applications/application.model.js";
+import { configurationService } from "../modules/configurations/configuration.service.js";
 import { Ipo } from "../modules/ipos/ipo.model.js";
 import { LookupDetail } from "../modules/lookups/lookup-detail.model.js";
 import { Lookup } from "../modules/lookups/lookup.model.js";
 import { lookupService } from "../modules/lookups/lookup.service.js";
+import { RegistrarFactory } from "../modules/registrars/registrar.factory.js";
 import type { TaskContext } from "./types.js";
 
 // ============================================================================
-// Helper: Clean company name for fuzzy matching dropdown values
-// ============================================================================
-function cleanName(name: string): string {
-	return (name || "")
-		.toLowerCase()
-		.replace(/-?\s*ipo/gi, "")
-		.replace(/\b(limited|ltd|pvt|private|corporation|corp|india)\b/gi, "")
-		.replace(/[^a-z0-9]/g, "")
-		.trim();
-}
-
-// ============================================================================
-// Registrar 1: Link Intime (MUFG) Portal Scraper
-// ============================================================================
-async function checkLinkIntime(
-	searchName: string,
-): Promise<{
-	success: boolean;
-	isDeclared: boolean;
-	matchedName?: string;
-	error?: string;
-}> {
-	try {
-		const res = await fetch(
-			"https://in.mpms.mufg.com/Initial_Offer/IPO.aspx/GetDetails",
-			{
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json; charset=utf-8",
-					"User-Agent":
-						"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-					Origin: "https://in.mpms.mufg.com",
-					Referer: "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
-				},
-				body: "{}",
-			},
-		);
-
-		if (!res.ok) {
-			return { success: false, isDeclared: false, error: `HTTP ${res.status}` };
-		}
-
-		const data = (await res.json()) as { d?: string };
-		if (!data.d) {
-			return { success: true, isDeclared: false };
-		}
-
-		const $ = cheerio.load(data.d, { xmlMode: true });
-		const target = cleanName(searchName);
-		let matchedName: string | undefined;
-
-		$("Table").each((_, el) => {
-			const name = $(el).find("companyname").text().trim();
-			if (name) {
-				const cleaned = cleanName(name);
-				if (target && (cleaned.includes(target) || target.includes(cleaned))) {
-					matchedName = name;
-				}
-			}
-		});
-
-		return {
-			success: true,
-			isDeclared: Boolean(matchedName),
-			matchedName,
-		};
-	} catch (err) {
-		return {
-			success: false,
-			isDeclared: false,
-			error: err instanceof Error ? err.message : String(err),
-		};
-	}
-}
-
-// ============================================================================
-// Registrar 2: KFintech Portal Scraper
-// ============================================================================
-async function checkKfintech(
-	searchName: string,
-): Promise<{
-	success: boolean;
-	isDeclared: boolean;
-	matchedName?: string;
-	error?: string;
-}> {
-	try {
-		const homeRes = await fetch("https://ipostatus.kfintech.com/", {
-			headers: {
-				"User-Agent":
-					"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-			},
-		});
-
-		if (!homeRes.ok) {
-			return {
-				success: false,
-				isDeclared: false,
-				error: `HTTP ${homeRes.status}`,
-			};
-		}
-
-		const html = await homeRes.text();
-		const scriptMatch =
-			html.match(/src="(\.\/static\/js\/main\.[a-f0-9]+\.js)"/i) ||
-			html.match(/src="([^"]+main\.[a-f0-9]+\.js)"/i);
-
-		if (!scriptMatch || !scriptMatch[1]) {
-			return {
-				success: false,
-				isDeclared: false,
-				error: "KFintech main script not found",
-			};
-		}
-
-		const jsUrl = new URL(
-			scriptMatch[1],
-			"https://ipostatus.kfintech.com/",
-		).toString();
-		const jsRes = await fetch(jsUrl, {
-			headers: {
-				"User-Agent":
-					"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-			},
-		});
-
-		const js = await jsRes.text();
-		const match = js.match(/JSON\.parse\('(\[\{.*?\}\])'\)/);
-		if (!match || !match[1]) {
-			return {
-				success: false,
-				isDeclared: false,
-				error: "No active IPO list in KFintech bundle",
-			};
-		}
-
-		const rawList = JSON.parse(match[1]) as Array<{
-			clientId: string;
-			name: string;
-		}>;
-		const target = cleanName(searchName);
-		let matchedName: string | undefined;
-
-		for (const item of rawList) {
-			const cleaned = cleanName(item.name);
-			if (target && (cleaned.includes(target) || target.includes(cleaned))) {
-				matchedName = item.name;
-				break;
-			}
-		}
-
-		return {
-			success: true,
-			isDeclared: Boolean(matchedName),
-			matchedName,
-		};
-	} catch (err) {
-		return {
-			success: false,
-			isDeclared: false,
-			error: err instanceof Error ? err.message : String(err),
-		};
-	}
-}
-
-// ============================================================================
-// Registrar 3: Bigshare Online Portal Scraper
-// ============================================================================
-async function checkBigshare(
-	searchName: string,
-): Promise<{
-	success: boolean;
-	isDeclared: boolean;
-	matchedName?: string;
-	error?: string;
-}> {
-	try {
-		const res = await fetch("https://ipo.bigshareonline.com/IPO_Status.html", {
-			headers: {
-				"User-Agent":
-					"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-			},
-		});
-
-		if (!res.ok) {
-			return { success: false, isDeclared: false, error: `HTTP ${res.status}` };
-		}
-
-		const html = await res.text();
-		const $ = cheerio.load(html);
-		const target = cleanName(searchName);
-		let matchedName: string | undefined;
-
-		$("#ddlCompany option").each((_, el) => {
-			const text = $(el).text().trim();
-			const val = $(el).val()?.toString().trim();
-			if (val && val !== "0" && val !== "-1" && !text.includes("--Select")) {
-				const cleaned = cleanName(text);
-				if (target && (cleaned.includes(target) || target.includes(cleaned))) {
-					matchedName = text;
-				}
-			}
-		});
-
-		return {
-			success: true,
-			isDeclared: Boolean(matchedName),
-			matchedName,
-		};
-	} catch (err) {
-		return {
-			success: false,
-			isDeclared: false,
-			error: err instanceof Error ? err.message : String(err),
-		};
-	}
-}
-
-// ============================================================================
-// Dispatcher: Check registrar dropdown based on registrar name/URL
+// Dispatcher: Check registrar declaration using RegistrarFactory providers
 // ============================================================================
 async function checkRegistrarDropdown(
 	registrarText: string,
@@ -239,52 +21,52 @@ async function checkRegistrarDropdown(
 	matchedName?: string;
 	error?: string;
 }> {
-	const text = (registrarText || "").toLowerCase();
-
-	if (
-		text.includes("link intime") ||
-		text.includes("linkintime") ||
-		text.includes("mufg") ||
-		text.includes("mpms.mufg")
-	) {
-		// Try matching by companyName first, fallback to symbol
-		let res = await checkLinkIntime(companyName);
-		if (!res.isDeclared && symbol) {
-			const symbolRes = await checkLinkIntime(symbol);
-			if (symbolRes.isDeclared) res = symbolRes;
+	let identifier = registrarText;
+	try {
+		const resolved = await configurationService.resolveRegistrarFromConfig(registrarText);
+		if (resolved) {
+			identifier =
+				resolved.url && RegistrarFactory.identifyRegistrar(resolved.url) !== "OTHER"
+					? resolved.url
+					: resolved.name && RegistrarFactory.identifyRegistrar(resolved.name) !== "OTHER"
+						? resolved.name
+						: resolved.url || resolved.name || registrarText;
 		}
-		return { ...res, registrarType: "Link Intime (MUFG)" };
+	} catch {
+		// Fallback to raw registrarText if configuration lookup fails
 	}
 
-	if (
-		text.includes("kfin") ||
-		text.includes("kfintech") ||
-		text.includes("karvy") ||
-		text.includes("ipostatus.kfintech")
-	) {
-		let res = await checkKfintech(companyName);
-		if (!res.isDeclared && symbol) {
-			const symbolRes = await checkKfintech(symbol);
-			if (symbolRes.isDeclared) res = symbolRes;
-		}
-		return { ...res, registrarType: "KFintech" };
+	const type = RegistrarFactory.identifyRegistrar(identifier);
+	if (type === "OTHER") {
+		return {
+			success: false,
+			isDeclared: false,
+			registrarType: "UNSUPPORTED",
+			error: `Unsupported registrar: ${registrarText}`,
+		};
 	}
 
-	if (text.includes("bigshare") || text.includes("bigshareonline")) {
-		let res = await checkBigshare(companyName);
-		if (!res.isDeclared && symbol) {
-			const symbolRes = await checkBigshare(symbol);
-			if (symbolRes.isDeclared) res = symbolRes;
+	try {
+		const provider = RegistrarFactory.getProvider(identifier);
+		let check = await provider.isAllotmentDeclared(companyName);
+		if (!check.isDeclared && symbol) {
+			const symbolCheck = await provider.isAllotmentDeclared(symbol);
+			if (symbolCheck.isDeclared) check = symbolCheck;
 		}
-		return { ...res, registrarType: "Bigshare" };
+		return {
+			success: true,
+			isDeclared: check.isDeclared,
+			registrarType: provider.registrarType,
+			matchedName: check.matchedIpo?.name,
+		};
+	} catch (err) {
+		return {
+			success: false,
+			isDeclared: false,
+			registrarType: type,
+			error: err instanceof Error ? err.message : String(err),
+		};
 	}
-
-	return {
-		success: false,
-		isDeclared: false,
-		registrarType: "UNSUPPORTED",
-		error: `Unsupported registrar: ${registrarText}`,
-	};
 }
 
 // ============================================================================

@@ -2,14 +2,27 @@
  * Types and interfaces for the Registrar Allotment Verification Subsystem
  */
 
-export type RegistrarType = 'KFINTECH' | 'MUFG' | 'BIGSHARE' | 'OTHER';
+export type RegistrarType =
+  | 'KFINTECH'
+  | 'MUFG'
+  | 'BIGSHARE'
+  | 'MAS'
+  | 'PURVA'
+  | 'INTEGRATED'
+  | 'OTHER';
 
 export interface DeclaredIpoOption {
-  identifier: string; // E.g. clientId, company_id, or value
+  identifier: string; // E.g. clientId, company_id, or search path
   name: string;
 }
 
-export type AllotmentStatus = 'ALLOTTED' | 'NOT_ALLOTTED' | 'NOT_FOUND' | 'NOT_DECLARED' | 'ERROR';
+export type AllotmentStatus =
+  | 'ALLOTTED'
+  | 'NOT_ALLOTTED'
+  | 'NOT_FOUND'
+  | 'NOT_DECLARED'
+  | 'CAPTCHA_REQUIRED'
+  | 'ERROR';
 
 export interface AllotmentQueryResult {
   pan: string;

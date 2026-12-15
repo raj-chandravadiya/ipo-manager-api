@@ -288,7 +288,7 @@ export class AllotmentService {
         checkedAt: new Date().toISOString(),
         message: !identifierForFactory
           ? `Registrar link is not configured for "${ipo.companyName}".`
-          : `Automated allotment checking is currently supported for KFintech, MUFG / Link Intime, and Bigshare only (linked registrar: "${registrarName || identifierForFactory}").`,
+          : `Automated allotment checking is currently supported for KFintech, MUFG / Link Intime, Bigshare, Mas Services, Purva Sharegistry, and Integrated Registry only (linked registrar: "${registrarName || identifierForFactory}").`,
       };
     }
 
@@ -372,6 +372,43 @@ export class AllotmentService {
         updateIpoPayload.statusId = await lookupService.getDetailId('IPO_STATUS', 'ALLOTTED');
       }
       await ipo.update(updateIpoPayload);
+    }
+
+    // 2B-1. Registrar requires interactive CAPTCHA verification (fallback cleanly to manual entry)
+    if (registrarResult.status === 'CAPTCHA_REQUIRED') {
+      if (existingApp) {
+        await this.saveAllotmentCheck({
+          applicationId: existingApp.id,
+          panNumber: pan,
+          applicantName: null,
+          applicationNumber: null,
+          sharesApplied: 0,
+          sharesAllotted: 0,
+          status: 'NOT_AVAILABLE',
+          source: registrarSource,
+        });
+      }
+
+      return {
+        applicationId: existingApp?.id ?? null,
+        ipoId: ipo.id,
+        ipoName: registrarResult.ipoName || ipo.companyName,
+        pan,
+        registrar: registrarName,
+        registrarUrl,
+        isAllotmentDeclared: true,
+        status: 'NOT_AVAILABLE',
+        sharesApplied: 0,
+        sharesAllotted: 0,
+        applicantName: null,
+        applicationNumber: null,
+        dpidClientId: null,
+        source: registrarSource,
+        checkedAt: new Date().toISOString(),
+        message:
+          registrarResult.rawMessage ||
+          `Registrar "${registrarName || provider.registrarType}" requires CAPTCHA verification. Please check manually on the portal.`,
+      };
     }
 
     // 2B. Registrar did not return an allotment record for this PAN
