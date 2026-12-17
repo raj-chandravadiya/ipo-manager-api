@@ -16,7 +16,7 @@ import {
   searchPortalForIpos,
 } from './portal-scraper.util.js';
 
-export const CURRENT_PRICE_STALE_MS = 2 * 60 * 60 * 1000; // 2 hours
+export const CURRENT_PRICE_STALE_MS = 10 * 60 * 1000; // 10 minutes
 const DEFAULT_PROVIDER_URL = 'https://www.ipopremium.in';
 
 export interface CurrentPriceTarget {
@@ -43,7 +43,7 @@ interface SiteIpoItem {
 const inFlightIpoRefreshes = new Map<number, Promise<void>>();
 
 /**
- * Checks whether the cached current market price is missing or older than 2 hours.
+ * Checks whether the cached current market price is missing or older than 10 minutes.
  */
 export function isCurrentPriceStale(
   fetchedAt: Date | string | null | undefined,
@@ -339,7 +339,7 @@ export interface RefreshCurrentPriceOptions {
 
 /**
  * Common on-demand Current Market Price (CMP) refresher.
- * For each LISTED IPO whose `currentPriceFetchedAt` is null or older than 2 hours,
+ * For each LISTED IPO whose `currentPriceFetchedAt` is null or older than 10 minutes,
  * fetches live CMP from the scraper site / market feed, calculates `currentPercentage`
  * relative to `maxPrice`, stores both + `currentPriceFetchedAt` in DB, and updates
  * the in-memory target objects so callers immediately return fresh data.
