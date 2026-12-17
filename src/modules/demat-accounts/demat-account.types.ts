@@ -6,8 +6,9 @@ export interface CreateDematAccountDto {
 }
 
 export interface UpdateDematAccountDto {
+  holderTypeCode?: 'FAMILY_FRIEND' | 'THIRD_PARTY';
   holderName?: string;
-  panNumber?: string;
+  panNumber?: string | null;
   mobileNumber?: string;
 }
 

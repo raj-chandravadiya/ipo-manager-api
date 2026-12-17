@@ -3,6 +3,7 @@ import { authenticateJwt } from '../../common/middlewares/auth.middleware.js';
 import { dematAccountController } from './demat-account.controller.js';
 import {
   createDematAccountValidator,
+  deleteDematAccountValidator,
   dematIdParamValidator,
   listDematQueryValidator,
   updateDematAccountValidator,
@@ -28,7 +29,7 @@ router.patch('/:id', updateDematAccountValidator, (req, res, next) => {
   dematAccountController.updateDematAccount(req, res, next);
 });
 
-router.delete('/:id', dematIdParamValidator, (req, res, next) => {
+router.delete('/:id', deleteDematAccountValidator, (req, res, next) => {
   dematAccountController.deleteDematAccount(req, res, next);
 });
 

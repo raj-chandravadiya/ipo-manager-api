@@ -53,7 +53,9 @@ export class DematAccountController {
     try {
       if (!req.user) throw AppError.unauthorized();
       const id = Number(req.params.id);
-      await dematAccountService.deleteDematAccount(id, req.user.id);
+      const rawForce = String(req.query.force ?? '').toLowerCase();
+      const force = rawForce === 'true' || rawForce === '1';
+      await dematAccountService.deleteDematAccount(id, req.user.id, force);
       sendSuccess(res, null, 'Demat account deleted successfully');
     } catch (error) {
       next(error);

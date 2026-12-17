@@ -28,13 +28,32 @@ export class DematAccountRepository {
     });
   }
 
-  async findByIdAndUserId(id: number, userId: number): Promise<DematAccount | null> {
+  async findByIdAndUserId(
+    id: number,
+    userId: number,
+    transaction?: Transaction,
+  ): Promise<DematAccount | null> {
     return DematAccount.findOne({
       where: { id, userId, isActive: true },
       include: [
         {
           model: LookupDetail,
           as: 'holderType',
+          attributes: ['id', 'code', 'displayName'],
+        },
+      ],
+      transaction,
+    });
+  }
+
+  async findOwnByUserId(userId: number): Promise<DematAccount | null> {
+    return DematAccount.findOne({
+      where: { userId, isActive: true },
+      include: [
+        {
+          model: LookupDetail,
+          as: 'holderType',
+          where: { code: 'OWN' },
           attributes: ['id', 'code', 'displayName'],
         },
       ],
@@ -78,13 +97,14 @@ export class DematAccountRepository {
     id: number,
     userId: number,
     data: Partial<{
+      holderTypeId: number;
       holderName: string;
       panNumber: string | null;
       mobileNumber: string;
     }>,
     transaction?: Transaction,
   ): Promise<DematAccount | null> {
-    const account = await this.findByIdAndUserId(id, userId);
+    const account = await this.findByIdAndUserId(id, userId, transaction);
     if (!account) return null;
 
     await account.update(data, { transaction });
@@ -121,6 +141,16 @@ export class DematAccountRepository {
     }
   }
 
+  async getFundingSourcesCount(dematAccountId: number): Promise<number> {
+    try {
+      return await FundingSource.count({
+        where: { dematAccountId },
+      });
+    } catch {
+      return 0;
+    }
+  }
+
   async getApplicationStats(dematAccountId: number): Promise<{ totalLinked: number; activeLinked: number }> {
     try {
       const results = await sequelize.query<any>(
@@ -146,8 +176,15 @@ export class DematAccountRepository {
     }
   }
 
-  async getStatsForAccounts(dematAccountIds: number[]): Promise<Map<number, { totalLinked: number; activeLinked: number; hasFunding: boolean }>> {
-    const map = new Map<number, { totalLinked: number; activeLinked: number; hasFunding: boolean }>();
+  async getStatsForAccounts(
+    dematAccountIds: number[],
+  ): Promise<
+    Map<number, { totalLinked: number; activeLinked: number; hasFunding: boolean; fundingCount: number }>
+  > {
+    const map = new Map<
+      number,
+      { totalLinked: number; activeLinked: number; hasFunding: boolean; fundingCount: number }
+    >();
     if (!dematAccountIds || dematAccountIds.length === 0) return map;
 
     try {
@@ -177,34 +214,46 @@ export class DematAccountRepository {
         },
       );
 
-      const fundingSet = new Set<number>();
+      const fundingCountMap = new Map<number, number>();
       if (fundingResults && Array.isArray(fundingResults)) {
         for (const r of fundingResults) {
-          if (r.dematAccountId) fundingSet.add(Number(r.dematAccountId));
+          if (r.dematAccountId) {
+            fundingCountMap.set(Number(r.dematAccountId), Number(r.cnt || 0));
+          }
         }
       }
 
+      const appMap = new Map<number, { totalLinked: number; activeLinked: number }>();
       if (appResults && Array.isArray(appResults)) {
         for (const r of appResults) {
-          const id = Number(r.dematAccountId);
-          map.set(id, {
+          appMap.set(Number(r.dematAccountId), {
             totalLinked: Number(r.totalLinked || 0),
             activeLinked: Number(r.activeLinked || 0),
-            hasFunding: fundingSet.has(id),
           });
         }
       }
+
+      for (const id of dematAccountIds) {
+        const appStats = appMap.get(id) || { totalLinked: 0, activeLinked: 0 };
+        const fundingCount = fundingCountMap.get(id) || 0;
+        map.set(id, {
+          totalLinked: appStats.totalLinked,
+          activeLinked: appStats.activeLinked,
+          hasFunding: fundingCount > 0,
+          fundingCount,
+        });
+      }
     } catch (err) {
       console.error('getStatsForAccounts error:', err);
-    }
-
-    for (const id of dematAccountIds) {
-      if (!map.has(id)) {
-        map.set(id, {
-          totalLinked: 0,
-          activeLinked: 0,
-          hasFunding: false,
-        });
+      for (const id of dematAccountIds) {
+        if (!map.has(id)) {
+          map.set(id, {
+            totalLinked: 0,
+            activeLinked: 0,
+            hasFunding: false,
+            fundingCount: 0,
+          });
+        }
       }
     }
 
