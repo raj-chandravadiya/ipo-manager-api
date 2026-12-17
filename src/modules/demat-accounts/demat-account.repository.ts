@@ -97,7 +97,6 @@ export class DematAccountRepository {
     id: number,
     userId: number,
     data: Partial<{
-      holderTypeId: number;
       holderName: string;
       panNumber: string | null;
       mobileNumber: string;

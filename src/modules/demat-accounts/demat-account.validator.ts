@@ -49,9 +49,6 @@ export const updateDematAccountValidator = celebrate({
     }),
   }),
   [Segments.BODY]: Joi.object({
-    holderTypeCode: Joi.string().valid('FAMILY_FRIEND', 'THIRD_PARTY').optional().messages({
-      'any.only': 'Account holder type must be FAMILY_FRIEND or THIRD_PARTY',
-    }),
     holderName: Joi.string().trim().min(2).max(150).optional(),
     panNumber: Joi.string()
       .trim()

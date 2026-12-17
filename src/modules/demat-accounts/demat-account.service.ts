@@ -211,25 +211,12 @@ export class DematAccountService {
     const existing = await this.getDematAccountById(id, userId);
 
     const updatePayload: Partial<{
-      holderTypeId: number;
       holderName: string;
       panNumber: string | null;
       mobileNumber: string;
     }> = {};
 
-    const currentHolderTypeCode = existing.holderType?.code as string | undefined;
-    let effectiveHolderTypeCode = currentHolderTypeCode || 'FAMILY_FRIEND';
-
-    if (dto.holderTypeCode !== undefined && dto.holderTypeCode !== currentHolderTypeCode) {
-      if (currentHolderTypeCode === 'OWN') {
-        throw AppError.badRequest('Primary Self (OWN) holder type cannot be changed');
-      }
-      updatePayload.holderTypeId = await lookupService.getDetailId(
-        'ACCOUNT_HOLDER_TYPE',
-        dto.holderTypeCode,
-      );
-      effectiveHolderTypeCode = dto.holderTypeCode;
-    }
+    const holderTypeCode = (existing.holderType?.code as string | undefined) || 'FAMILY_FRIEND';
 
     const nextHolderName =
       dto.holderName !== undefined ? dto.holderName.trim() : existing.holderName;
@@ -246,24 +233,12 @@ export class DematAccountService {
         ? dto.panNumber
         : dto.panNumber.toUpperCase().trim() || null;
 
-    if (effectiveHolderTypeCode === 'THIRD_PARTY') {
+    if (holderTypeCode === 'THIRD_PARTY') {
       if (typeof normalizedInputPan === 'string' && normalizedInputPan.length > 0) {
         throw AppError.badRequest('Cannot assign PAN number to a Third-Party account');
       }
-      if (currentHolderTypeCode !== 'THIRD_PARTY' && existing.panNumber !== null) {
-        updatePayload.panNumber = null;
-      }
     } else {
       if (normalizedInputPan === null || normalizedInputPan === '') {
-        throw AppError.badRequest(
-          'PAN number is required for Self and Family / Friend accounts',
-        );
-      }
-
-      const candidatePan =
-        typeof normalizedInputPan === 'string' ? normalizedInputPan : existing.panNumber;
-
-      if (!candidatePan) {
         throw AppError.badRequest(
           'PAN number is required for Self and Family / Friend accounts',
         );
